@@ -1,304 +1,145 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hacker News 每日科技熱點摘要</title>
+    <!-- 使用 <style> 區塊處理偽類 (如 :hover) 和通用字體，其餘元素樣式盡量使用 inline style -->
     <style>
         body {
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background-color: #0f172a; /* Deep charcoal background */
-            color: #e2e8f0; /* Off-white text */
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans CJK TC', 'Microsoft YaHei', sans-serif;
             line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 40px;
-            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-
-        h1, h2, h3, h4, h5, h6 {
-            color: #f8fafc; /* Lighter text for headings */
-            margin-top: 0;
-            margin-bottom: 1rem;
-        }
-
         a {
-            color: #818cf8; /* Light purple for links */
             text-decoration: none;
+            color: inherit; /* 連結預設繼承父元素顏色 */
         }
-
-        a:hover {
-            text-decoration: underline;
-            color: #a78bfa; /* Slightly brighter purple on hover */
-        }
-
-        .slide-container {
-            width: 100%;
-            max-width: 900px;
-            background-color: #1e293b; /* Slightly lighter card background */
-            border-radius: 12px;
-            padding: 40px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-            border: 1px solid #334155; /* Subtle border */
-        }
-
-        .cover-slide {
-            text-align: center;
-            padding: 80px 40px;
-            background: linear-gradient(135deg, #1e293b, #2f3d51); /* Gradient background for cover */
-        }
-
-        .cover-slide h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            background: linear-gradient(90deg, #60a5fa, #a78bfa); /* Blue-purple gradient for main title */
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-
-        .cover-slide h2 {
-            font-size: 1.8rem;
-            color: #94a3b8;
-            margin-bottom: 40px;
-            font-weight: 400;
-        }
-
-        .cover-slide .date {
-            font-size: 1.2rem;
-            color: #cbd5e1;
-            margin-bottom: 30px;
-        }
-
-        .tags-container {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            background-color: #334155;
-            color: #a78bfa;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border: 1px solid #475569;
-        }
-
-        .article-slide h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: #e0e7ff; /* Lighter blue for article titles */
-        }
-        
-        .article-slide h4 {
-            font-size: 1.3rem;
-            color: #f8fafc;
-            margin-top: 30px;
-            margin-bottom: 15px;
-        }
-
-        .core-insight {
-            background-color: #2f3d51; /* Slightly darker than card for emphasis */
-            border-left: 5px solid #60a5fa; /* Blue accent bar */
-            padding: 20px 25px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            font-style: italic;
-            color: #cbd5e1;
-            font-size: 1.05rem;
-        }
-
-        ul {
-            list-style: none;
-            padding-left: 0;
-            margin-bottom: 30px;
-        }
-
-        ul li {
-            position: relative;
-            padding-left: 25px;
-            margin-bottom: 10px;
-            color: #cbd5e1;
-        }
-
-        ul li::before {
-            content: '•';
-            color: #a78bfa; /* Purple bullet point */
-            position: absolute;
-            left: 0;
-            font-size: 1.2em;
-            line-height: 1;
-        }
-
-        .community-reaction {
-            font-size: 0.95rem;
-            color: #94a3b8;
-            margin-bottom: 30px;
-        }
-
         .hn-button {
             display: inline-block;
-            background-color: #2563eb; /* Strong blue */
-            color: white;
-            padding: 14px 28px;
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 12px 24px;
             border-radius: 8px;
-            text-decoration: none;
             font-weight: 600;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            font-size: 1rem;
-            border: none;
-            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            text-align: center;
         }
-
         .hn-button:hover {
-            background-color: #3b82f6; /* Lighter blue on hover */
+            background-color: #1d4ed8;
             transform: translateY(-2px);
-            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
         }
-        
         .hn-button:active {
             transform: translateY(0);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-
-        .summary-slide {
-            padding: 50px 40px;
-        }
-
-        .summary-slide h3 {
-            font-size: 2rem;
-            text-align: center;
-            margin-bottom: 30px;
-            color: #a78bfa; /* Purple heading for summary */
-        }
-
-        .summary-content {
-            font-size: 1.15rem;
-            color: #cbd5e1;
-            line-height: 1.8;
-            text-align: justify;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body style="background-color: #0f172a; color: #f8fafc; padding: 40px; display: flex; flex-direction: column; align-items: center;">
 
     <!-- Slide 1: Cover Page -->
-    <div class="slide-container cover-slide">
-        <h1>Hacker News 每日科技熱點摘要</h1>
-        <h2>基於最新社群討論自動生成</h2>
-        <div class="date">生成日期：2026年11月28日</div>
-        <div class="tags-container">
-            <span class="tag">#AI創新</span>
-            <span class="tag">#WebAssembly</span>
-            <span class="tag">#開發者生態</span>
+    <div style="background-color: #1a202c; padding: 60px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); text-align: center; max-width: 900px; width: 100%; margin-bottom: 40px;">
+        <h1 style="font-size: 3.5em; color: #f8fafc; margin-bottom: 20px; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);">Hacker News 每日科技熱點摘要</h1>
+        <p style="font-size: 1.5em; color: #cbd5e1; margin-bottom: 30px;">基於最新社群討論自動生成</p>
+        <p style="font-size: 1.1em; color: #a0aec0; margin-bottom: 40px;">生成日期: <span style="font-weight: bold; color: #8b5cf6;">2026年11月29日</span></p>
+        <div style="display: flex; justify-content: center; gap: 20px;">
+            <span style="background-color: #3b0764; color: #d8b4fe; padding: 8px 18px; border-radius: 20px; font-size: 1em; font-weight: 600;">#SoftwareDev</span>
+            <span style="background-color: #3b0764; color: #d8b4fe; padding: 8px 18px; border-radius: 20px; font-size: 1em; font-weight: 600;">#DigitalCulture</span>
+            <span style="background-color: #3b0764; color: #d8b4fe; padding: 8px 18px; border-radius: 20px; font-size: 1em; font-weight: 600;">#SystemOptimization</span>
         </div>
     </div>
 
-    <!-- Slide 2: Unkernel -->
-    <div class="slide-container article-slide">
-        <h3><a href="https://unkernel.dev" target="_blank" rel="noopener noreferrer">Unkernel: Real Linux kernel, compiled to WebAssembly</a></h3>
-        <h4>核心摘要</h4>
-        <div class="core-insight">
-            <p>Unkernel 專案致力於將完整的 Linux 核心編譯為 WebAssembly (Wasm)，使其能夠直接在瀏覽器或任何 Wasm 運行環境中執行。這從根本上重新思考了作業系統在雲原生或邊緣環境中的部署與執行方式，旨在消除傳統虛擬化或容器化的額外負擔，提供輕量、高效的OS解決方案。</p>
-        </div>
-        <h4>關鍵要點</h4>
-        <ul>
-            <li>Linux 核心運行於 WebAssembly，大幅降低了執行環境的依賴，實現跨平台兼容性。</li>
-            <li>潛力應用於輕量級雲功能、瀏覽器內服務、安全沙箱或 IoT 邊緣運算等場景。</li>
-            <li>模糊了作業系統與應用程式之間的界線，顯著提升部署靈活性與資源使用效率。</li>
+    <!-- Slide 2: Article 1 - Attention Kmart shoppers -->
+    <div style="background-color: #1a202c; padding: 40px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); max-width: 900px; width: 100%; margin-bottom: 40px;">
+        <h2 style="font-size: 2em; margin-bottom: 20px;"><a href="https://www.attentionshoppers.net/" style="color: #8b5cf6; text-decoration: none;">Attention Kmart shoppers – music played over the store PA</a></h2>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">核心摘要 (Core Insight):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 20px;">該網站收錄了美國連鎖大賣場 Kmart 在其黃金時期透過店內廣播系統播放的背景音樂，為聽眾提供了一段珍貴的聽覺歷史，重現昔日零售業的獨特氛圍。這項數位典藏計畫，不僅是聲音的保存，更是對一個時代文化記憶的捕捉與呈現。</p>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">關鍵要點 (Key Takeaways):</h3>
+        <ul style="list-style-type: disc; margin-left: 20px; color: #e2e8f0; font-size: 1.1em; padding-left: 0;">
+            <li style="margin-bottom: 10px;">數位典藏與文化記憶：展示了透過聲音保存文化歷史的潛力。</li>
+            <li style="margin-bottom: 10px;">懷舊情感共鳴：喚起特定世代消費者對 Kmart 購物體驗的集體回憶。</li>
+            <li style="margin-bottom: 10px;">介面設計的趣味性：網站以復古收音機介面呈現，增強使用者沉浸感。</li>
         </ul>
-        <h4>社群觀點與連結</h4>
-        <p class="community-reaction">Hacker News 社群對此項野心勃勃的技術突破感到興奮，廣泛討論其性能影響、潛在的安全模型及實際應用案例，如無伺服器功能或嵌入式系統。這項技術挑戰與創新性是其獲得高度關注的主因。</p>
-        <a href="https://news.ycombinator.com/item?id=50674218" target="_blank" rel="noopener noreferrer" class="hn-button">前往 Hacker News 討論區 (含 28 則討論)</a>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">社群觀點與連結 (Community Reaction):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 30px;">高討論度源於其強烈的懷舊情感與文化共鳴，特別是對那些經歷過 Kmart 黃金時代的 HN 使用者來說，這是一個能勾起個人記憶與分享共同體驗的有趣話題。</p>
+        <a href="https://news.ycombinator.com/item?id=50684400" class="hn-button">前往 Hacker News 討論區 (含 59 則討論)</a>
     </div>
 
-    <!-- Slide 3: Loom -->
-    <div class="slide-container article-slide">
-        <h3><a href="https://news.cornell.edu/stories/2026/11/loom-seamlessly-combines-weaving-knitting-and-braiding" target="_blank" rel="noopener noreferrer">Loom seamlessly combines weaving, knitting and braiding</a></h3>
-        <h4>核心摘要</h4>
-        <div class="core-insight">
-            <p>康奈爾大學研究人員開發了一種名為「Loom」的創新製造技術，它能將編織、針織和辮織的原理無縫整合到一個單一的製程中。這使得創造具有前所未有結構特性和材料組合的複雜多功能紡織品成為可能。</p>
-        </div>
-        <h4>關鍵要點</h4>
-        <ul>
-            <li>創新紡織技術，首次實現編織、針織與辮織工藝的無縫結合。</li>
-            <li>可生產具備客製化結構與多功能性的先進複合材料，開啟新材料應用前景。</li>
-            <li>有望徹底改變服裝、醫療植入物、航空航太組件及智能紡織品等領域的製造方式。</li>
+    <!-- Slide 3: Article 2 - Beating Floating Point at Its Own Game: Posit Arithmetic [pdf] -->
+    <div style="background-color: #1a202c; padding: 40px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); max-width: 900px; width: 100%; margin-bottom: 40px;">
+        <h2 style="font-size: 2em; margin-bottom: 20px;"><a href="http://www.johngustafson.net/pdfs/BeatingFloatingPoint.pdf" style="color: #8b5cf6; text-decoration: none;">Beating Floating Point at Its Own Game: Posit Arithmetic [pdf]</a></h2>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">核心摘要 (Core Insight):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 20px;">這篇論文介紹了一種名為 Posit 的新型數值表示法，旨在提供比傳統浮點數 (Floating Point) 更廣的動態範圍、更高的精度和更有效率的運算，特別是在科學計算和機器學習等領域。它透過動態調整精度與範圍的平衡，減少了浮點數常見的捨入誤差與溢出問題。</p>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">關鍵要點 (Key Takeaways):</h3>
+        <ul style="list-style-type: disc; margin-left: 20px; color: #e2e8f0; font-size: 1.1em; padding-left: 0;">
+            <li style="margin-bottom: 10px;">下一代數值計算：Posit 預示著計算機科學在數值精度和效率上的潛在突破。</li>
+            <li style="margin-bottom: 10px;">解決浮點數限制：透過自適應格式，有效應對了傳統浮點數的精度和溢出問題。</li>
+            <li style="margin-bottom: 10px;">高性能計算潛力：在數值密集型應用如 AI/ML 和科學模擬中，有望帶來性能和準確度的顯著提升。</li>
         </ul>
-        <h4>社群觀點與連結</h4>
-        <p class="community-reaction">雖然這項材料科學的突破非常有趣，但其在 Hacker News 上的討論度相對較低，顯示這是一個較為小眾的專業領域。HN 社群通常更傾向於軟體、AI 和開發者工具類話題，除非材料科學成果能直接轉化為具體的軟體應用或產生巨大產業影響。</p>
-        <a href="https://news.ycombinator.com/item?id=50632052" target="_blank" rel="noopener noreferrer" class="hn-button">前往 Hacker News 討論區 (含 2 則討論)</a>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">社群觀點與連結 (Community Reaction):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 30px;">在 HN 社群中，關於數值精確度與計算效率的討論一直很活躍。此話題引起興趣，是因為它挑戰了長期以來在電腦科學中佔主導地位的浮點數標準，提出了可能改變未來高性能計算基礎的新範式。</p>
+        <a href="https://news.ycombinator.com/item?id=50685334" class="hn-button">前往 Hacker News 討論區 (含 5 則討論)</a>
     </div>
 
-    <!-- Slide 4: DeepCrossAttention -->
-    <div class="slide-container article-slide">
-        <h3><a href="https://research.google/blog/supercharging-transformer-residual-connections/" target="_blank" rel="noopener noreferrer">Google's DeepCrossAttention achieves comparable model quality up to 3x faster</a></h3>
-        <h4>核心摘要</h4>
-        <div class="core-insight">
-            <p>Google Research 推出了 DeepCrossAttention，這項技術改進了 Transformer 架構中的殘差連接。此創新在保持甚至提升模型品質的同時，實現了顯著的速度提升（訓練和推理速度最高可達 3 倍），有效解決了大型語言模型開發中的關鍵瓶頸。</p>
-        </div>
-        <h4>關鍵要點</h4>
-        <ul>
-            <li>優化 Transformer 殘差連接，顯著提升模型訓練與推理速度高達 3 倍。</li>
-            <li>在保持甚至改善模型品質的前提下，實現了大規模 AI 模型的高效率運作。</li>
-            <li>為大型語言模型 (LLM) 的擴展、部署和成本效益提供了重要的性能突破。</li>
+    <!-- Slide 4: Article 3 - People who refuse to let their gadgets die -->
+    <div style="background-color: #1a202c; padding: 40px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); max-width: 900px; width: 100%; margin-bottom: 40px;">
+        <h2 style="font-size: 2em; margin-bottom: 20px;"><a href="https://www.theatlantic.com/technology/2026/10/meet-the-upgrade-holdouts/688874/" style="color: #8b5cf6; text-decoration: none;">People who refuse to let their gadgets die</a></h2>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">核心摘要 (Core Insight):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 20px;">這篇文章探討了一群「升級拒絕者」(upgrade holdouts) 的現象，他們堅持使用老舊、甚至是被製造商停止支援的電子產品，而非追逐最新型號。作者深入剖析了他們背後的動機，從環保意識、經濟考量到情感依戀，揭示了這種反消費主義趨勢的深層原因。</p>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">關鍵要點 (Key Takeaways):</h3>
+        <ul style="list-style-type: disc; margin-left: 20px; color: #e2e8f0; font-size: 1.1em; padding-left: 0;">
+            <li style="margin-bottom: 10px;">消費主義的反思：挑戰科技產業快速淘汰舊產品、推動新品消費的模式。</li>
+            <li style="margin-bottom: 10px;">環保與可持續性：提倡延長產品生命週期，減少電子垃圾對環境的衝擊。</li>
+            <li style="margin-bottom: 10px;">使用者情感連結：凸顯了使用者對個人物品的情感依賴及其文化價值。</li>
         </ul>
-        <h4>社群觀點與連結</h4>
-        <p class="community-reaction">任何能提升 Transformer 性能的創新都必然會在 HN 上引起高度關注，尤其是來自 Google 的研究。開發者和研究人員對此類進展趨之若鶩，因為它們直接影響到 AI 研究的進度與商業應用的可行性。對於 AI 核心組件的技術改進，社群總能產生熱烈且深入的討論。</p>
-        <a href="https://news.ycombinator.com/item?id=50672565" target="_blank" rel="noopener noreferrer" class="hn-button">前往 Hacker News 討論區 (含 134 則討論)</a>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">社群觀點與連結 (Community Reaction):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 30px;">此話題在 HN 上引發了對永續發展、消費者權益以及科技產品「規劃性報廢」的熱烈討論，許多開發者和工程師也分享了他們修復老舊設備、延長其壽命的經驗，反映出對實用性與耐用性的重視。</p>
+        <a href="https://news.ycombinator.com/item?id=50656350" class="hn-button">前往 Hacker News 討論區 (含 15 則討論)</a>
     </div>
 
-    <!-- Slide 5: The Balatro Timeline -->
-    <div class="slide-container article-slide">
-        <h3><a href="https://localthunk.com/blog/balatro-timeline-3aarh" target="_blank" rel="noopener noreferrer">The Balatro Timeline</a></h3>
-        <h4>核心摘要</h4>
-        <div class="core-insight">
-            <p>這篇文章提供了一份全面且深入的《Balatro》開發時間軸，詳述了這款備受歡迎的 Roguelike 牌組構築遊戲從最初概念到爆紅的歷程。內容揭露了開發者在平台審批、內容審核以及發行複雜性方面所面臨的種種未預見的挑戰。</p>
-        </div>
-        <h4>關鍵要點</h4>
-        <ul>
-            <li>深入剖析獨立遊戲《Balatro》從靈感萌芽、開發到全球爆紅的艱辛歷程。</li>
-            <li>揭露獨立遊戲開發者在版權問題、發行管道及內容審核上所遭遇的實務挑戰。</li>
-            <li>反映了遊戲產業生態中，創新與商業化成功之間複雜而微妙的平衡關係。</li>
+    <!-- Slide 5: Article 4 - Optimizing Rustc's next trait solver -->
+    <div style="background-color: #1a202c; padding: 40px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); max-width: 900px; width: 100%; margin-bottom: 40px;">
+        <h2 style="font-size: 2em; margin-bottom: 20px;"><a href="https://donsz.nl/blog/optimizing-rustcs-next-trait-solver" style="color: #8b5cf6; text-decoration: none;">Optimizing Rustc's next trait solver</a></h2>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">核心摘要 (Core Insight):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 20px;">這篇技術文章深入探討了 Rust 編譯器 (rustc) 下一代 trait solver 的性能優化工作，目標是大幅提升編譯速度和減少內存使用。作者詳細介紹了從算法設計、數據結構選擇到具體實現的多方面改進，以應對複雜的類型推導挑戰。</p>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">關鍵要點 (Key Takeaways):</h3>
+        <ul style="list-style-type: disc; margin-left: 20px; color: #e2e8f0; font-size: 1.1em; padding-left: 0;">
+            <li style="margin-bottom: 10px;">編譯器優化前沿：展示了如何對複雜的編譯器子系統進行性能改進。</li>
+            <li style="margin-bottom: 10px;">Rust 生態系統健全：強調了 Rust 社群對提升語言性能和開發者體驗的持續投入。</li>
+            <li style="margin-bottom: 10px;">複雜系統工程挑戰：剖析了在維持正確性和靈活性的前提下，優化核心編譯器組件的技術難點。</li>
         </ul>
-        <h4>社群觀點與連結</h4>
-        <p class="community-reaction">Hacker News 社群經常討論獨立遊戲開發，而《Balatro》的故事因其近期巨大成功卻伴隨重重困難，成為引人入勝的案例。開發者們特別欣賞關於產品發布幕後實踐的見解，尤其是那些非技術性的障礙。這種「創作者背後的故事」在開發者社群中引起了強烈共鳴。</p>
-        <a href="https://news.ycombinator.com/item?id=50657346" target="_blank" rel="noopener noreferrer" class="hn-button">前往 Hacker News 討論區 (含 63 則討論)</a>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">社群觀點與連結 (Community Reaction):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 30px;">Rust 社群對編譯速度的關注度極高。此文章提供了深入的技術細節和具體改進成果，吸引了大量 Rust 開發者和編譯器愛好者的關注，他們對此類能直接影響開發效率的底層優化話題表現出濃厚興趣。</p>
+        <a href="https://news.ycombinator.com/item?id=50641990" class="hn-button">前往 Hacker News 討論區 (含 6 則討論)</a>
     </div>
 
-    <!-- Slide 6: GPT 6.2 Astra -->
-    <div class="slide-container article-slide">
-        <h3><a href="https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical" target="_blank" rel="noopener noreferrer">GPT 6.2 Astra Solves a Historical Mystery</a></h3>
-        <h4>核心摘要</h4>
-        <div class="core-insight">
-            <p>這篇文章假想了未來的高級 AI 系統 GPT 6.2 Astra，如何透過綜合大量異質數據，成功解開一個長期未決的歷史謎團。它展示了未來 AI 在進行複雜跨學科研究、生成超越人類能力的原創見解方面的巨大潛力。</p>
-        </div>
-        <h4>關鍵要點</h4>
-        <ul>
-            <li>展望未來 AI (假想的 GPT 6.2 Astra) 在歷史研究與人文科學領域的突破性應用。</li>
-            <li>展示 AI 整合海量非結構化數據，解決人類長期難題的驚人潛力。</li>
-            <li>引發關於 AI 在理解、解釋與創造知識方面，對人類社會角色與能力影響的深刻討論。</li>
+    <!-- Slide 6: Article 5 - PocketBase has moved off GitHub -->
+    <div style="background-color: #1a202c; padding: 40px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); max-width: 900px; width: 100%; margin-bottom: 40px;">
+        <h2 style="font-size: 2em; margin-bottom: 20px;"><a href="https://github.com/pocketbase/pocketbase/issues/7872" style="color: #8b5cf6; text-decoration: none;">PocketBase has moved off GitHub</a></h2>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">核心摘要 (Core Insight):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 20px;">輕量級開源後端專案 PocketBase 宣布將其主要開發平台從 GitHub 遷移至 Gitea，理由是 GitHub 在社群互動和功能穩定性方面無法滿足專案長期發展的需求。此舉反映了部分開源專案對中心化平台依賴的反思，以及尋求更自主、可控開發環境的趨勢。</p>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">關鍵要點 (Key Takeaways):</h3>
+        <ul style="list-style-type: disc; margin-left: 20px; color: #e2e8f0; font-size: 1.1em; padding-left: 0;">
+            <li style="margin-bottom: 10px;">開源平台選擇：引發對 GitHub、GitLab、Gitea 等不同平台優劣勢的重新評估。</li>
+            <li style="margin-bottom: 10px;">去中心化趨勢：展示了開源社群對「程式碼託管主權」的日益重視。</li>
+            <li style="margin-bottom: 10px;">社群參與驅動：開發者選擇平台時，更重視社群友好性與客製化能力。</li>
         </ul>
-        <h4>社群觀點與連結</h4>
-        <p class="community-reaction">這篇文章以其引人入勝的假想性質，獲得了最高的熱度與討論量。關於「未來 AI 解決歷史謎團」的話題，激發了社群對 AI 能力、倫理、真相本質以及人類智慧未來的激烈辯論。HN 用戶熱衷於討論 AI 技術的前沿發展及其深層次的哲學和社會影響。</p>
-        <a href="https://news.ycombinator.com/item?id=50643158" target="_blank" rel="noopener noreferrer" class="hn-button">前往 Hacker News 討論區 (含 260 則討論)</a>
+        <h3 style="color: #cbd5e1; font-size: 1.3em; margin-top: 30px; margin-bottom: 10px;">社群觀點與連結 (Community Reaction):</h3>
+        <p style="font-size: 1.1em; color: #e2e8f0; margin-bottom: 30px;">這是一個在開源社群中極具爭議性且備受關注的話題。許多開發者對中心化託管服務的不滿情緒由來已久，PocketBase 的行動提供了一個具體的案例，引發了對開源專案該如何選擇長期開發基地的廣泛討論。</p>
+        <a href="https://news.ycombinator.com/item?id=50682659" class="hn-button">前往 Hacker News 討論區 (含 122 則討論)</a>
     </div>
 
     <!-- Final Slide: Summary -->
-    <div class="slide-container summary-slide">
-        <h3>今日技術趨勢歸納 (Today's Tech Pulse)</h3>
-        <div class="summary-content">
-            <p>今日 Hacker News 的熱門話題清晰描繪了當前科技浪潮中多個前沿領域的動態。人工智慧依然是主導力量，Transformer 效率的提升推動了大型語言模型的能力邊界，同時對於未來 AI 系統如何解決複雜人類問題的假想也引發了深遠的哲學思辨。與此同時，基礎系統技術正在被重新構想，Unkernel 專案將 Linux 核心帶入 WebAssembly 的嘗試，預示著雲端與邊緣運算可能迎來全新的部署範式。在核心技術之外，獨立遊戲《Balatro》的開發歷程，則生動展現了技術創新如何與市場現實、發行挑戰交織，彰顯了開發者社群的韌性與創意。總體而言，今天的趨勢聚焦於<b>AI效率與潛力</b>、<b>基礎架構的輕量化與泛在化</b>，以及<b>創新產品化過程中的實踐挑戰</b>。</p>
-        </div>
+    <div style="background-color: #1a202c; padding: 60px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); text-align: center; max-width: 900px; width: 100%;">
+        <h2 style="font-size: 2.5em; color: #8b5cf6; margin-bottom: 30px;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
+        <p style="font-size: 1.3em; color: #e2e8f0; line-height: 1.8;">
+            今天的 Hacker News 熱點呈現了技術社群對多維度創新的關注：從核心系統層面的<strong style="color: #8b5cf6;">數值計算精度</strong>與<strong style="color: #8b5cf6;">編譯器性能優化</strong>，推動軟體開發的邊界；到開源生態中<strong style="color: #8b5cf6;">平台主權的重新思考</strong>，強調去中心化與社群自治。同時，社群也展現了對<strong style="color: #8b5cf6;">數位文化遺產的珍視</strong>與<strong style="color: #8b5cf6;">科技產品永續性</strong>的深切關懷，反映出在追求技術進步的同時，對歷史、人文及環境責任的平衡考量。
+        </p>
     </div>
 
 </body>
