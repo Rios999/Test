@@ -14,126 +14,113 @@
         body {
             background-color: #0f172a;
             color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
         }
 
-        .presentation-container {
-            width: 100%;
+        .container {
             max-width: 900px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 32px;
         }
 
-        .slide {
+        .card {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 40px;
+            padding: 32px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            position: relative;
-            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
-        .slide::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        .card:hover {
+            border-color: #475569;
+            transform: translateY(-2px);
         }
 
-        /* Slide 1: Cover */
-        .cover-slide {
+        .cover-card {
             text-align: center;
-            padding: 60px 40px;
-            align-items: center;
-            background: linear-gradient(135deg, #1e293b 0%, #111827 100%);
-        }
-
-        .cover-slide::before {
-            display: none;
+            padding: 48px 32px;
+            background: linear-gradient(135deg, #1e293b 0%, #1e1b4b 100%);
+            border: 1px solid #4338ca;
         }
 
         .cover-title {
             font-size: 2.5rem;
             font-weight: 800;
+            margin-bottom: 12px;
             background: linear-gradient(to right, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 12px;
         }
 
         .cover-subtitle {
             font-size: 1.2rem;
             color: #94a3b8;
-            margin-bottom: 8px;
-        }
-
-        .cover-date {
-            font-size: 0.95rem;
-            color: #64748b;
             margin-bottom: 24px;
         }
 
-        .tags-container {
+        .meta-info {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+        }
+
+        .tags {
             display: flex;
-            gap: 12px;
             justify-content: center;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
         .tag {
-            background-color: #1e293b;
-            border: 1px solid #3b82f6;
-            color: #60a5fa;
+            background-color: #312e81;
+            color: #a5b4fc;
             padding: 6px 16px;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 600;
+            border: 1px solid #4f46e5;
         }
 
-        /* Slide Components */
-        .slide-header {
+        .card-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
+            margin-bottom: 16px;
             gap: 16px;
         }
 
-        .slide-title {
+        .article-title {
             font-size: 1.5rem;
             font-weight: 700;
-        }
-
-        .slide-title a {
             color: #f8fafc;
             text-decoration: none;
-            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .slide-title a:hover {
+        .article-title:hover {
             color: #60a5fa;
-            text-decoration: underline;
+        }
+
+        .article-title::after {
+            content: "↗";
+            font-size: 1.2rem;
+            opacity: 0.7;
         }
 
         .stats-badge {
-            background-color: #1e293b;
-            border: 1px solid #475569;
-            padding: 6px 12px;
-            border-radius: 8px;
+            background-color: #334155;
+            color: #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 6px;
             font-size: 0.8rem;
-            color: #94a3b8;
+            font-weight: 600;
             white-space: nowrap;
         }
 
@@ -141,302 +128,248 @@
             font-size: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #38bdf8;
-            margin-bottom: 6px;
+            color: #94a3b8;
+            margin-bottom: 8px;
             font-weight: 700;
         }
 
         .core-insight {
-            color: #cbd5e1;
-            font-size: 1rem;
-            line-height: 1.6;
-            background-color: rgba(30, 41, 59, 0.5);
-            padding: 16px;
-            border-radius: 8px;
-            border-left: 3px solid #38bdf8;
+            font-size: 1.05rem;
+            color: #e2e8f0;
+            margin-bottom: 24px;
+            line-height: 1.7;
         }
 
-        .key-takeaways {
+        .takeaways {
+            margin-bottom: 24px;
+        }
+
+        .takeaways ul {
             list-style-type: none;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
 
-        .key-takeaways li {
+        .takeaways li {
             position: relative;
-            padding-left: 20px;
+            padding-left: 24px;
             color: #cbd5e1;
             font-size: 0.95rem;
-            line-height: 1.5;
         }
 
-        .key-takeaways li::before {
-            content: '•';
+        .takeaways li::before {
+            content: "•";
             position: absolute;
-            left: 0;
-            color: #8b5cf6;
+            left: 8px;
+            color: #38bdf8;
             font-weight: bold;
-            font-size: 1.2rem;
-            line-height: 1;
         }
 
         .community-section {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            border-top: 1px solid #334155;
-            padding-top: 16px;
+            background-color: rgba(15, 23, 42, 0.6);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid #1e293b;
         }
 
         .community-reaction {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: #94a3b8;
-            line-height: 1.5;
+            margin-bottom: 16px;
         }
 
         .hn-button {
             display: inline-flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             background-color: #2563eb;
             color: #ffffff;
             padding: 10px 20px;
             border-radius: 8px;
-            text-decoration: none;
             font-weight: 600;
+            text-decoration: none;
             font-size: 0.9rem;
-            transition: background-color 0.2s, transform 0.1s;
-            align-self: flex-start;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            width: 100%;
         }
 
         .hn-button:hover {
             background-color: #1d4ed8;
-            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
         }
 
-        /* Final Slide */
-        .final-slide {
-            background: linear-gradient(135deg, #1e293b 0%, #172033 100%);
+        .pulse-card {
+            background: linear-gradient(135deg, #1e1b4b 100%, #0f172a 0%);
+            border: 1px solid #4f46e5;
         }
 
-        .pulse-text {
-            font-size: 1.05rem;
-            color: #cbd5e1;
-            line-height: 1.7;
+        .pulse-content {
+            font-size: 1.1rem;
+            color: #e0e7ff;
+            line-height: 1.8;
         }
 
-        @media (max-width: 768px) {
-            .slide {
-                padding: 24px;
-            }
-            .cover-title {
-                font-size: 2rem;
-            }
-            .slide-header {
-                flex-direction: column;
-                align-items: flex-start;
+        @media (min-width: 768px) {
+            .hn-button {
+                width: auto;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="presentation-container">
+<div class="container">
 
-        <!-- Slide 1: Cover -->
-        <div class="slide cover-slide">
-            <h1 class="cover-title">Hacker News 每日科技熱點摘要</h1>
-            <p class="cover-subtitle">基於最新社群討論自動生成</p>
-            <p class="cover-date">生成日期：2026年12月04日</p>
-            <div class="tags-container">
-                <span class="tag">#人工智慧與開源模型</span>
-                <span class="tag">#作業系統與開發工具</span>
-                <span class="tag">#硬體極限最佳化</span>
-            </div>
+    <!-- Slide 1: 封面頁 -->
+    <div class="card cover-card">
+        <h1 class="cover-title">Hacker News 每日科技熱點摘要</h1>
+        <p class="cover-subtitle">基於最新社群討論自動生成</p>
+        <div class="meta-info">生成日期：2026年12月05日</div>
+        <div class="tags">
+            <span class="tag">人工智慧</span>
+            <span class="tag">密碼學與資安</span>
+            <span class="tag">前沿數學與硬體</span>
         </div>
-
-        <!-- Slide 2: Prelude 9B open European model -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://openeurollm.eu/blog/prelude-announcement" target="_blank">Prelude 9B open European model</a>
-                </h2>
-                <div class="stats-badge">795 points | 196 則討論</div>
-            </div>
-            
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    歐盟背景的開源大模型 Prelude 9B 正式亮相，旨在提供兼具高效能與符合歐洲在地法規與語言多樣性的開源 AI 選擇。這項專案解決了歐洲在基礎 AI 模型上過度依賴外部閉源技術的痛點。
-                </div>
-            </div>
-
-            <div>
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul class="key-takeaways">
-                    <li>採用 9B（90億）參數規模，兼顧了地端部署的可行性與優秀的推論能力。</li>
-                    <li>特別針對歐洲多國語言與文化背景進行優化與對齊。</li>
-                    <li>以完全開源（Open-Weight）的形式發布，促進歐盟在地 AI 生態系的自主發展。</li>
-                </ul>
-            </div>
-
-            <div class="community-section">
-                <div class="community-reaction">
-                    <strong>社群觀點：</strong>此模型因填補了歐洲自主 AI 基礎建設的缺口而備受矚目，社群高度關注其在非英語系表現與授權條款的開放程度。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50749376" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 196 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 3: NixOS 26.11 -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://nixos.org/blog/announcements/2026/nixos-2611/" target="_blank">NixOS 26.11</a>
-                </h2>
-                <div class="stats-badge">349 points | 149 則討論</div>
-            </div>
-            
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    宣告推出最新穩定版本 NixOS 26.11，帶來大批軟體套件更新、核心升級與更完善的宣告式系統配置體驗。它持續解決開發者在管理複雜軟體依賴與維持系統可重複性（Reproducibility）上的痛點。
-                </div>
-            </div>
-
-            <div>
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul class="key-takeaways">
-                    <li>更新至最新的 Linux 核心版本，並大幅擴充官方軟體套件庫。</li>
-                    <li>優化套件管理器的建構效能與錯誤提示，改善新手的上手體驗。</li>
-                    <li>強化對多種硬體架構與容器環境的相容性支援。</li>
-                </ul>
-            </div>
-
-            <div class="community-section">
-                <div class="community-reaction">
-                    <strong>社群觀點：</strong>吸引了大量 Nix/Linux 愛好者熱烈討論升級經驗、套件生態系的演進，以及函數式系統管理的未來趨勢。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50751083" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 149 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 4: Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090 -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank">Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090</a>
-                </h2>
-                <div class="stats-badge">161 points | 36 則討論</div>
-            </div>
-            
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    研究團隊成功在單張消費級 RTX 4090 顯示卡上，運行未經修改的巨型 748B (7480億參數) DeepSeek-v4.1-Flash 模型。這項突破展示了極限最佳化與先進記憶體卸載技術在消費級硬體上的無限潛力。
-                </div>
-            </div>
-
-            <div>
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul class="key-takeaways">
-                    <li>無需修改模型原始架構，完整保留模型的原始能力。</li>
-                    <li>利用創新的量化與推理策略，突破單張消費級顯卡 VRAM 的物理限制。</li>
-                    <li>為開發者與研究人員在低成本硬體上運行超大規模模型開闢了新途徑。</li>
-                </ul>
-            </div>
-
-            <div class="community-section">
-                <div class="community-reaction">
-                    <strong>社群觀點：</strong>技術極客們對這種「以小博大」的硬體極限操作感到驚嘆，並熱烈探討其在推論速度（Tokens per second）與實用性上的實際表現。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50751970" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 36 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 5: macOS 27.3: New "Accessibility" Permission Warning Is Beyond Ridiculous -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/" target="_blank">macOS 27.3: New "Accessibility" Permission Warning Is Beyond Ridiculous</a>
-                </h2>
-                <div class="stats-badge">198 points | 125 則討論</div>
-            </div>
-            
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    本文抨擊蘋果 macOS 27.3 引入的新版「輔助使用（Accessibility）」權限警告機制過於繁瑣且不合理。這反映了作業系統在強化安全性與維護良好開發者／使用者體驗（UX）之間的拉鋸與衝突。
-                </div>
-            </div>
-
-            <div>
-                <div class="section-title">關鍵要点 (Key Takeaways)</div>
-                <ul class="key-takeaways">
-                    <li>新警告機制頻繁彈出，干擾需要依賴輔助權限的合法生產力工具與自動化軟體。</li>
-                    <li>權限管理的設計邏輯被批評為「安全過度」，反而降低了使用者的工作效率。</li>
-                    <li>引發開發者社群對於封閉生態系中系統提示權限失控的強烈共鳴。</li>
-                </ul>
-            </div>
-
-            <div class="community-section">
-                <div class="community-reaction">
-                    <strong>社群觀點：</strong>引起 Mac 高階使用者與開發者的強烈共鳴，大家紛紛抱怨蘋果近年在系統安全彈窗上的設計過於擾民，影響專業軟體的運作。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50752861" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 125 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 6: How Far Behind Are Open-Weight Models? -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank">How Far Behind Are Open-Weight Models?</a>
-                </h2>
-                <div class="stats-badge">494 points | 415 則討論</div>
-            </div>
-            
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    知名技術作家 Sebastian Raschka 深入深度剖析了當前開源模型（Open-Weight）與頂級閉源商業模型之間的實際差距。文章客觀評估了開源社群在追趕最新 AI 技術時所面臨的優勢與瓶頸。
-                </div>
-            </div>
-
-            <div>
-                <div class="section-title">關鍵要点 (Key Takeaways)</div>
-                <ul class="key-takeaways">
-                    <li>指出開源與閉源模型在基礎推理與前沿能力上的差距正在逐漸縮小。</li>
-                    <li>分析了訓練成本、算力取得以及資料品質對開源生態發展的關鍵影響。</li>
-                    <li>強調開源模型在客製化、隱私保護與地端微調上具有無可替代的絕對優勢。</li>
-                </ul>
-            </div>
-
-            <div class="community-section">
-                <div class="community-reaction">
-                    <strong>社群觀點：</strong>由於涵蓋了當前 AI 產業最核心的「開源 vs 閉源」辯論，吸引了大量從業人員與研究者參與深度討論，留言區充滿了對未來 AI 民主化走向的思考。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50748168" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 415 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 7: Final Slide (Today's Tech Pulse) -->
-        <div class="slide final-slide">
-            <div class="slide-header">
-                <h2 class="slide-title">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
-            </div>
-            
-            <div>
-                <div class="section-title">趨勢洞察</div>
-                <div class="pulse-text">
-                    今日 Hacker News 的討論焦點明顯聚焦於 <strong>AI 生態的民主化與極限微調</strong>（如開源歐洲模型、超大模型塞進消費級顯卡，以及開源與閉源的實力拉鋸），同時也關注基礎軟體工具的演進（NixOS 26.11）與作業系統權限管理的權衡（macOS 爭議）。整體而言，開發者社群正積極尋求在效能、隱私與自主控制權之間的最佳平衡點。
-                </div>
-            </div>
-        </div>
-
     </div>
+
+    <!-- Slide 2 -->
+    <div class="card">
+        <div class="card-header">
+            <a href="https://echo.ls/dots-cwc/" class="article-title" target="_blank" rel="noopener">My OpenAI Dot made a discovery without me asking</a>
+            <span class="stats-badge">491 points</span>
+        </div>
+        <div class="core-insight">
+            作者分享了其 OpenAI Dot 設備在未被主動要求的情況下，自動自主做出了一項新發現的驚奇體驗。這凸顯了智慧代理（AI Agents）在背景持續運作時，可能展現出超出人類預期的自主探索能力。
+        </div>
+        <div class="takeaways">
+            <div class="section-title">核心要點</div>
+            <ul>
+                <li>AI 助理展現非預期的自主背景推理與探索行為。</li>
+                <li>引發社群對於「主動型 AI」邊界與控制權的熱烈討論。</li>
+                <li>展示了未來日常硬體結合先進 AI 模型的新可能互動模式。</li>
+            </ul>
+        </div>
+        <div class="community-section">
+            <div class="community-reaction">
+                <strong>社群觀點：</strong>這類「非預期自主性」觸動了開發者對於 AI 發展方向的好奇與恐懼雙重情緒，因而獲得極高關注與熱議。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=50768834" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 204 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="card">
+        <div class="card-header">
+            <a href="https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f" class="article-title" target="_blank" rel="noopener">What broke when I enabled PQC for Git and SSH</a>
+            <span class="stats-badge">69 points</span>
+        </div>
+        <div class="core-insight">
+            本文記錄了開發者在 Git 與 SSH 協定中實際啟用後量子密碼學（PQC）時所遭遇的相容性問題與系統阻礙。這為正在過渡到後量子安全時代的軟體工程界提供了寶貴的實戰除錯經驗。
+        </div>
+        <div class="takeaways">
+            <div class="section-title">核心要點</div>
+            <ul>
+                <li>點出當前 PQC 演算法在密鑰大小與握手效能上的實際瓶頸。</li>
+                <li>分析現有基礎設施（如 SSH/Git）升級時遭遇的相容性斷層。</li>
+                <li>提供開發者在實務上提早佈署後量子安全的真實踩坑紀錄。</li>
+            </ul>
+        </div>
+        <div class="community-section">
+            <div class="community-reaction">
+                <strong>社群觀點：</strong>資安與基礎設施工程師高度關注 PQC 從理論走向實務落地時的陣痛期，引發了關於標準化進程的技術辯論。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=50770294" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 21 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="card">
+        <div class="card-header">
+            <a href="https://bspicesim.com/" class="article-title" target="_blank" rel="noopener">BetterSPICE is a free, open-source SPICE circuit simulator</a>
+            <span class="stats-badge">59 points</span>
+        </div>
+        <div class="core-insight">
+            BetterSPICE 是一個全新的免費開源 SPICE 電路模擬器，旨在為硬體工程師與電子學愛好者提供現代化且高效能的電路設計模擬工具。它解決了傳統商業模擬軟體昂貴或開源工具介面過時的痛點。
+        </div>
+        <div class="takeaways">
+            <div class="section-title">核心要點</div>
+            <ul>
+                <li>提供現代化、開源且對開發者友善的電路模擬方案。</li>
+                <li>有助於降低硬體設計與嵌入式系統開發的入門門檻。</li>
+                <li>強調效能與可擴展性，吸引電子學社群的測試與貢獻。</li>
+            </ul>
+        </div>
+        <div class="community-section">
+            <div class="community-reaction">
+                <strong>社群觀點：</strong>Hacker News 的硬體與開源愛好者對於任何能改善 EDA（電子設計自動化）生態的優秀新工具都給予正面支持。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=50770393" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 21 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="card">
+        <div class="card-header">
+            <a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" class="article-title" target="_blank" rel="noopener">OpenAI: Smooth four-dimensional Poincaré conjecture disproved</a>
+            <span class="stats-badge">172 points</span>
+        </div>
+        <div class="core-insight">
+            OpenAI 數學團隊發表預印本論文，利用霍瓦諾夫同調（Khovanov homology）偵測奇特四維球面，進而推翻了平滑四維龐加萊猜想（Smooth four-dimensional Poincaré conjecture）。這標誌著 AI 在純粹數學頂級難題上取得重大突破。
+        </div>
+        <div class="takeaways">
+            <div class="section-title">核心要點</div>
+            <ul>
+                <li>利用先進 AI 與代數拓撲工具解決了長期懸而未決的數學難題。</li>
+                <li>展示 AI 在高深純數學領域中進行原創性定理證明的潛力。</li>
+                <li>論文發布於官方 math 專案庫，引發學術界與科技界的高度震動。</li>
+            </ul>
+        </div>
+        <div class="community-section">
+            <div class="community-reaction">
+                <strong>社群觀點：</strong>這類涉及頂尖數學突破的研究自然吸引了大量技術人員與數學愛好者深入探討其對科學研究範式的改變。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=50769342" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 95 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="card">
+        <div class="card-header">
+            <a href="https://an.dywa.ng/ecc.html" class="article-title" target="_blank" rel="noopener">Did AI rediscover a cryptographic attack NSA had known since 2015?</a>
+            <span class="stats-badge">859 points</span>
+        </div>
+        <div class="core-insight">
+            本文探討了一種密碼學攻擊手法，引發社群好奇：這究竟是 AI 獨立自主重新發現的漏洞，還是美國國家安全局（NSA）自 2015 年起便已掌握的機密技術？這篇文章結合了密碼學歷史、AI 能力邊界與資安陰謀論色彩。
+        </div>
+        <div class="takeaways">
+            <div class="section-title">核心要點</div>
+            <ul>
+                <li>深入剖析特定橢圓曲線密碼學（ECC）攻擊的底層原理。</li>
+                <li>探討人工智慧在推導高階密碼學漏洞時的推論與盲點。</li>
+                <li>對比國家級情報機構與現代 AI 模型在安全研究上的發現時間差。</li>
+            </ul>
+        </div>
+        <div class="community-section">
+            <div class="community-reaction">
+                <strong>社群觀點：</strong>憑藉巨大的討論熱度與懸疑的標題，成為今日最吸睛的焦點話題，吸引大量密碼學專家與資安從業人員留言辯證。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=50762585" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 599 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 7: 總結頁 -->
+    <div class="card pulse-card">
+        <div class="card-header">
+            <h2 class="article-title" style="font-size: 1.8rem; cursor: default;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
+        </div>
+        <div class="pulse-content">
+            從今日 Hacker News 的熱門焦點可以看出，技術社群正同時站在「AI 賦能邊界拓展」與「底層資安/數學防線重構」的交會點上。無論是 AI 自主做出數學突破與密碼學發現、智慧硬體的背景自主探索，或是基礎設施面臨後量子密碼學的升級陣痛，都在在顯示軟體工程與科學研究正快速迎來由 AI 驅動的典範轉移。
+        </div>
+    </div>
+
+</div>
 
 </body>
 </html>
