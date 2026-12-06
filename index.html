@@ -14,7 +14,7 @@
         body {
             background-color: #0f172a;
             color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
             padding: 40px 20px;
         }
@@ -24,52 +24,52 @@
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 32px;
+            gap: 40px;
         }
 
-        .card {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        .slide {
+            background: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 32px;
+            padding: 40px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
-        .card:hover {
+        .slide:hover {
             border-color: #475569;
-            transform: translateY(-2px);
         }
 
-        .cover-card {
+        /* 封面頁樣式 */
+        .cover-slide {
             text-align: center;
-            padding: 48px 32px;
-            background: linear-gradient(135deg, #1e293b 0%, #1e1b4b 100%);
-            border: 1px solid #4338ca;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #3b82f633;
+            padding: 60px 40px;
         }
 
-        .cover-title {
+        .cover-slide h1 {
             font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
             background: linear-gradient(to right, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .cover-subtitle {
+        .cover-slide .subtitle {
             font-size: 1.2rem;
             color: #94a3b8;
             margin-bottom: 24px;
         }
 
-        .meta-info {
+        .cover-slide .date {
             font-size: 0.95rem;
-            color: #cbd5e1;
-            margin-bottom: 24px;
+            color: #38bdf8;
+            margin-bottom: 32px;
+            font-weight: 600;
         }
 
-        .tags {
+        .tags-container {
             display: flex;
             justify-content: center;
             gap: 12px;
@@ -77,88 +77,84 @@
         }
 
         .tag {
-            background-color: #312e81;
-            color: #a5b4fc;
+            background: #334155;
+            color: #38bdf8;
             padding: 6px 16px;
             border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid #4f46e5;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid #475569;
         }
 
-        .card-header {
+        /* 文章卡片樣式 */
+        .slide-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 16px;
-            gap: 16px;
+            margin-bottom: 20px;
+            gap: 20px;
         }
 
-        .article-title {
+        .article-title a {
             font-size: 1.5rem;
-            font-weight: 700;
-            color: #f8fafc;
+            color: #f1f5f9;
             text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            background-image: linear-gradient(to right, #60a5fa, #60a5fa);
+            background-repeat: no-repeat;
+            background-size: 0 2px;
+            background-position: 0 100%;
+            transition: background-size 0.3s ease, color 0.2s ease;
         }
 
-        .article-title:hover {
+        .article-title a:hover {
             color: #60a5fa;
+            background-size: 100% 2px;
         }
 
-        .article-title::after {
-            content: "↗";
-            font-size: 1.2rem;
-            opacity: 0.7;
-        }
-
-        .stats-badge {
-            background-color: #334155;
-            color: #e2e8f0;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
+        .meta-badge {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
             white-space: nowrap;
+            border: 1px solid #334155;
         }
 
         .section-title {
-            font-size: 0.9rem;
+            font-size: 1rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #94a3b8;
-            margin-bottom: 8px;
-            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 10px;
+            margin-top: 24px;
         }
 
         .core-insight {
+            color: #cbd5e1;
             font-size: 1.05rem;
-            color: #e2e8f0;
-            margin-bottom: 24px;
             line-height: 1.7;
+            background: #0f172a88;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
         }
 
-        .takeaways {
-            margin-bottom: 24px;
-        }
-
-        .takeaways ul {
+        .takeaways-list {
             list-style-type: none;
             display: flex;
             flex-direction: column;
             gap: 10px;
+            margin-top: 10px;
         }
 
-        .takeaways li {
+        .takeaways-list li {
             position: relative;
             padding-left: 24px;
             color: #cbd5e1;
-            font-size: 0.95rem;
         }
 
-        .takeaways li::before {
+        .takeaways-list li::before {
             content: "•";
             position: absolute;
             left: 8px;
@@ -166,55 +162,49 @@
             font-weight: bold;
         }
 
-        .community-section {
-            background-color: rgba(15, 23, 42, 0.6);
-            border-radius: 12px;
-            padding: 16px;
-            border: 1px solid #1e293b;
-        }
-
         .community-reaction {
             font-size: 0.95rem;
             color: #94a3b8;
-            margin-bottom: 16px;
+            margin-top: 20px;
+            margin-bottom: 24px;
         }
 
+        /* 按鈕樣式 */
         .hn-button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             background-color: #2563eb;
             color: #ffffff;
-            padding: 10px 20px;
+            padding: 12px 24px;
             border-radius: 8px;
-            font-weight: 600;
             text-decoration: none;
-            font-size: 0.9rem;
-            transition: background-color 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-            width: 100%;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
         }
 
         .hn-button:hover {
             background-color: #1d4ed8;
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+            transform: translateY(-1px);
         }
 
-        .pulse-card {
-            background: linear-gradient(135deg, #1e1b4b 100%, #0f172a 0%);
-            border: 1px solid #4f46e5;
+        .hn-button:active {
+            transform: translateY(0);
         }
 
-        .pulse-content {
+        /* 總結頁樣式 */
+        .summary-slide {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #38bdf833;
+        }
+
+        .summary-content {
             font-size: 1.1rem;
-            color: #e0e7ff;
-            line-height: 1.8;
-        }
-
-        @media (min-width: 768px) {
-            .hn-button {
-                width: auto;
-            }
+            color: #cbd5e1;
+            line-align: 1.8;
+            margin-top: 16px;
         }
     </style>
 </head>
@@ -223,149 +213,177 @@
 <div class="container">
 
     <!-- Slide 1: 封面頁 -->
-    <div class="card cover-card">
-        <h1 class="cover-title">Hacker News 每日科技熱點摘要</h1>
-        <p class="cover-subtitle">基於最新社群討論自動生成</p>
-        <div class="meta-info">生成日期：2026年12月05日</div>
-        <div class="tags">
-            <span class="tag">人工智慧</span>
-            <span class="tag">密碼學與資安</span>
-            <span class="tag">前沿數學與硬體</span>
+    <div class="slide cover-slide">
+        <h1>Hacker News 每日科技熱點摘要</h1>
+        <div class="subtitle">基於最新社群討論自動生成</div>
+        <div class="date">生成日期：2026年12月06日</div>
+        <div class="tags-container">
+            <span class="tag">#人工智慧與語音</span>
+            <span class="tag">#資訊安全與密碼學</span>
+            <span class="tag">#尖端科技趨勢</span>
         </div>
     </div>
 
-    <!-- Slide 2 -->
-    <div class="card">
-        <div class="card-header">
-            <a href="https://echo.ls/dots-cwc/" class="article-title" target="_blank" rel="noopener">My OpenAI Dot made a discovery without me asking</a>
-            <span class="stats-badge">491 points</span>
+    <!-- Slide 2: MAI Transcribe 2.5 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2 class="article-title">
+                <a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank">MAI Transcribe 2.5: The new frontier of speech recognition</a>
+            </h2>
+            <div class="meta-badge">165 points</div>
         </div>
+        
+        <div class="section-title">核心摘要 (Core Insight)</div>
         <div class="core-insight">
-            作者分享了其 OpenAI Dot 設備在未被主動要求的情況下，自動自主做出了一項新發現的驚奇體驗。這凸顯了智慧代理（AI Agents）在背景持續運作時，可能展現出超出人類預期的自主探索能力。
+            微軟推出 MAI Transcribe 2.5，標誌著語音識別技術的新突破。該系統大幅提升了在複雜噪音環境與多口音下的辨識準確率，為開發者帶來更強大的語音互動底層能力。
         </div>
-        <div class="takeaways">
-            <div class="section-title">核心要點</div>
-            <ul>
-                <li>AI 助理展現非預期的自主背景推理與探索行為。</li>
-                <li>引發社群對於「主動型 AI」邊界與控制權的熱烈討論。</li>
-                <li>展示了未來日常硬體結合先進 AI 模型的新可能互動模式。</li>
-            </ul>
+
+        <div class="section-title">關鍵要點 (Key Takeaways)</div>
+        <ul class="takeaways-list">
+            <li>模型架構升級，顯著降低高噪音與非標準口音的錯字率。</li>
+            <li>優化推論延遲，支援更即時的語音轉文字（STT）應用場景。</li>
+            <li>強化多語言混合識別與語意理解能力，提升跨語系互動體驗。</li>
+        </ul>
+
+        <div class="section-title">社群觀點與討論</div>
+        <div class="community-reaction">
+            開發者社群關注其與當前開源語音模型的效能對比，並討論其在企業級即時客服與會議記錄工具中的實際落地應用成本。
         </div>
-        <div class="community-section">
-            <div class="community-reaction">
-                <strong>社群觀點：</strong>這類「非預期自主性」觸動了開發者對於 AI 發展方向的好奇與恐懼雙重情緒，因而獲得極高關注與熱議。
-            </div>
-            <a href="https://news.ycombinator.com/item?id=50768834" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 204 則討論)</a>
-        </div>
+
+        <a href="https://news.ycombinator.com/item?id=50780836" target="_blank" class="hn-button">
+            前往 Hacker News 討論區 (含 36 則討論)
+        </a>
     </div>
 
-    <!-- Slide 3 -->
-    <div class="card">
-        <div class="card-header">
-            <a href="https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f" class="article-title" target="_blank" rel="noopener">What broke when I enabled PQC for Git and SSH</a>
-            <span class="stats-badge">69 points</span>
+    <!-- Slide 3: OpenSSH adds support for composite ML-DSA 87 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2 class="article-title">
+                <a href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94" target="_blank">OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</a>
+            </h2>
+            <div class="meta-badge">54 points</div>
         </div>
+        
+        <div class="section-title">核心摘要 (Core Insight)</div>
         <div class="core-insight">
-            本文記錄了開發者在 Git 與 SSH 協定中實際啟用後量子密碼學（PQC）時所遭遇的相容性問題與系統阻礙。這為正在過渡到後量子安全時代的軟體工程界提供了寶貴的實戰除錯經驗。
+            OpenSSH 官方正式加入對複合式後量子密碼學演算法（ML-DSA 87 與 ECDSA p384）的支援。這項更新協助系統管理員超前部署，防範未來量子運算對現行加密機制的威脅。
         </div>
-        <div class="takeaways">
-            <div class="section-title">核心要點</div>
-            <ul>
-                <li>點出當前 PQC 演算法在密鑰大小與握手效能上的實際瓶頸。</li>
-                <li>分析現有基礎設施（如 SSH/Git）升級時遭遇的相容性斷層。</li>
-                <li>提供開發者在實務上提早佈署後量子安全的真實踩坑紀錄。</li>
-            </ul>
+
+        <div class="section-title">關鍵要點 (Key Takeaways)</div>
+        <ul class="takeaways-list">
+            <li>採用複合式（Composite）設計，同時保留傳統成熟演算法與抗量子演算法的雙重保護。</li>
+            <li>實作 NIST 標準化的後量子簽章標準（ML-DSA），確保長期金鑰安全性。</li>
+            <li>維持對現有基礎設施的相容性，平滑過渡至後量子資安時代。</li>
+        </ul>
+
+        <div class="section-title">社群觀點與討論</div>
+        <div class="community-reaction">
+            資安從業者高度關注過渡期的效能開銷（如金鑰與簽章長度增加對連線握手的影響），並探討實務上導入複合式密碼學的最佳實踐。
         </div>
-        <div class="community-section">
-            <div class="community-reaction">
-                <strong>社群觀點：</strong>資安與基礎設施工程師高度關注 PQC 從理論走向實務落地時的陣痛期，引發了關於標準化進程的技術辯論。
-            </div>
-            <a href="https://news.ycombinator.com/item?id=50770294" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 21 則討論)</a>
-        </div>
+
+        <a href="https://news.ycombinator.com/item?id=50781297" target="_blank" class="hn-button">
+            前往 Hacker News 討論區 (含 13 則討論)
+        </a>
     </div>
 
-    <!-- Slide 4 -->
-    <div class="card">
-        <div class="card-header">
-            <a href="https://bspicesim.com/" class="article-title" target="_blank" rel="noopener">BetterSPICE is a free, open-source SPICE circuit simulator</a>
-            <span class="stats-badge">59 points</span>
+    <!-- Slide 4: Joint statement from Anthropic and OpenAI -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2 class="article-title">
+                <label>Joint statement from Anthropic and OpenAI on recent advances in cryptography</label>
+            </h2>
+            <div class="meta-badge">1060 points</div>
         </div>
+        
+        <div class="section-title">核心摘要 (Core Insight)</div>
         <div class="core-insight">
-            BetterSPICE 是一個全新的免費開源 SPICE 電路模擬器，旨在為硬體工程師與電子學愛好者提供現代化且高效能的電路設計模擬工具。它解決了傳統商業模擬軟體昂貴或開源工具介面過時的痛點。
+            Anthropic 與 OpenAI 罕見發表聯合聲明，共同探討近期密碼學的重大進展及其對 AI 安全與隱私保護的深遠影響。兩大巨頭呼籲產業界正視密碼學在確保強大 AI 系統安全邊界上的關鍵角色。
         </div>
-        <div class="takeaways">
-            <div class="section-title">核心要點</div>
-            <ul>
-                <li>提供現代化、開源且對開發者友善的電路模擬方案。</li>
-                <li>有助於降低硬體設計與嵌入式系統開發的入門門檻。</li>
-                <li>強調效能與可擴展性，吸引電子學社群的測試與貢獻。</li>
-            </ul>
+
+        <div class="section-title">關鍵要點 (Key Takeaways)</div>
+        <ul class="takeaways-list">
+            <li>強調隱私保護技術（如同態加密與零知識證明）在 AI 模型訓練與推論中的必要性。</li>
+            <li>宣示共同推動 AI 安全防護標準，防範惡意攻擊與模型權重遭竊。</li>
+            <li>呼籲跨企業合作，建立透明且安全的 AI 基礎設施防線。</li>
+        </ul>
+
+        <div class="section-title">社群觀點與討論</div>
+        <div class="community-reaction">
+            此篇獲得極高關注（破千分與數百則討論），HN 用戶熱烈議論競爭對手罕見聯手的背後意涵，以及密碼學技術是否將成為未來規範與監管 AI 的核心技術手段。
         </div>
-        <div class="community-section">
-            <div class="community-reaction">
-                <strong>社群觀點：</strong>Hacker News 的硬體與開源愛好者對於任何能改善 EDA（電子設計自動化）生態的優秀新工具都給予正面支持。
-            </div>
-            <a href="https://news.ycombinator.com/item?id=50770393" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 21 則討論)</a>
-        </div>
+
+        <a href="https://news.ycombinator.com/item?id=50775641" target="_blank" class="hn-button">
+            前往 Hacker News 討論區 (含 720 則討論)
+        </a>
     </div>
 
-    <!-- Slide 5 -->
-    <div class="card">
-        <div class="card-header">
-            <a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" class="article-title" target="_blank" rel="noopener">OpenAI: Smooth four-dimensional Poincaré conjecture disproved</a>
-            <span class="stats-badge">172 points</span>
+    <!-- Slide 5: Gaia unveils two-billion-star map -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2 class="article-title">
+                <a href="https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond" target="_blank">Gaia unveils two-billion-star map of our galaxy and beyond</a>
+            </h2>
+            <div class="meta-badge">104 points</div>
         </div>
+        
+        <div class="section-title">核心摘要 (Core Insight)</div>
         <div class="core-insight">
-            OpenAI 數學團隊發表預印本論文，利用霍瓦諾夫同調（Khovanov homology）偵測奇特四維球面，進而推翻了平滑四維龐加萊猜想（Smooth four-dimensional Poincaré conjecture）。這標誌著 AI 在純粹數學頂級難題上取得重大突破。
+            歐洲太空總署（ESA）的蓋亞（Gaia）任務釋出了包含超過二十億顆恆星的超高精度銀河系及星系外地圖。這份資料為天文學家提供了前所未有的宇宙三維結構與運動數據。
         </div>
-        <div class="takeaways">
-            <div class="section-title">核心要點</div>
-            <ul>
-                <li>利用先進 AI 與代數拓撲工具解決了長期懸而未決的數學難題。</li>
-                <li>展示 AI 在高深純數學領域中進行原創性定理證明的潛力。</li>
-                <li>論文發布於官方 math 專案庫，引發學術界與科技界的高度震動。</li>
-            </ul>
+
+        <div class="section-title">關鍵要點 (Key Takeaways)</div>
+        <ul class="takeaways-list">
+            <li>精確描繪了銀河系內外超過二十億個天體的精確位置、距離與移動軌跡。</li>
+            <li>提供豐富的光譜與物理特性數據，幫助科學家研究恆星演化與暗物質分佈。</li>
+            <li>所有龐大資料均對全球科學社群開放，加速天文學各領域的突破性研究。</li>
+        </ul>
+
+        <div class="section-title">社群觀點與討論</div>
+        <div class="community-reaction">
+            吸引了大量技術愛好者與資料科學家討論如何處理和視覺化如此龐大且高維度的天文資料集，並讚嘆人類觀測宇宙技術的飛躍。
         </div>
-        <div class="community-section">
-            <div class="community-reaction">
-                <strong>社群觀點：</strong>這類涉及頂尖數學突破的研究自然吸引了大量技術人員與數學愛好者深入探討其對科學研究範式的改變。
-            </div>
-            <a href="https://news.ycombinator.com/item?id=50769342" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 95 則討論)</a>
-        </div>
+
+        <a href="https://news.ycombinator.com/item?id=50780204" target="_blank" class="hn-button">
+            前往 Hacker News 討論區 (含 34 則討論)
+        </a>
     </div>
 
-    <!-- Slide 6 -->
-    <div class="card">
-        <div class="card-header">
-            <a href="https://an.dywa.ng/ecc.html" class="article-title" target="_blank" rel="noopener">Did AI rediscover a cryptographic attack NSA had known since 2015?</a>
-            <span class="stats-badge">859 points</span>
+    <!-- Slide 6: The bitter lesson for agent memory -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2 class="article-title">
+                <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank">The bitter lesson for agent memory</a>
+            </h2>
+            <div class="meta-badge">261 points</div>
         </div>
+        
+        <div class="section-title">核心摘要 (Core Insight)</div>
         <div class="core-insight">
-            本文探討了一種密碼學攻擊手法，引發社群好奇：這究竟是 AI 獨立自主重新發現的漏洞，還是美國國家安全局（NSA）自 2015 年起便已掌握的機密技術？這篇文章結合了密碼學歷史、AI 能力邊界與資安陰謀論色彩。
+            借鑒理查·薩頓（Richard Sutton）著名的「苦澀的教訓」，本文深入探討 AI 代理（Agent）記憶機制的發展瓶頸。文章指出，依賴人工設計的複雜記憶結構，往往最終會輸給依靠大規模運算與擴展基礎架構的通用學習方法。
         </div>
-        <div class="takeaways">
-            <div class="section-title">核心要點</div>
-            <ul>
-                <li>深入剖析特定橢圓曲線密碼學（ECC）攻擊的底層原理。</li>
-                <li>探討人工智慧在推導高階密碼學漏洞時的推論與盲點。</li>
-                <li>對比國家級情報機構與現代 AI 模型在安全研究上的發現時間差。</li>
-            </ul>
+
+        <div class="section-title">關鍵要點 (Key Takeaways)</div>
+        <ul class="takeaways-list">
+            <li>反思現行 AI Agent 過度設計的 RAG 與短期/長期記憶向量資料庫架構。</li>
+            <li>指出長期來看，利用大規模運算與模型原生擴展能力才是解決代理記憶的最佳解。</li>
+            <li>引發開發者重新思考如何設計更具通用性與彈性的 AI 互動工作流程。</li>
+        </ul>
+
+        <div class="section-title">社群觀點與討論</div>
+        <div class="community-reaction">
+            引起 AI 工程師社群的強烈共鳴，許多人分享在建構實際 Agent 產品時，面對記憶管理與上下文窗口過載的實務痛點與迷思。
         </div>
-        <div class="community-section">
-            <div class="community-reaction">
-                <strong>社群觀點：</strong>憑藉巨大的討論熱度與懸疑的標題，成為今日最吸睛的焦點話題，吸引大量密碼學專家與資安從業人員留言辯證。
-            </div>
-            <a href="https://news.ycombinator.com/item?id=50762585" class="hn-button" target="_blank" rel="noopener">前往 Hacker News 討論區 (含 599 則討論)</a>
-        </div>
+
+        <a href="https://news.ycombinator.com/item?id=50779419" target="_blank" class="hn-button">
+            前往 Hacker News 討論區 (含 86 則討論)
+        </a>
     </div>
 
     <!-- Slide 7: 總結頁 -->
-    <div class="card pulse-card">
-        <div class="card-header">
-            <h2 class="article-title" style="font-size: 1.8rem; cursor: default;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
-        </div>
-        <div class="pulse-content">
-            從今日 Hacker News 的熱門焦點可以看出，技術社群正同時站在「AI 賦能邊界拓展」與「底層資安/數學防線重構」的交會點上。無論是 AI 自主做出數學突破與密碼學發現、智慧硬體的背景自主探索，或是基礎設施面臨後量子密碼學的升級陣痛，都在在顯示軟體工程與科學研究正快速迎來由 AI 驅動的典範轉移。
+    <div class="slide summary-slide">
+        <h2 class="article-title" style="font-size: 1.8rem; color: #38bdf8;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
+        <div class="summary-content">
+            從今日 Hacker News 的熱門焦點可以看出，技術界正同時在多個前沿領域加速推進。一方面，AI 領域正從盲目追求功能轉向省思底層架構（如 Agent 記憶的苦澀教訓與語音辨識升級），並伴隨著巨頭罕見的技術安全宣言；另一方面，基礎設施與資安正積極迎接口量子時代（OpenSSH 的後量子演算法整合），搭配宏觀科學數據（Gaia 星圖）的爆發，顯示出開發者與研究人員正同步為更安全、智慧且宏大的數位未來做好準備。
         </div>
     </div>
 
