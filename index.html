@@ -9,19 +9,22 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
             background-color: #0f172a;
             color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             padding: 40px 20px;
+            min-height: 100vh;
         }
 
         .container {
+            width: 100%;
             max-width: 900px;
-            margin: 0 auto;
             display: flex;
             flex-direction: column;
             gap: 40px;
@@ -33,40 +36,54 @@
             border-radius: 16px;
             padding: 40px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .slide:hover {
-            border-color: #475569;
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
         }
 
         /* 封面頁樣式 */
         .cover-slide {
             text-align: center;
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #3b82f633;
             padding: 60px 40px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
         }
 
-        .cover-slide h1 {
+        .cover-slide::before {
+            display: none;
+        }
+
+        .cover-title {
             font-size: 2.5rem;
-            margin-bottom: 16px;
-            background: linear-gradient(to right, #60a5fa, #c084fc);
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
         }
 
-        .cover-slide .subtitle {
-            font-size: 1.2rem;
+        .cover-subtitle {
+            font-size: 1.1rem;
             color: #94a3b8;
             margin-bottom: 24px;
         }
 
-        .cover-slide .date {
+        .cover-date {
             font-size: 0.95rem;
             color: #38bdf8;
-            margin-bottom: 32px;
             font-weight: 600;
+            margin-bottom: 32px;
         }
 
         .tags-container {
@@ -78,66 +95,62 @@
 
         .tag {
             background: #334155;
-            color: #38bdf8;
+            color: #cbd5e1;
             padding: 6px 16px;
             border-radius: 20px;
-            font-size: 0.875rem;
+            font-size: 0.85rem;
             font-weight: 500;
             border: 1px solid #475569;
         }
 
-        /* 文章卡片樣式 */
+        /* 內容頁樣式 */
         .slide-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 20px;
-            gap: 20px;
+            gap: 16px;
         }
 
-        .article-title a {
+        .article-title {
             font-size: 1.5rem;
+            font-weight: 700;
             color: #f1f5f9;
             text-decoration: none;
-            background-image: linear-gradient(to right, #60a5fa, #60a5fa);
-            background-repeat: no-repeat;
-            background-size: 0 2px;
-            background-position: 0 100%;
-            transition: background-size 0.3s ease, color 0.2s ease;
+            line-height: 1.3;
+            transition: color 0.2s;
         }
 
-        .article-title a:hover {
+        .article-title:hover {
             color: #60a5fa;
-            background-size: 100% 2px;
         }
 
-        .meta-badge {
-            background: #0f172a;
-            color: #cbd5e1;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
+        .stats-badge {
+            background: #334155;
+            color: #38bdf8;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
             white-space: nowrap;
-            border: 1px solid #334155;
         }
 
         .section-title {
-            font-size: 1rem;
+            font-size: 0.95rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #38bdf8;
-            margin-bottom: 10px;
-            margin-top: 24px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: 700;
         }
 
         .core-insight {
-            color: #cbd5e1;
-            font-size: 1.05rem;
-            line-height: 1.7;
-            background: #0f172a88;
-            padding: 16px;
-            border-radius: 8px;
+            background: #0f172a;
+            padding: 16px 20px;
+            border-radius: 10px;
             border-left: 4px solid #3b82f6;
+            color: #e2e8f0;
+            font-size: 1rem;
+            line-height: 1.5;
         }
 
         .takeaways-list {
@@ -145,43 +158,52 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-top: 10px;
         }
 
         .takeaways-list li {
             position: relative;
-            padding-left: 24px;
+            padding-left: 20px;
             color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.4;
         }
 
         .takeaways-list li::before {
-            content: "•";
+            content: '▪';
             position: absolute;
-            left: 8px;
-            color: #38bdf8;
+            left: 0;
+            color: #8b5cf6;
             font-weight: bold;
         }
 
-        .community-reaction {
-            font-size: 0.95rem;
-            color: #94a3b8;
-            margin-top: 20px;
-            margin-bottom: 24px;
+        .community-section {
+            background: #111827;
+            padding: 16px 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
-        /* 按鈕樣式 */
+        .community-text {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
         .hn-button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             background-color: #2563eb;
             color: #ffffff;
-            padding: 12px 24px;
+            padding: 10px 20px;
             border-radius: 8px;
-            text-decoration: none;
+            font-size: 0.9rem;
             font-weight: 600;
-            font-size: 0.95rem;
-            transition: background-color 0.2s ease, transform 0.1s ease;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.1s;
+            align-self: flex-start;
             box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
         }
 
@@ -190,204 +212,191 @@
             transform: translateY(-1px);
         }
 
-        .hn-button:active {
-            transform: translateY(0);
-        }
-
         /* 總結頁樣式 */
         .summary-slide {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #38bdf833;
+            background: linear-gradient(135deg, #1e293b, #111827);
+            border: 1px solid #3b82f6;
         }
 
         .summary-content {
             font-size: 1.1rem;
-            color: #cbd5e1;
-            line-align: 1.8;
-            margin-top: 16px;
+            line-height: 1.6;
+            color: #e2e8f0;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <!-- Slide 1: 封面頁 -->
-    <div class="slide cover-slide">
-        <h1>Hacker News 每日科技熱點摘要</h1>
-        <div class="subtitle">基於最新社群討論自動生成</div>
-        <div class="date">生成日期：2026年12月06日</div>
-        <div class="tags-container">
-            <span class="tag">#人工智慧與語音</span>
-            <span class="tag">#資訊安全與密碼學</span>
-            <span class="tag">#尖端科技趨勢</span>
+        <!-- 封面頁 (Slide 1) -->
+        <div class="slide cover-slide">
+            <h1 class="cover-title">Hacker News 每日科技熱點摘要</h1>
+            <p class="cover-subtitle">基於最新社群討論自動生成</p>
+            <div class="cover-date">生成日期：2026年12月07日</div>
+            <div class="tags-container">
+                <span class="tag">#FormalVerification</span>
+                <span class="tag">#AIAssistants</span>
+                <span class="tag">#SystemEngineering</span>
+            </div>
         </div>
+
+        <!-- 文章 1 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://www.math.ias.edu/~bhatt/resolutions/index.html" class="article-title" target="_blank">Anonymous Lean proof of resolution of singularities</a>
+                <span class="stats-badge">353 points</span>
+            </div>
+            <div>
+                <div class="section-title">核心摘要 (Core Insight)</div>
+                <div class="core-insight">
+                    數學界迎來重大里程碑，匿名研究者利用 Lean 互動式定理證明器完成了「奇異點解消」（Resolution of Singularities）的機械化形式化證明。這項成就證明了高度複雜的代數幾何定理能夠透過電腦進行嚴格驗證，大幅提升現代數學證明的可靠性。
+                </div>
+            </div>
+            <div>
+                <div class="section-title">關鍵要點 (Key Takeaways)</div>
+                <ul class="takeaways-list">
+                    <li>採用 Lean 證明器實現了過去被認為極度繁複且容易出錯的高階代數幾何證明。</li>
+                    <li>匿名機制的背後展現了開源數學社群在協作與形式化驗證上的強大動能。</li>
+                    <li>為未來依賴電腦輔助驗證的大型數學理論奠定重要的基礎。</li>
+                </ul>
+            </div>
+            <div class="community-section">
+                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
+                <div class="community-text">
+                    此議題在 HN 上引發數學家與軟體工程師的高度熱議，眾人對於「匿名發表」背後的推手以及形式化數學（Formal Mathematics）的未來發展感到無比興奮與好奇。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50790089" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 202 則討論)</a>
+            </div>
+        </div>
+
+        <!-- 文章 2 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://hy.tencent.ai/research/hymath?langVersion=en" class="article-title" target="_blank">Making open-source models reliable research assistants for mathematicians</a>
+                <span class="stats-badge">871 points</span>
+            </div>
+            <div>
+                <div class="section-title">核心摘要 (Core Insight)</div>
+                <div class="core-insight">
+                    騰訊研究團隊推出了針對數學領域優化的開源模型專案（HyMath），旨在克服大語言模型在邏輯推導上的幻覺問題。該專案透過結合形式化語言與嚴謹的訓練策略，致力於讓開源 AI 模型成為數學研究人員真正可靠的數位助手。
+                </div>
+            </div>
+            <div>
+                <div class="section-title">關鍵要點 (Key Takeaways)</div>
+                <ul class="takeaways-list">
+                    <li>專注於解決當前 AI 模型在處理高等數學、符號運算與證明時的不可靠性。</li>
+                    <li>強調開源模型的透明度與可定製性，讓學術界能夠安心應用於前沿研究。</li>
+                    <li>展示了 AI 技術與傳統嚴謹學科（如數學）深度結合的巨大潛力。</li>
+                </ul>
+            </div>
+            <div class="community-section">
+                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
+                <div class="community-text">
+                    作為今日熱度最高的主題，社群高度關注開源模型在專業學術領域追趕甚至超越閉源商業模型的可能性，並就 AI 在證明過程中的輔助邊界展開深度辯論。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50784883" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 309 則討論)</a>
+            </div>
+        </div>
+
+        <!-- 文章 3 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://predictabledesigns.com/hardware-design-rules-never-break/" class="article-title" target="_blank">Hardware design rules you should never break</a>
+                <span class="stats-badge">133 points</span>
+            </div>
+            <div>
+                <div class="section-title">核心摘要 (Core Insight)</div>
+                <div class="core-insight">
+                    本文針對硬體開發者與新創團隊，整理了一系列在實體產品設計與電路板佈局中絕不能觸碰的黃金法則。透過血淚經驗的分享，幫助工程師避開代價高昂的硬體重製（Re-spin）錯誤。
+                </div>
+            </div>
+            <div>
+                <div class="section-title">關鍵要點 (Key Takeaways)</div>
+                <ul class="takeaways-list">
+                    <li>深入探討零件供應鏈、原型設計到量產階段最容易被忽視的致命盲點。</li>
+                    <li>強調「可製造性設計」（DFM）與早期測試對控制硬體開發成本的關鍵作用。</li>
+                    <li>提供實務導向的檢核清單，有效降低硬體失敗率。</li>
+                </ul>
+            </div>
+            <div class="community-section">
+                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
+                <div class="community-text">
+                    吸引了眾多硬體工程師與嵌入式開發者共鳴，留言區紛紛分享各自在實務產品開發中踩過的坑與慘痛教訓，實用價值極高。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50753954" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 39 則討論)</a>
+            </div>
+        </div>
+
+        <!-- 文章 4 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://www.lesswrong.com/posts/JgPRrqnRHqENDmTCy/i-spent-usd715-trying-to-claim-the-pangram-bounty-using-the" class="article-title" target="_blank">I spent $715 trying to claim the Pangram bounty using the LessWrong corpus</a>
+                <span class="stats-badge">125 points</span>
+            </div>
+            <div>
+                <div class="section-title">核心摘要 (Core Insight)</div>
+                <div class="core-insight">
+                    作者分享了他花費 715 美元運算成本，企圖利用 LessWrong 語料庫來破解特定文字拼寫或全字母句（Pangram）懸賞挑戰的完整歷程。文章生動記錄了算力成本、演算法優化以及最終挑戰未果的現實反思。
+                </div>
+            </div>
+            <div>
+                <div class="section-title">關鍵要點 (Key Takeaways)</div>
+                <ul class="takeaways-list">
+                    <li>細緻拆解了大規模文字數據處理與窮舉搜尋的雲端運算開銷。</li>
+                    <li>探討了利用特定結構化文本進行自動化解題的策略與極限。</li>
+                    <li>展現了個人開發者在面對具挑戰性懸賞題目時的實驗精神與成本效益評估。</li>
+                </ul>
+            </div>
+            <div class="community-section">
+                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
+                <div class="community-text">
+                    HN 讀者對這種充滿極客精神的「小型冒險」展現濃厚興趣，並針對運算資源配置、機率分佈以及懸賞機制的經濟學效益展開趣味討論。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50790598" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 88 則討論)</a>
+            </div>
+        </div>
+
+        <!-- 文章 5 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://chetaslua.github.io/pelican-ride/" class="article-title" target="_blank">Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single &lt;pre&gt;</a>
+                <span class="stats-badge">395 points</span>
+            </div>
+            <div>
+                <div class="section-title">核心摘要 (Core Insight)</div>
+                <div class="core-insight">
+                    這是一個令人驚嘆的網頁前端創意專案，開發者僅透過單一個 HTML 的 &lt;pre&gt; 標籤，就實現了 3D 鵜鶘騎腳踏車的流暢動畫與渲染效果。它展現了純粹的字元藝術（ASCII Art）與現代網頁效能的極致結合。
+                </div>
+            </div>
+            <div>
+                <div class="section-title">關鍵要點 (Key Takeaways)</div>
+                <ul class="takeaways-list">
+                    <li>完全不依賴大型繪圖庫或複雜 Canvas，純粹利用文字渲染達成 3D 視覺效果。</li>
+                    <li>展現了極高的程式碼優化技巧與對 DOM 操作的高效掌握。</li>
+                    <li>為復古審美與現代前端技術的交融提供了優秀的示範。</li>
+                </ul>
+            </div>
+            <div class="community-section">
+                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
+                <div class="community-text">
+                    這類兼具技術展示與極高娛樂性的專案一向是 HN 的最愛，社群成員紛紛驚嘆於開發者的想像力，並深入探討底層的字元座標計算邏輯。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50790743" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 84 則討論)</a>
+            </div>
+        </div>
+
+        <!-- 總結頁 (Final Slide) -->
+        <div class="slide summary-slide">
+            <div class="slide-header">
+                <h2 class="article-title" style="color: #60a5fa;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
+            </div>
+            <div class="summary-content">
+                今天的 Hacker News 呈現出一個有趣的雙軌對比：一方面，以 <strong>Lean 證明器</strong>與 <strong>HyMath 數學模型</strong>為代表的浪潮顯示出，AI 與形式化工具正加速深入傳統高等數學與嚴謹邏輯領域，推動學術研究的自動化與可靠化；另一方面，從<strong>硬體防錯指南</strong>、<strong>趣味懸賞實驗</strong>到<strong>單標籤 ASCII 3D 動畫</strong>，開發者們依舊熱衷於探索基礎工程的極限、成本效益與純粹的極客創造力。這反映出當前科技社群正同步在「深度理論自動化」與「務實且充滿靈魂的微型創新」中雙線並進。
+            </div>
+        </div>
+
     </div>
-
-    <!-- Slide 2: MAI Transcribe 2.5 -->
-    <div class="slide">
-        <div class="slide-header">
-            <h2 class="article-title">
-                <a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank">MAI Transcribe 2.5: The new frontier of speech recognition</a>
-            </h2>
-            <div class="meta-badge">165 points</div>
-        </div>
-        
-        <div class="section-title">核心摘要 (Core Insight)</div>
-        <div class="core-insight">
-            微軟推出 MAI Transcribe 2.5，標誌著語音識別技術的新突破。該系統大幅提升了在複雜噪音環境與多口音下的辨識準確率，為開發者帶來更強大的語音互動底層能力。
-        </div>
-
-        <div class="section-title">關鍵要點 (Key Takeaways)</div>
-        <ul class="takeaways-list">
-            <li>模型架構升級，顯著降低高噪音與非標準口音的錯字率。</li>
-            <li>優化推論延遲，支援更即時的語音轉文字（STT）應用場景。</li>
-            <li>強化多語言混合識別與語意理解能力，提升跨語系互動體驗。</li>
-        </ul>
-
-        <div class="section-title">社群觀點與討論</div>
-        <div class="community-reaction">
-            開發者社群關注其與當前開源語音模型的效能對比，並討論其在企業級即時客服與會議記錄工具中的實際落地應用成本。
-        </div>
-
-        <a href="https://news.ycombinator.com/item?id=50780836" target="_blank" class="hn-button">
-            前往 Hacker News 討論區 (含 36 則討論)
-        </a>
-    </div>
-
-    <!-- Slide 3: OpenSSH adds support for composite ML-DSA 87 -->
-    <div class="slide">
-        <div class="slide-header">
-            <h2 class="article-title">
-                <a href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94" target="_blank">OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</a>
-            </h2>
-            <div class="meta-badge">54 points</div>
-        </div>
-        
-        <div class="section-title">核心摘要 (Core Insight)</div>
-        <div class="core-insight">
-            OpenSSH 官方正式加入對複合式後量子密碼學演算法（ML-DSA 87 與 ECDSA p384）的支援。這項更新協助系統管理員超前部署，防範未來量子運算對現行加密機制的威脅。
-        </div>
-
-        <div class="section-title">關鍵要點 (Key Takeaways)</div>
-        <ul class="takeaways-list">
-            <li>採用複合式（Composite）設計，同時保留傳統成熟演算法與抗量子演算法的雙重保護。</li>
-            <li>實作 NIST 標準化的後量子簽章標準（ML-DSA），確保長期金鑰安全性。</li>
-            <li>維持對現有基礎設施的相容性，平滑過渡至後量子資安時代。</li>
-        </ul>
-
-        <div class="section-title">社群觀點與討論</div>
-        <div class="community-reaction">
-            資安從業者高度關注過渡期的效能開銷（如金鑰與簽章長度增加對連線握手的影響），並探討實務上導入複合式密碼學的最佳實踐。
-        </div>
-
-        <a href="https://news.ycombinator.com/item?id=50781297" target="_blank" class="hn-button">
-            前往 Hacker News 討論區 (含 13 則討論)
-        </a>
-    </div>
-
-    <!-- Slide 4: Joint statement from Anthropic and OpenAI -->
-    <div class="slide">
-        <div class="slide-header">
-            <h2 class="article-title">
-                <label>Joint statement from Anthropic and OpenAI on recent advances in cryptography</label>
-            </h2>
-            <div class="meta-badge">1060 points</div>
-        </div>
-        
-        <div class="section-title">核心摘要 (Core Insight)</div>
-        <div class="core-insight">
-            Anthropic 與 OpenAI 罕見發表聯合聲明，共同探討近期密碼學的重大進展及其對 AI 安全與隱私保護的深遠影響。兩大巨頭呼籲產業界正視密碼學在確保強大 AI 系統安全邊界上的關鍵角色。
-        </div>
-
-        <div class="section-title">關鍵要點 (Key Takeaways)</div>
-        <ul class="takeaways-list">
-            <li>強調隱私保護技術（如同態加密與零知識證明）在 AI 模型訓練與推論中的必要性。</li>
-            <li>宣示共同推動 AI 安全防護標準，防範惡意攻擊與模型權重遭竊。</li>
-            <li>呼籲跨企業合作，建立透明且安全的 AI 基礎設施防線。</li>
-        </ul>
-
-        <div class="section-title">社群觀點與討論</div>
-        <div class="community-reaction">
-            此篇獲得極高關注（破千分與數百則討論），HN 用戶熱烈議論競爭對手罕見聯手的背後意涵，以及密碼學技術是否將成為未來規範與監管 AI 的核心技術手段。
-        </div>
-
-        <a href="https://news.ycombinator.com/item?id=50775641" target="_blank" class="hn-button">
-            前往 Hacker News 討論區 (含 720 則討論)
-        </a>
-    </div>
-
-    <!-- Slide 5: Gaia unveils two-billion-star map -->
-    <div class="slide">
-        <div class="slide-header">
-            <h2 class="article-title">
-                <a href="https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond" target="_blank">Gaia unveils two-billion-star map of our galaxy and beyond</a>
-            </h2>
-            <div class="meta-badge">104 points</div>
-        </div>
-        
-        <div class="section-title">核心摘要 (Core Insight)</div>
-        <div class="core-insight">
-            歐洲太空總署（ESA）的蓋亞（Gaia）任務釋出了包含超過二十億顆恆星的超高精度銀河系及星系外地圖。這份資料為天文學家提供了前所未有的宇宙三維結構與運動數據。
-        </div>
-
-        <div class="section-title">關鍵要點 (Key Takeaways)</div>
-        <ul class="takeaways-list">
-            <li>精確描繪了銀河系內外超過二十億個天體的精確位置、距離與移動軌跡。</li>
-            <li>提供豐富的光譜與物理特性數據，幫助科學家研究恆星演化與暗物質分佈。</li>
-            <li>所有龐大資料均對全球科學社群開放，加速天文學各領域的突破性研究。</li>
-        </ul>
-
-        <div class="section-title">社群觀點與討論</div>
-        <div class="community-reaction">
-            吸引了大量技術愛好者與資料科學家討論如何處理和視覺化如此龐大且高維度的天文資料集，並讚嘆人類觀測宇宙技術的飛躍。
-        </div>
-
-        <a href="https://news.ycombinator.com/item?id=50780204" target="_blank" class="hn-button">
-            前往 Hacker News 討論區 (含 34 則討論)
-        </a>
-    </div>
-
-    <!-- Slide 6: The bitter lesson for agent memory -->
-    <div class="slide">
-        <div class="slide-header">
-            <h2 class="article-title">
-                <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank">The bitter lesson for agent memory</a>
-            </h2>
-            <div class="meta-badge">261 points</div>
-        </div>
-        
-        <div class="section-title">核心摘要 (Core Insight)</div>
-        <div class="core-insight">
-            借鑒理查·薩頓（Richard Sutton）著名的「苦澀的教訓」，本文深入探討 AI 代理（Agent）記憶機制的發展瓶頸。文章指出，依賴人工設計的複雜記憶結構，往往最終會輸給依靠大規模運算與擴展基礎架構的通用學習方法。
-        </div>
-
-        <div class="section-title">關鍵要點 (Key Takeaways)</div>
-        <ul class="takeaways-list">
-            <li>反思現行 AI Agent 過度設計的 RAG 與短期/長期記憶向量資料庫架構。</li>
-            <li>指出長期來看，利用大規模運算與模型原生擴展能力才是解決代理記憶的最佳解。</li>
-            <li>引發開發者重新思考如何設計更具通用性與彈性的 AI 互動工作流程。</li>
-        </ul>
-
-        <div class="section-title">社群觀點與討論</div>
-        <div class="community-reaction">
-            引起 AI 工程師社群的強烈共鳴，許多人分享在建構實際 Agent 產品時，面對記憶管理與上下文窗口過載的實務痛點與迷思。
-        </div>
-
-        <a href="https://news.ycombinator.com/item?id=50779419" target="_blank" class="hn-button">
-            前往 Hacker News 討論區 (含 86 則討論)
-        </a>
-    </div>
-
-    <!-- Slide 7: 總結頁 -->
-    <div class="slide summary-slide">
-        <h2 class="article-title" style="font-size: 1.8rem; color: #38bdf8;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
-        <div class="summary-content">
-            從今日 Hacker News 的熱門焦點可以看出，技術界正同時在多個前沿領域加速推進。一方面，AI 領域正從盲目追求功能轉向省思底層架構（如 Agent 記憶的苦澀教訓與語音辨識升級），並伴隨著巨頭罕見的技術安全宣言；另一方面，基礎設施與資安正積極迎接口量子時代（OpenSSH 的後量子演算法整合），搭配宏觀科學數據（Gaia 星圖）的爆發，顯示出開發者與研究人員正同步為更安全、智慧且宏大的數位未來做好準備。
-        </div>
-    </div>
-
-</div>
 
 </body>
 </html>
