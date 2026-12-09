@@ -15,75 +15,69 @@
         body {
             background-color: #0f172a;
             color: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            line-height: 1.6;
             padding: 40px 20px;
-            min-height: 100vh;
         }
 
         .container {
-            width: 100%;
             max-width: 900px;
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
+            margin: 0 auto;
         }
 
+        /* Slide / Card Styling */
         .slide {
             background: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
             padding: 40px;
+            margin-bottom: 30px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .slide:hover {
+            border-color: #475569;
+        }
+
+        /* Cover Slide */
+        .cover-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #3b82f6;
             position: relative;
             overflow: hidden;
         }
 
-        .slide::before {
+        .cover-slide::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            width: 6px;
-            height: 100%;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-        }
-
-        /* 封面頁樣式 */
-        .cover-slide {
-            text-align: center;
-            padding: 60px 40px;
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-        }
-
-        .cover-slide::before {
-            display: none;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
         }
 
         .cover-title {
             font-size: 2.5rem;
             font-weight: 800;
-            background: linear-gradient(135deg, #60a5fa, #c084fc);
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 12px;
         }
 
         .cover-subtitle {
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             color: #94a3b8;
             margin-bottom: 24px;
         }
 
         .cover-date {
-            font-size: 0.95rem;
+            font-size: 0.955rem;
             color: #38bdf8;
             font-weight: 600;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
         }
 
         .tags-container {
@@ -94,39 +88,43 @@
         }
 
         .tag {
-            background: #334155;
-            color: #cbd5e1;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
             padding: 6px 16px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.875rem;
             font-weight: 500;
-            border: 1px solid #475569;
+            border: 1px solid rgba(59, 130, 246, 0.3);
         }
 
-        /* 內容頁樣式 */
-        .slide-header {
+        /* Article Slide Styling */
+        .article-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 16px;
+            margin-bottom: 20px;
+            gap: 20px;
         }
 
         .article-title {
             font-size: 1.5rem;
             font-weight: 700;
+        }
+
+        .article-title a {
             color: #f1f5f9;
             text-decoration: none;
-            line-height: 1.3;
             transition: color 0.2s;
         }
 
-        .article-title:hover {
-            color: #60a5fa;
+        .article-title a:hover {
+            color: #38bdf8;
+            text-decoration: underline;
         }
 
-        .stats-badge {
+        .meta-badge {
             background: #334155;
-            color: #38bdf8;
+            color: #cbd5e1;
             padding: 4px 10px;
             border-radius: 6px;
             font-size: 0.8rem;
@@ -135,76 +133,72 @@
         }
 
         .section-title {
-            font-size: 0.95rem;
+            font-size: 1rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #94a3b8;
+            color: #38bdf8;
             margin-bottom: 8px;
             font-weight: 700;
         }
 
         .core-insight {
-            background: #0f172a;
-            padding: 16px 20px;
-            border-radius: 10px;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+            background: rgba(15, 23, 42, 0.4);
+            padding: 16px;
+            border-radius: 8px;
             border-left: 4px solid #3b82f6;
-            color: #e2e8f0;
-            font-size: 1rem;
-            line-height: 1.5;
         }
 
         .takeaways-list {
             list-style-type: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            margin-bottom: 24px;
         }
 
         .takeaways-list li {
             position: relative;
-            padding-left: 20px;
-            color: #cbd5e1;
-            font-size: 0.95rem;
-            line-height: 1.4;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            color: #e2e8f0;
         }
 
         .takeaways-list li::before {
-            content: '▪';
+            content: "•";
             position: absolute;
             left: 0;
             color: #8b5cf6;
             font-weight: bold;
+            font-size: 1.2rem;
+            line-height: 1;
         }
 
         .community-section {
-            background: #111827;
-            padding: 16px 20px;
-            border-radius: 10px;
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            margin-top: 20px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
-        .community-text {
-            font-size: 0.9rem;
+        .community-reaction {
+            font-size: 0.95rem;
             color: #94a3b8;
-            line-height: 1.4;
         }
 
         .hn-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            display: inline-block;
             background-color: #2563eb;
             color: #ffffff;
             padding: 10px 20px;
             border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
             text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
             transition: background-color 0.2s, transform 0.1s;
             align-self: flex-start;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
         }
 
         .hn-button:hover {
@@ -212,16 +206,36 @@
             transform: translateY(-1px);
         }
 
-        /* 總結頁樣式 */
-        .summary-slide {
-            background: linear-gradient(135deg, #1e293b, #111827);
-            border: 1px solid #3b82f6;
+        /* Final Slide Styling */
+        .final-slide {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #8b5cf6;
         }
 
-        .summary-content {
-            font-size: 1.1rem;
-            line-height: 1.6;
+        .final-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #c084fc;
+        }
+
+        .final-content {
             color: #e2e8f0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .slide {
+                padding: 20px;
+            }
+            .cover-title {
+                font-size: 2rem;
+            }
+            .article-header {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
     </style>
 </head>
@@ -229,170 +243,168 @@
 
     <div class="container">
 
-        <!-- 封面頁 (Slide 1) -->
+        <!-- Slide 1: 封面頁 -->
         <div class="slide cover-slide">
             <h1 class="cover-title">Hacker News 每日科技熱點摘要</h1>
             <p class="cover-subtitle">基於最新社群討論自動生成</p>
-            <div class="cover-date">生成日期：2026年12月07日</div>
+            <div class="cover-date">生成日期：2026年12月09日</div>
             <div class="tags-container">
                 <span class="tag">#FormalVerification</span>
-                <span class="tag">#AIAssistants</span>
-                <span class="tag">#SystemEngineering</span>
+                <span class="tag">#AIAndModels</span>
+                <span class="tag">#ComputerHistory</span>
             </div>
         </div>
 
-        <!-- 文章 1 -->
+        <!-- Slide 2: Anneal -->
         <div class="slide">
-            <div class="slide-header">
-                <a href="https://www.math.ias.edu/~bhatt/resolutions/index.html" class="article-title" target="_blank">Anonymous Lean proof of resolution of singularities</a>
-                <span class="stats-badge">353 points</span>
+            <div class="article-header">
+                <h2 class="article-title">
+                    <a href="https://github.com/google/anneal" target="_blank">Anneal – Formal verification for Rust programs in Lean 4</a>
+                </h2>
+                <span class="meta-badge">383 points</span>
             </div>
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    數學界迎來重大里程碑，匿名研究者利用 Lean 互動式定理證明器完成了「奇異點解消」（Resolution of Singularities）的機械化形式化證明。這項成就證明了高度複雜的代數幾何定理能夠透過電腦進行嚴格驗證，大幅提升現代數學證明的可靠性。
-                </div>
+            
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                Google 推出的 Anneal 專案旨在結合 Rust 的記憶體安全與 Lean 4 的形式化驗證（Formal Verification）。它解決了在複雜軟體開發中，如何以數學嚴謹性證明程式碼正確性並消除邊界錯誤的痛點。
             </div>
-            <div>
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul class="takeaways-list">
-                    <li>採用 Lean 證明器實現了過去被認為極度繁複且容易出錯的高階代數幾何證明。</li>
-                    <li>匿名機制的背後展現了開源數學社群在協作與形式化驗證上的強大動能。</li>
-                    <li>為未來依賴電腦輔助驗證的大型數學理論奠定重要的基礎。</li>
-                </ul>
-            </div>
+
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways-list">
+                <li>將 Rust 程式碼與 Lean 4 互動式定理證明器深度對接，提供強大的型別與邏輯保證。</li>
+                <li>由 Google 官方開發與維護，顯示大型科技巨頭對高可靠性系統編碼工具的持續投入。</li>
+                <li>為系統級軟體工程帶來全新範式，特別適用於安全攸關（Mission-critical）的基礎設施。</li>
+            </ul>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
-                <div class="community-text">
-                    此議題在 HN 上引發數學家與軟體工程師的高度熱議，眾人對於「匿名發表」背後的推手以及形式化數學（Formal Mathematics）的未來發展感到無比興奮與好奇。
+                <div class="community-reaction">
+                    <strong>社群觀點：</strong>此專案吸引了程式語言設計者與學術界的熱烈討論，開發者們高度關注形式化驗證在主流工業級語言（如 Rust）中的實用化進展與學習曲線。
                 </div>
-                <a href="https://news.ycombinator.com/item?id=50790089" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 202 則討論)</a>
+                <a href="https://news.ycombinator.com/item?id=50818064" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 116 則討論)</a>
             </div>
         </div>
 
-        <!-- 文章 2 -->
+        <!-- Slide 3: Kodak Microfilm -->
         <div class="slide">
-            <div class="slide-header">
-                <a href="https://hy.tencent.ai/research/hymath?langVersion=en" class="article-title" target="_blank">Making open-source models reliable research assistants for mathematicians</a>
-                <span class="stats-badge">871 points</span>
+            <div class="article-header">
+                <h2 class="article-title">
+                    <a href="https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/" target="_blank">Kodak Revives Microfilm for Long-Term Records Preservation</a>
+                </h2>
+                <span class="meta-badge">152 points</span>
             </div>
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    騰訊研究團隊推出了針對數學領域優化的開源模型專案（HyMath），旨在克服大語言模型在邏輯推導上的幻覺問題。該專案透過結合形式化語言與嚴謹的訓練策略，致力於讓開源 AI 模型成為數學研究人員真正可靠的數位助手。
-                </div>
+            
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                面對數位資料老化、雲端伺服器故障及格式過時的長期隱患，柯達（Kodak）宣佈重啟微縮膠片（Microfilm）業務。此舉旨在為企業與檔案館提供不受電力或數位解碼限制、能保存數百年的終極長期資料保存方案。
             </div>
-            <div>
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul class="takeaways-list">
-                    <li>專注於解決當前 AI 模型在處理高等數學、符號運算與證明時的不可靠性。</li>
-                    <li>強調開源模型的透明度與可定製性，讓學術界能夠安心應用於前沿研究。</li>
-                    <li>展示了 AI 技術與傳統嚴謹學科（如數學）深度結合的巨大潛力。</li>
-                </ul>
-            </div>
+
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways-list">
+                <li>逆向潮流的「復古」技術創新，強調實體類比媒體在數位時代「免電、防駭、長壽」的獨特韌性。</li>
+                <li>解決現代雲端儲存與磁帶機隨時間推移可能面臨的相容性與資料腐爛（Data Rot）危機。</li>
+                <li>專為政府、金融、醫療等需要極端合規與世紀級歸檔需求的組織設計。</li>
+            </ul>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
-                <div class="community-text">
-                    作為今日熱度最高的主題，社群高度關注開源模型在專業學術領域追趕甚至超越閉源商業模型的可能性，並就 AI 在證明過程中的輔助邊界展開深度辯論。
+                <div class="community-reaction">
+                    <strong>社群觀點：</strong>HN 上的駭客們對這種「科技復古主義」感到既驚訝又實用，許多人深入探討了數位黑洞（Digital Dark Age）現象，並認同類比備份在現代資安與災難復原中的必要性。
                 </div>
-                <a href="https://news.ycombinator.com/item?id=50784883" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 309 則討論)</a>
+                <a href="https://news.ycombinator.com/item?id=50818663" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 73 則討論)</a>
             </div>
         </div>
 
-        <!-- 文章 3 -->
+        <!-- Slide 4: Nano Banana 3 -->
         <div class="slide">
-            <div class="slide-header">
-                <a href="https://predictabledesigns.com/hardware-design-rules-never-break/" class="article-title" target="_blank">Hardware design rules you should never break</a>
-                <span class="stats-badge">133 points</span>
+            <div class="article-header">
+                <h2 class="article-title">
+                    <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank">Nano Banana 3</a>
+                </h2>
+                <span class="meta-badge">1101 points</span>
             </div>
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    本文針對硬體開發者與新創團隊，整理了一系列在實體產品設計與電路板佈局中絕不能觸碰的黃金法則。透過血淚經驗的分享，幫助工程師避開代價高昂的硬體重製（Re-spin）錯誤。
-                </div>
+            
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                作為今日熱度最高的主題，Google 發布了 Gemini 模型家族的最新研究進展——Nano Banana 3。該模型在輕量化端側 AI（Edge AI）效能與高效率運算上取得重大突破，引發開發者社群對下一代行動與裝置端智慧的高度關注。
             </div>
-            <div>
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul class="takeaways-list">
-                    <li>深入探討零件供應鏈、原型設計到量產階段最容易被忽視的致命盲點。</li>
-                    <li>強調「可製造性設計」（DFM）與早期測試對控制硬體開發成本的關鍵作用。</li>
-                    <li>提供實務導向的檢核清單，有效降低硬體失敗率。</li>
-                </ul>
-            </div>
+
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways-list">
+                <li>展現 Google 在端側大模型（On-device LLMs）持續優化延遲與功耗的頂尖技術實力。</li>
+                <li>大幅提升邊緣運算裝置的即時推理能力，擴展了消費性電子產品在離線 AI 應用的邊界。</li>
+                <li>模型命名與發布形式引發社群熱烈猜測與技術解構，成為當前 AI 領域的風向標。</li>
+            </ul>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
-                <div class="community-text">
-                    吸引了眾多硬體工程師與嵌入式開發者共鳴，留言區紛紛分享各自在實務產品開發中踩過的坑與慘痛教訓，實用價值極高。
+                <div class="community-reaction">
+                    <strong>社群觀點：</strong>高達上千點的熱度顯示開發者對端側模型（Nano 級別）的極高期待，討論區熱議其在日常裝置上的實際表現、資源消耗以及對開發者生態帶來的變革。
                 </div>
-                <a href="https://news.ycombinator.com/item?id=50753954" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 39 則討論)</a>
+                <a href="https://news.ycombinator.com/item?id=50810966" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 513 則討論)</a>
             </div>
         </div>
 
-        <!-- 文章 4 -->
+        <!-- Slide 5: The 10 Levels of Shader Math -->
         <div class="slide">
-            <div class="slide-header">
-                <a href="https://www.lesswrong.com/posts/JgPRrqnRHqENDmTCy/i-spent-usd715-trying-to-claim-the-pangram-bounty-using-the" class="article-title" target="_blank">I spent $715 trying to claim the Pangram bounty using the LessWrong corpus</a>
-                <span class="stats-badge">125 points</span>
+            <div class="article-header">
+                <h2 class="article-title">
+                    <a href="https://fragcoord.xyz/t/tf1bv2g5" target="_blank">The 10 Levels of Shader Math</a>
+                </h2>
+                <span class="meta-badge">91 points</span>
             </div>
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    作者分享了他花費 715 美元運算成本，企圖利用 LessWrong 語料庫來破解特定文字拼寫或全字母句（Pangram）懸賞挑戰的完整歷程。文章生動記錄了算力成本、演算法優化以及最終挑戰未果的現實反思。
-                </div>
+            
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                這是一篇深入淺出剖析圖形著色器（Shader）數學原理的技術文章。它將複雜的圖形學運算從基礎代數到高級向量微積分分成十個層級，幫助圖形工程師和遊戲開發者系統性地掌握 GPU 編程背後的數學底蘊。
             </div>
-            <div>
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul class="takeaways-list">
-                    <li>細緻拆解了大規模文字數據處理與窮舉搜尋的雲端運算開銷。</li>
-                    <li>探討了利用特定結構化文本進行自動化解題的策略與極限。</li>
-                    <li>展現了個人開發者在面對具挑戰性懸賞題目時的實驗精神與成本效益評估。</li>
-                </ul>
-            </div>
+
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways-list">
+                <li>階梯式的教學架構，有效降低了圖形學與 Shader 開發中高深數學的學習門檻。</li>
+                <li>涵蓋光照模型、幾何變換、雜訊函數等即時渲染不可或缺的核心數學公式。</li>
+                <li>極具參考價值的視覺化說明，適合前端、遊戲與視覺特效開發者作為內功心法指南。</li>
+            </ul>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
-                <div class="community-text">
-                    HN 讀者對這種充滿極客精神的「小型冒險」展現濃厚興趣，並針對運算資源配置、機率分佈以及懸賞機制的經濟學效益展開趣味討論。
+                <div class="community-reaction">
+                    <strong>社群觀點：</strong>獲得圖形與前端工程師的喜愛，HN 上的技術人員讚賞這種結構清晰、由淺入深的科普與技術總結，對實務上的圖形調校與優化非常有幫助。
                 </div>
-                <a href="https://news.ycombinator.com/item?id=50790598" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 88 則討論)</a>
+                <a href="https://news.ycombinator.com/item?id=50780575" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 13 則討論)</a>
             </div>
         </div>
 
-        <!-- 文章 5 -->
+        <!-- Slide 6: The Intel 8087 chip -->
         <div class="slide">
-            <div class="slide-header">
-                <a href="https://chetaslua.github.io/pelican-ride/" class="article-title" target="_blank">Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single &lt;pre&gt;</a>
-                <span class="stats-badge">395 points</span>
+            <div class="article-header">
+                <h2 class="article-title">
+                    <a href="http://www.righto.com/2026/12/intel-8087-logarithm-microcode.html" target="_blank">The Intel 8087 chip: logarithm algorithms</a>
+                </h2>
+                <span class="meta-badge">71 points</span>
             </div>
-            <div>
-                <div class="section-title">核心摘要 (Core Insight)</div>
-                <div class="core-insight">
-                    這是一個令人驚嘆的網頁前端創意專案，開發者僅透過單一個 HTML 的 &lt;pre&gt; 標籤，就實現了 3D 鵜鶘騎腳踏車的流暢動畫與渲染效果。它展現了純粹的字元藝術（ASCII Art）與現代網頁效能的極致結合。
-                </div>
+            
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                知名硬體逆向工程與歷史分析部落格推出力作，深入拆解經典 Intel 8087 數學協處理器（FPU）內部的對數微碼（Microcode）演算法。文章展示了早期硬體設計師如何在極度有限的電晶體與運算資源下，巧妙實現高精度的數學函數。
             </div>
-            <div>
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul class="takeaways-list">
-                    <li>完全不依賴大型繪圖庫或複雜 Canvas，純粹利用文字渲染達成 3D 視覺效果。</li>
-                    <li>展現了極高的程式碼優化技巧與對 DOM 操作的高效掌握。</li>
-                    <li>為復古審美與現代前端技術的交融提供了優秀的示範。</li>
-                </ul>
-            </div>
+
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways-list">
+                <li>透過矽晶片視覺化與微碼還原，致敬並解密了近代電腦科學史上的重要里程碑。</li>
+                <li>揭示早期硬體架構師如何利用多項式近似與精巧的移位邏輯加速複雜數學計算。</li>
+                <li>為嵌入式系統及演算法歷史研究者提供珍貴的歷史檔案與技術細節。</li>
+            </ul>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與分析</div>
-                <div class="community-text">
-                    這類兼具技術展示與極高娛樂性的專案一向是 HN 的最愛，社群成員紛紛驚嘆於開發者的想像力，並深入探討底層的字元座標計算邏輯。
+                <div class="community-reaction">
+                    <strong>社群觀點：</strong>歷史與硬體愛好者（Retrocomputing community）的聚集地，大家對這種深入晶片內部的「考古級」技術剖析展現出濃厚興趣與讚嘆。
                 </div>
-                <a href="https://news.ycombinator.com/item?id=50790743" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 84 則討論)</a>
+                <a href="https://news.ycombinator.com/item?id=50819142" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 13 則討論)</a>
             </div>
         </div>
 
-        <!-- 總結頁 (Final Slide) -->
-        <div class="slide summary-slide">
-            <div class="slide-header">
-                <h2 class="article-title" style="color: #60a5fa;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
-            </div>
-            <div class="summary-content">
-                今天的 Hacker News 呈現出一個有趣的雙軌對比：一方面，以 <strong>Lean 證明器</strong>與 <strong>HyMath 數學模型</strong>為代表的浪潮顯示出，AI 與形式化工具正加速深入傳統高等數學與嚴謹邏輯領域，推動學術研究的自動化與可靠化；另一方面，從<strong>硬體防錯指南</strong>、<strong>趣味懸賞實驗</strong>到<strong>單標籤 ASCII 3D 動畫</strong>，開發者們依舊熱衷於探索基礎工程的極限、成本效益與純粹的極客創造力。這反映出當前科技社群正同步在「深度理論自動化」與「務實且充滿靈魂的微型創新」中雙線並進。
+        <!-- Slide 7: Summary Slide -->
+        <div class="slide final-slide">
+            <div class="final-title">今日技術趨勢歸納 (Today's Tech Pulse)</div>
+            <div class="final-content">
+                從今日的 Hacker News 熱門話題中，我們看到了一條橫跨「極致未來」與「溫故知新」的技術交匯線。一方面，Google 的 Nano Banana 3 與 Anneal 分別引領了端側 AI 模型的高效能落地與軟體形式化驗證的新標準；另一方面，從 Intel 8087 的微碼解析、Shader 數學到柯達微縮膠片的重啟，社群展現出對「底層運算原理」與「長期資料韌性」的深刻省思。現代開發者在追求極致 AI 智能的同時，亦未曾忘記對硬體歷史的致敬及對基礎安全、永續保存的嚴謹追求。
             </div>
         </div>
 
