@@ -9,437 +9,341 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-        }
-
-        body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+        }
+        body {
             background-color: #0f172a;
             color: #f8fafc;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 2rem 1rem;
+            padding: 20px;
         }
-
-        .presentation-container {
+        .container {
             width: 100%;
             max-width: 900px;
             display: flex;
             flex-direction: column;
-            gap: 2rem;
+            gap: 24px;
         }
-
         .slide {
             background: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 2.5rem;
+            padding: 40px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
         }
-
-        .slide:hover {
-            border-color: #475569;
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
         }
-
-        /* 封面樣式 */
+        /* Cover Slide */
         .cover-slide {
             text-align: center;
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #3b82f6;
-            box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+            align-items: center;
+            padding: 60px 40px;
         }
-
         .cover-slide h1 {
             font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
             background: linear-gradient(to right, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
         }
-
-        .cover-slide .subtitle {
-            font-size: 1.15rem;
+        .cover-slide p {
             color: #94a3b8;
-            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            margin-bottom: 24px;
         }
-
-        .cover-slide .date {
-            font-size: 0.95rem;
+        .date-badge {
+            background: #334155;
             color: #38bdf8;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.1);
-            padding: 0.4rem 1rem;
+            padding: 6px 16px;
             border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            display: inline-block;
         }
-
-        .tags-container {
+        .tags {
             display: flex;
+            gap: 12px;
             justify-content: center;
-            gap: 0.75rem;
             flex-wrap: wrap;
         }
-
         .tag {
-            background: #334155;
-            color: #cbd5e1;
-            padding: 0.35rem 0.85rem;
+            background: #0f172a;
+            border: 1px solid #475569;
+            color: #e2e8f0;
+            padding: 6px 14px;
             border-radius: 8px;
             font-size: 0.85rem;
-            font-weight: 500;
         }
-
-        /* 文章內容頁樣式 */
+        /* Content Slides */
         .slide-header {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1.5rem;
-            gap: 1rem;
+            flex-direction: column;
+            gap: 8px;
         }
-
         .slide-title {
             font-size: 1.5rem;
-            font-weight: 700;
             color: #f1f5f9;
             text-decoration: none;
             line-height: 1.4;
-        }
-
-        .slide-title a {
-            color: inherit;
-            text-decoration: none;
             transition: color 0.2s;
         }
-
-        .slide-title a:hover {
-            color: #38bdf8;
-            text-decoration: underline;
+        .slide-title:hover {
+            color: #60a5fa;
         }
-
-        .meta-badge {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 0.35rem 0.75rem;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            white-space: nowrap;
-            border: 1px solid #334155;
-        }
-
         .section-title {
             font-size: 0.95rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #94a3b8;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
+            color: #38bdf8;
+            margin-top: 8px;
+            font-weight: 600;
         }
-
         .core-insight {
+            color: #cbd5e1;
             font-size: 1.05rem;
             line-height: 1.6;
-            color: #cbd5e1;
-            margin-bottom: 1.5rem;
-            background: rgba(15, 23, 42, 0.5);
-            padding: 1rem 1.25rem;
-            border-left: 4px solid #3b82f6;
-            border-radius: 0 8px 8px 0;
+            background: #0f172a;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 3px solid #38bdf8;
         }
-
         .key-takeaways {
-            margin-bottom: 1.75rem;
-        }
-
-        .key-takeaways ul {
             list-style-type: none;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 8px;
         }
-
         .key-takeaways li {
             position: relative;
-            padding-left: 1.5rem;
-            color: #e2e8f0;
+            padding-left: 20px;
+            color: #cbd5e1;
             font-size: 0.95rem;
             line-height: 1.5;
         }
-
         .key-takeaways li::before {
-            content: "•";
+            content: '•';
             position: absolute;
-            left: 0.25rem;
-            color: #38bdf8;
+            left: 0;
+            color: #8b5cf6;
             font-weight: bold;
             font-size: 1.2rem;
             line-height: 1;
         }
-
         .community-section {
-            border-top: 1px solid #334155;
-            padding-top: 1.25rem;
             display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .community-reaction {
-            font-size: 0.95rem;
-            color: #94a3b8;
-            line-height: 1.5;
-        }
-
-        .hn-button {
-            display: inline-flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
+            margin-top: 10px;
+            padding-top: 16px;
+            border-top: 1px solid #334155;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .hn-button {
             background-color: #2563eb;
             color: #ffffff;
-            font-weight: 600;
-            padding: 0.75rem 1.25rem;
+            padding: 10px 20px;
             border-radius: 8px;
             text-decoration: none;
-            font-size: 0.95rem;
+            font-weight: 500;
+            font-size: 0.9rem;
             transition: background-color 0.2s, transform 0.1s;
-            align-self: flex-start;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
-
         .hn-button:hover {
             background-color: #1d4ed8;
             transform: translateY(-1px);
         }
-
-        /* 總結頁樣式 */
+        .meta-info {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        /* Footer / Summary Slide */
         .summary-slide {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #8b5cf6;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid #3b82f6;
         }
-
         .summary-slide h2 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: #c084fc;
+            color: #60a5fa;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
         }
-
         .summary-content {
-            font-size: 1.1rem;
+            color: #cbd5e1;
             line-height: 1.7;
-            color: #e2e8f0;
+            font-size: 1.05rem;
         }
     </style>
 </head>
 <body>
-    <div class="presentation-container">
-
-        <!-- Slide 1: 封面頁 -->
+    <div class="container">
+        <!-- Slide 1: Cover -->
         <div class="slide cover-slide">
             <h1>Hacker News 每日科技熱點摘要</h1>
-            <div class="subtitle">基於最新社群討論自動生成</div>
-            <div class="date">生成日期：2026年12月10日</div>
-            <div class="tags-container">
-                <span class="tag">平台經濟與手續費</span>
-                <span class="tag">開源與社群替代方案</span>
-                <span class="tag">硬體支援與 AI 演進</span>
+            <p>基於最新社群討論自動生成</p>
+            <div class="date-badge">生成日期：2026年12月11日</div>
+            <div class="tags">
+                <span class="tag">#OpenSourceAI</span>
+                <span class="tag">#AIRegulation</span>
+                <span class="tag">#TechIndustryIPO</span>
             </div>
         </div>
 
-        <!-- Slide 2: GitHub Sponsors Bug -->
+        <!-- Slide 2 -->
         <div class="slide">
             <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://hyperknot.com/blog/github-sponsors-fee-bug/" target="_blank">
-                        GitHub Sponsors took a $1k fee on a $1k donation
-                    </a>
-                </h2>
-                <div class="meta-badge">1041 points</div>
+                <span class="section-title">Topic 01 • 政策與開源爭議</span>
+                <a href="https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants" target="_blank" class="slide-title">Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act</a>
             </div>
-            
-            <div class="section-title">核心摘要</div>
-            <div class="core-insight">
-                本文揭露了一個嚴重的平台資安或計費漏洞，指出開發者在 GitHub Sponsors 收到一筆 1,000 美元的贊助時，竟然被系統扣除了高達 1,000 美元的手續費。這引發了社群對於大型科技平台手續費透明度及程式碼安全性的高度質疑。
+            <div>
+                <span class="section-title">核心摘要</span>
+                <div class="core-insight">
+                    本文探討 Anthropic 執行長 Dario Amodei 如何透過推動 TRACE 法案來打擊開源大型語言模型。這引發了開發者社群對於大型 AI 企業試圖透過法規壟斷市場、扼殺技術民主化的強烈擔憂。
+                </div>
             </div>
-
-            <div class="section-title">關鍵要點</div>
-            <div class="key-takeaways">
-                <ul>
-                    <li><strong>計費系統異常：</strong> 單筆贊助出現手續費與捐贈金額等值的極端錯誤，暴露出平台缺乏基礎的金額邏輯防護罩。</li>
-                    <li><strong>平台信任危機：</strong> 作為全球最大開發者平台，金流機制的漏洞直接衝擊開源作者對其財務安全的信任。</li>
-                    <li><strong>社群高度關注：</strong> 吸引大量開發者分享類似的平台抽成與支付處理痛點，呼籲更公開的審計機制。</li>
+            <div>
+                <span class="section-title">關鍵要點</span>
+                <ul class="key-takeaways">
+                    <li>TRACE 法案被批評為大型 AI 實驗室藉由合規門檻消滅開源競爭對手的工具。</li>
+                    <li>開源社群擔憂過度監管將導致 AI 技術發展重新走向封閉的中心化模式。</li>
+                    <li>商業利益與開源精神的衝突在 AI 產業監管政策中日益白熱化。</li>
                 </ul>
             </div>
-
             <div class="community-section">
-                <div class="section-title">社群觀點與連結</div>
-                <div class="community-reaction">
-                    此議題在 Hacker News 獲得極高熱度，主要是因為它觸動了開源開發者對於「平台壟斷與抽成」敏感神經，且具體的荒謬金額對比（1k 捐贈扣 1k 手續費）具有極高的討論話題性。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50837118" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 197 則討論)
-                </a>
+                <span class="meta-info">熱度：919 points</span>
+                <a href="https://news.ycombinator.com/item?id=50852005" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 379 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 3: Danish nonprofit Facebook alternative -->
+        <!-- Slide 3 -->
         <div class="slide">
             <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://maccus.fr/en/theta-danish-social-network/" target="_blank">
-                        Danish nonprofit Facebook alternative passed its two-year user goal in two days
-                    </a>
-                </h2>
-                <div class="meta-badge">371 points</div>
+                <span class="section-title">Topic 02 • 開發者文化</span>
+                <a href="https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html" target="_blank" class="slide-title">Is your son an open source AI hacker?</a>
             </div>
-            
-            <div class="section-title">核心摘要</div>
-            <div class="core-insight">
-                丹麥一個非營利的 Facebook 替代社群平台，在推出短短兩天內就突破了原定兩年的用戶成長目標。這顯示出大眾對於傳統商業社群媒體的數據監控與演算法感到疲勞，對獨立、隱私導向的替代方案有著龐大的隱性需求。
+            <div>
+                <span class="section-title">核心摘要</span>
+                <div class="core-insight">
+                    這是一篇帶有幽默與諷刺意味的文章，描繪了家庭成員對於年輕一代投入開源 AI 駭客活動的擔憂與迷茫。文章透過社會文化的視角，側寫了當前青年開發者沉迷於本地端開源模型微調的獨特現象。
+                </div>
             </div>
-
-            <div class="section-title">關鍵要點</div>
-            <div class="key-takeaways">
-                <ul>
-                    <li><strong>驚人的成長速度：</strong> 用戶對非營利、無廣告干擾的社群網路展現出乎預料的熱情與高接受度。</li>
-                    <li><strong>非營利模式：</strong> 擺脫商業營利導向，專注於使用者隱私與健康的社群互動體驗。</li>
-                    <li><strong>擴展性挑戰：</strong> 瞬間湧入的流量與用戶對基礎設施帶來極大考驗，考驗團隊的維運能力。</li>
+            <div>
+                <span class="section-title">關鍵要點</span>
+                <ul class="key-takeaways">
+                    <li>以幽默的反諷手法反映了家長對新型態技術次文化的陌生與恐慌。</li>
+                    <li>突顯出當今青少年取得開源 AI 工具與算力的門檻已大幅降低。</li>
+                    <li>引起 Hacker News 社群對於「AI 世代」生活與行為模式的共鳴與熱烈討論。</li>
                 </ul>
             </div>
-
             <div class="community-section">
-                <div class="section-title">社群觀點與連結</div>
-                <div class="community-reaction">
-                    HN 鄉民對此熱烈討論，多數人對於能擺脫大型科技巨頭（Big Tech）掌控的替代方案感到振奮，同時也深入探討非營利社群在長期營運與伺服器成本上的可行性。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50836606" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 175 則討論)
-                </a>
+                <span class="meta-info">熱度：766 points</span>
+                <a href="https://news.ycombinator.com/item?id=50848787" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 138 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 4: Qwen-SVG -->
+        <!-- Slide 4 -->
         <div class="slide">
             <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://github.com/QwenLM/Qwen-SVG" target="_blank">
-                        Qwen-SVG
-                    </a>
-                </h2>
-                <div class="meta-badge">144 points</div>
+                <span class="section-title">Topic 03 • 商業與資本市場</span>
+                <a href="https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/" target="_blank" class="slide-title">DeepSeek weighs $250B IPO, filing by February</a>
             </div>
-            
-            <div class="section-title">核心摘要</div>
-            <div class="core-insight">
-                由 Qwen 團隊推出的 Qwen-SVG 專案，旨在透過先進的語言模型能力直接生成高品質的 SVG 向量圖形。這項技術讓開發者與設計師能透過文字指令精準產出可編輯、無損放大的網頁圖形與圖表。
+            <div>
+                <span class="section-title">核心摘要</span>
+                <div class="core-insight">
+                    報導指出中國 AI 新創 DeepSeek 正在權衡高達 2,500 億美元估值的首次公開募股（IPO），並計畫最快於二月初正式提交申請。這標誌著中國 AI 巨頭正加速進軍全球資本市場，引發全球科技與金融界的震動。
+                </div>
             </div>
-
-            <div class="section-title">關鍵要點</div>
-            <div class="key-takeaways">
-                <ul>
-                    <li><strong>程式碼即圖像：</strong> 專注於生成結構化的 SVG 程式碼，具備極佳的可讀性與後續修改彈性。</li>
-                    <li><strong>精準度提升：</strong> 相較於傳統點陣圖生成，SVG 模型在處理圖標、字體與幾何圖形時展現更高水準。</li>
-                    <li><strong>開發者友善：</strong> 產出的內容可直接嵌入網頁前端，大幅簡化設計到開發的迭代流程。</li>
+            <div>
+                <span class="section-title">關鍵要點</span>
+                <ul class="key-takeaways">
+                    <li>2,500 億美元的估值顯示市場對高效率、低成本訓練模型的商業化前景給予極高評價。</li>
+                    <li>預計二月提交的 IPO 申請將成為檢視地緣政治下 AI 企業資本化的大型指標。</li>
+                    <li>引發社群關於 AI 產業估值泡沫化與其技術成本優勢可持續性的廣泛辯論。</li>
                 </ul>
             </div>
-
             <div class="community-section">
-                <div class="section-title">社群觀點與連結</div>
-                <div class="community-reaction">
-                    AI 與前端開發者對此專案高度關注，討論焦點集中在模型對複雜路徑（Path）與圖層結構的控制能力，並實際測試其在自動化生成 UI 圖標上的應用潛力。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50837516" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 29 則討論)
-                </a>
+                <span class="meta-info">熱度：273 points</span>
+                <a href="https://news.ycombinator.com/item?id=50836838" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 356 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 5: Cloudflare's forced withdrawal -->
+        <!-- Slide 5 -->
         <div class="slide">
             <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/" target="_blank">
-                        Cloudflare's forced withdrawal of 1.1.1.1 from Belgium
-                    </a>
-                </h2>
-                <div class="meta-badge">560 points</div>
+                <span class="section-title">Topic 04 • 藝文界哀悼</span>
+                <a href="https://donmclean.com/donmclean-singer-songwriter-of-american-pie-and-vincent-dies-at-81/" target="_blank" class="slide-title">Don McLean, Singer-Songwriter of "American Pie" and "Vincent," Dies at 81</a>
             </div>
-            
-            <div class="section-title">核心摘要</div>
-            <div class="core-insight">
-                Cloudflare 官方宣佈被迫將其著名的 1.1.1.1 公共 DNS 服務撤出比利時。這起事件起因於當地的法律監管壓力與電信法規衝突，凸顯了全球化網際網路基礎設施在面對地方性法律審查時的脆弱與衝突。
+            <div>
+                <span class="section-title">核心摘要</span>
+                <div class="core-insight">
+                    創作並演唱經典不朽名曲《American Pie》與《Vincent》的傳奇美國創作歌手 Don McLean 於 81 歲辭世。HN 社群紛紛發文表達哀悼，回顧其音樂作品對幾世代人的深遠影響。
+                </div>
             </div>
-
-            <div class="section-title">關鍵要點</div>
-            <div class="key-takeaways">
-                <ul>
-                    <li><strong>法規與技術衝突：</strong> 當地法院或監管機構的要求與 Cloudflare 的隱私與服務架構產生不可調和的矛盾。</li>
-                    <li><strong>地緣政治影響：</strong> 示範了「網路主權」如何干擾全球統一的 DNS 解析架構與用戶體驗。</li>
-                    <li><strong>用戶權益受損：</strong> 比利時當地用戶失去了一個高速度、注重隱私的優質 DNS 解析選項。</li>
+            <div>
+                <span class="section-title">關鍵要點</span>
+                <ul class="key-takeaways">
+                    <li>紀念這位以史詩級敘事歌曲《American Pie》定義流行音樂史的巨擘。</li>
+                    <li>社群成員熱烈分享對其另一首名曲《Vincent》的藝術共鳴與回憶。</li>
+                    <li>展現 Hacker News 用戶除了高度關注科技，對於深具影響力的文化資產亦有強烈凝聚力。</li>
                 </ul>
             </div>
-
             <div class="community-section">
-                <div class="section-title">社群觀點與連結</div>
-                <div class="community-reaction">
-                    此篇公告在 HN 引發關於網路審查、ISP 壟斷以及消費者數位權益的深度辯論，許多資安從業人員對於政府干預基礎 DNS 服務的趨勢感到擔憂。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50836021" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 326 則討論)
-                </a>
+                <span class="meta-info">熱度：179 points</span>
+                <a href="https://news.ycombinator.com/item?id=50850750" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 87 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 6: Raspberry Pi 5 -->
+        <!-- Slide 6 -->
         <div class="slide">
             <div class="slide-header">
-                <h2 class="slide-title">
-                    <a href="https://blog.adafruit.com/2026/12/07/raspberry-pi-5-finally-sees-suspend-to-ram-support/" target="_blank">
-                        Raspberry Pi 5 sees suspend to RAM support
-                    </a>
-                </h2>
-                <div class="meta-badge">64 points</div>
+                <span class="section-title">Topic 05 • 開源基礎建設</span>
+                <a href="https://openface.co/" target="_blank" class="slide-title">OpenFace – a permanent archive for open-source AI models</a>
             </div>
-            
-            <div class="section-title">核心摘要</div>
-            <div class="core-insight">
-                樹莓派 5（Raspberry Pi 5）正式迎來了長期以來備受期待的「Suspend to RAM」（睡眠至記憶體）電源管理支援。這項更新大幅提升了單板電腦在低功耗、便攜式或電池供電專案中的實用價值。
+            <div>
+                <span class="section-title">核心摘要</span>
+                <div class="core-insight">
+                    「OpenFace」是一個旨在為開源 AI 模型建立永久性備份與檔案庫的全新專案。面對日益收緊的監管與模型隨時可能下架的風險，該專案致力於確保全球開發者能夠長期存取開源技術資產。
+                </div>
             </div>
-
-            <div class="section-title">關鍵要點</div>
-            <div class="key-takeaways">
-                <ul>
-                    <li><strong>電源管理升級：</strong> 允許裝置進入極低功耗狀態，並能快速喚醒，解決以往長時間閒置耗電的問題。</li>
-                    <li><strong>嵌入式應用擴展：</strong> 對於依賴電池運作、太陽能供電或車用嵌入式系統的開發者是一大福音。</li>
-                    <li><strong>核心驅動完善：</strong> 標誌著 Raspberry Pi 5 的 Linux 核心支援與硬體電源管理成熟度邁入新里程碑。</li>
+            <div>
+                <span class="section-title">關鍵要點</span>
+                <ul class="key-takeaways">
+                    <li>提供開源 AI 模型的去中心化與永久保存機制，防止單一平台失效或審查導致模型丟失。</li>
+                    <li>呼應了開發者社群對維護技術自由與透明度的迫切需求。</li>
+                    <li>獲得技術人員的高度肯定，被視為對抗閉源壟斷與法規壓迫的重要防線。</li>
                 </ul>
             </div>
-
             <div class="community-section">
-                <div class="section-title">社群觀點與連結</div>
-                <div class="community-reaction">
-                    硬體愛好者與 Maker 社群對此改進給予熱烈掌聲，紛紛討論這對建構智慧家居節點、便攜式 Linux 終端機等低功耗專案帶來的實際助益。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50798046" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 16 則討論)
-                </a>
+                <span class="meta-info">熱度：199 points</span>
+                <a href="https://news.ycombinator.com/item?id=50850418" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 52 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 7: 總結頁 -->
+        <!-- Slide 7: Summary -->
         <div class="slide summary-slide">
             <h2>今日技術趨勢歸納 (Today's Tech Pulse)</h2>
             <div class="summary-content">
-                今天的 Hacker News 討論熱點凸顯了開發者與社群對於<strong>「去中心化/自主權」</strong>與<strong>「基礎設施可靠性」</strong>的強烈關注。從丹麥非營利社群短時間內獲得爆炸性成長，到 Cloudflare 因法規被迫撤出比利時 DNS 服務，再到 GitHub Sponsors 的金流烏龍，皆反映出數位公民與開發者正積極尋求擺脫大型科技壟斷與行政過度干預的替代路徑。同時，在技術應用層面，如 Qwen-SVG 的向量生成與樹莓派 5 的電源管理突破，則持續推進著開發工具的精細化與硬體效能的極致運用。
+                今天的 Hacker News 強烈聚焦於<strong>「開源 AI 的生存之戰」</strong>與<strong>「巨型資本的市場博弈」</strong>。一方面，以 Anthropic 政策動向與 TRACE 法案為代表的監管壓力，正逼迫開源社群建立如 OpenFace 等永久防禦架構；另一方面，DeepSeek 的巨額 IPO 計劃則凸顯了高效 AI 模型在商業資本上的巨大吸引力。整體而言，開發者們正站在「技術民主化」與「中心化監管/商業化」的歷史十字路口。
             </div>
         </div>
-
     </div>
 </body>
 </html>
