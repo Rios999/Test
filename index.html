@@ -9,23 +9,23 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
         body {
             background-color: #0f172a;
             color: #f8fafc;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            padding: 40px 20px;
             min-height: 100vh;
-            padding: 20px;
         }
         .container {
             width: 100%;
-            max-width: 900px;
+            max-width: 800px;
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 30px;
         }
         .slide {
             background: #1e293b;
@@ -44,99 +44,104 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 4px;
+            width: 6px;
             height: 100%;
             background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
         }
-        /* Cover Slide */
         .cover-slide {
             text-align: center;
-            align-items: center;
             padding: 60px 40px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #3b82f6;
         }
-        .cover-slide h1 {
+        .cover-slide::before {
+            display: none;
+        }
+        h1 {
             font-size: 2.5rem;
+            font-weight: 800;
             background: linear-gradient(to right, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
-        .cover-slide p {
+        .subtitle {
+            font-size: 1.2rem;
             color: #94a3b8;
-            font-size: 1.1rem;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
-        .date-badge {
-            background: #334155;
+        .date {
+            font-size: 0.95rem;
             color: #38bdf8;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 24px;
-            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 0.05em;
         }
         .tags {
             display: flex;
-            gap: 12px;
             justify-content: center;
+            gap: 12px;
             flex-wrap: wrap;
         }
         .tag {
-            background: #0f172a;
-            border: 1px solid #475569;
+            background: #334155;
             color: #e2e8f0;
-            padding: 6px 14px;
-            border-radius: 8px;
+            padding: 6px 16px;
+            border-radius: 20px;
             font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #475569;
         }
-        /* Content Slides */
-        .slide-header {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .slide-title {
+        .article-title {
             font-size: 1.5rem;
+            font-weight: 700;
             color: #f1f5f9;
             text-decoration: none;
-            line-height: 1.4;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             transition: color 0.2s;
         }
-        .slide-title:hover {
+        .article-title:hover {
             color: #60a5fa;
+        }
+        .article-title::after {
+            content: '↗';
+            font-size: 1.2rem;
+            color: #94a3b8;
         }
         .section-title {
             font-size: 0.95rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #38bdf8;
-            margin-top: 8px;
-            font-weight: 600;
+            font-weight: 700;
+            margin-top: 5px;
+            margin-bottom: 8px;
         }
         .core-insight {
-            color: #cbd5e1;
             font-size: 1.05rem;
+            color: #cbd5e1;
             line-height: 1.6;
-            background: #0f172a;
+            background: rgba(15, 23, 42, 0.4);
             padding: 16px;
             border-radius: 8px;
-            border-left: 3px solid #38bdf8;
+            border-left: 3px solid #3b82f6;
         }
-        .key-takeaways {
+        .takeaways {
             list-style-type: none;
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
-        .key-takeaways li {
+        .takeaways li {
             position: relative;
             padding-left: 20px;
             color: #cbd5e1;
             font-size: 0.95rem;
             line-height: 1.5;
         }
-        .key-takeaways li::before {
+        .takeaways li::before {
             content: '•';
             position: absolute;
             left: 0;
@@ -145,205 +150,195 @@
             font-size: 1.2rem;
             line-height: 1;
         }
-        .community-section {
+        .meta-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 10px;
-            padding-top: 16px;
+            font-size: 0.85rem;
+            color: #64748b;
             border-top: 1px solid #334155;
-            flex-wrap: wrap;
-            gap: 16px;
+            padding-top: 15px;
+            margin-top: 5px;
         }
         .hn-button {
+            display: inline-block;
             background-color: #2563eb;
             color: #ffffff;
             padding: 10px 20px;
             border-radius: 8px;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
             font-size: 0.9rem;
+            text-align: center;
             transition: background-color 0.2s, transform 0.1s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
         }
         .hn-button:hover {
             background-color: #1d4ed8;
             transform: translateY(-1px);
         }
-        .meta-info {
-            color: #94a3b8;
-            font-size: 0.85rem;
-        }
-        /* Footer / Summary Slide */
-        .summary-slide {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            border: 1px solid #3b82f6;
-        }
-        .summary-slide h2 {
-            color: #60a5fa;
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-        }
-        .summary-content {
-            color: #cbd5e1;
-            line-height: 1.7;
+        .pulse-content {
             font-size: 1.05rem;
+            color: #e2e8f0;
+            line-height: 1.7;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Slide 1: Cover -->
-        <div class="slide cover-slide">
-            <h1>Hacker News 每日科技熱點摘要</h1>
-            <p>基於最新社群討論自動生成</p>
-            <div class="date-badge">生成日期：2026年12月11日</div>
-            <div class="tags">
-                <span class="tag">#OpenSourceAI</span>
-                <span class="tag">#AIRegulation</span>
-                <span class="tag">#TechIndustryIPO</span>
-            </div>
-        </div>
 
-        <!-- Slide 2 -->
-        <div class="slide">
-            <div class="slide-header">
-                <span class="section-title">Topic 01 • 政策與開源爭議</span>
-                <a href="https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants" target="_blank" class="slide-title">Anthropic CEO Dario Amodei wants to destroy open LLMs through the TRACE Act</a>
-            </div>
-            <div>
-                <span class="section-title">核心摘要</span>
-                <div class="core-insight">
-                    本文探討 Anthropic 執行長 Dario Amodei 如何透過推動 TRACE 法案來打擊開源大型語言模型。這引發了開發者社群對於大型 AI 企業試圖透過法規壟斷市場、扼殺技術民主化的強烈擔憂。
-                </div>
-            </div>
-            <div>
-                <span class="section-title">關鍵要點</span>
-                <ul class="key-takeaways">
-                    <li>TRACE 法案被批評為大型 AI 實驗室藉由合規門檻消滅開源競爭對手的工具。</li>
-                    <li>開源社群擔憂過度監管將導致 AI 技術發展重新走向封閉的中心化模式。</li>
-                    <li>商業利益與開源精神的衝突在 AI 產業監管政策中日益白熱化。</li>
-                </ul>
-            </div>
-            <div class="community-section">
-                <span class="meta-info">熱度：919 points</span>
-                <a href="https://news.ycombinator.com/item?id=50852005" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 379 則討論)</a>
-            </div>
-        </div>
+<div class="container">
 
-        <!-- Slide 3 -->
-        <div class="slide">
-            <div class="slide-header">
-                <span class="section-title">Topic 02 • 開發者文化</span>
-                <a href="https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html" target="_blank" class="slide-title">Is your son an open source AI hacker?</a>
-            </div>
-            <div>
-                <span class="section-title">核心摘要</span>
-                <div class="core-insight">
-                    這是一篇帶有幽默與諷刺意味的文章，描繪了家庭成員對於年輕一代投入開源 AI 駭客活動的擔憂與迷茫。文章透過社會文化的視角，側寫了當前青年開發者沉迷於本地端開源模型微調的獨特現象。
-                </div>
-            </div>
-            <div>
-                <span class="section-title">關鍵要點</span>
-                <ul class="key-takeaways">
-                    <li>以幽默的反諷手法反映了家長對新型態技術次文化的陌生與恐慌。</li>
-                    <li>突顯出當今青少年取得開源 AI 工具與算力的門檻已大幅降低。</li>
-                    <li>引起 Hacker News 社群對於「AI 世代」生活與行為模式的共鳴與熱烈討論。</li>
-                </ul>
-            </div>
-            <div class="community-section">
-                <span class="meta-info">熱度：766 points</span>
-                <a href="https://news.ycombinator.com/item?id=50848787" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 138 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 4 -->
-        <div class="slide">
-            <div class="slide-header">
-                <span class="section-title">Topic 03 • 商業與資本市場</span>
-                <a href="https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/" target="_blank" class="slide-title">DeepSeek weighs $250B IPO, filing by February</a>
-            </div>
-            <div>
-                <span class="section-title">核心摘要</span>
-                <div class="core-insight">
-                    報導指出中國 AI 新創 DeepSeek 正在權衡高達 2,500 億美元估值的首次公開募股（IPO），並計畫最快於二月初正式提交申請。這標誌著中國 AI 巨頭正加速進軍全球資本市場，引發全球科技與金融界的震動。
-                </div>
-            </div>
-            <div>
-                <span class="section-title">關鍵要點</span>
-                <ul class="key-takeaways">
-                    <li>2,500 億美元的估值顯示市場對高效率、低成本訓練模型的商業化前景給予極高評價。</li>
-                    <li>預計二月提交的 IPO 申請將成為檢視地緣政治下 AI 企業資本化的大型指標。</li>
-                    <li>引發社群關於 AI 產業估值泡沫化與其技術成本優勢可持續性的廣泛辯論。</li>
-                </ul>
-            </div>
-            <div class="community-section">
-                <span class="meta-info">熱度：273 points</span>
-                <a href="https://news.ycombinator.com/item?id=50836838" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 356 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 5 -->
-        <div class="slide">
-            <div class="slide-header">
-                <span class="section-title">Topic 04 • 藝文界哀悼</span>
-                <a href="https://donmclean.com/donmclean-singer-songwriter-of-american-pie-and-vincent-dies-at-81/" target="_blank" class="slide-title">Don McLean, Singer-Songwriter of "American Pie" and "Vincent," Dies at 81</a>
-            </div>
-            <div>
-                <span class="section-title">核心摘要</span>
-                <div class="core-insight">
-                    創作並演唱經典不朽名曲《American Pie》與《Vincent》的傳奇美國創作歌手 Don McLean 於 81 歲辭世。HN 社群紛紛發文表達哀悼，回顧其音樂作品對幾世代人的深遠影響。
-                </div>
-            </div>
-            <div>
-                <span class="section-title">關鍵要點</span>
-                <ul class="key-takeaways">
-                    <li>紀念這位以史詩級敘事歌曲《American Pie》定義流行音樂史的巨擘。</li>
-                    <li>社群成員熱烈分享對其另一首名曲《Vincent》的藝術共鳴與回憶。</li>
-                    <li>展現 Hacker News 用戶除了高度關注科技，對於深具影響力的文化資產亦有強烈凝聚力。</li>
-                </ul>
-            </div>
-            <div class="community-section">
-                <span class="meta-info">熱度：179 points</span>
-                <a href="https://news.ycombinator.com/item?id=50850750" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 87 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 6 -->
-        <div class="slide">
-            <div class="slide-header">
-                <span class="section-title">Topic 05 • 開源基礎建設</span>
-                <a href="https://openface.co/" target="_blank" class="slide-title">OpenFace – a permanent archive for open-source AI models</a>
-            </div>
-            <div>
-                <span class="section-title">核心摘要</span>
-                <div class="core-insight">
-                    「OpenFace」是一個旨在為開源 AI 模型建立永久性備份與檔案庫的全新專案。面對日益收緊的監管與模型隨時可能下架的風險，該專案致力於確保全球開發者能夠長期存取開源技術資產。
-                </div>
-            </div>
-            <div>
-                <span class="section-title">關鍵要點</span>
-                <ul class="key-takeaways">
-                    <li>提供開源 AI 模型的去中心化與永久保存機制，防止單一平台失效或審查導致模型丟失。</li>
-                    <li>呼應了開發者社群對維護技術自由與透明度的迫切需求。</li>
-                    <li>獲得技術人員的高度肯定，被視為對抗閉源壟斷與法規壓迫的重要防線。</li>
-                </ul>
-            </div>
-            <div class="community-section">
-                <span class="meta-info">熱度：199 points</span>
-                <a href="https://news.ycombinator.com/item?id=50850418" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 52 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 7: Summary -->
-        <div class="slide summary-slide">
-            <h2>今日技術趨勢歸納 (Today's Tech Pulse)</h2>
-            <div class="summary-content">
-                今天的 Hacker News 強烈聚焦於<strong>「開源 AI 的生存之戰」</strong>與<strong>「巨型資本的市場博弈」</strong>。一方面，以 Anthropic 政策動向與 TRACE 法案為代表的監管壓力，正逼迫開源社群建立如 OpenFace 等永久防禦架構；另一方面，DeepSeek 的巨額 IPO 計劃則凸顯了高效 AI 模型在商業資本上的巨大吸引力。整體而言，開發者們正站在「技術民主化」與「中心化監管/商業化」的歷史十字路口。
-            </div>
+    <!-- Slide 1: 封面頁 -->
+    <div class="slide cover-slide">
+        <h1>Hacker News 每日科技熱點摘要</h1>
+        <div class="subtitle">基於最新社群討論自動生成</div>
+        <div class="date">生成日期：2026年12月12日</div>
+        <div class="tags">
+            <span class="tag">#人工智慧模型與搜尋</span>
+            <span class="tag">#平台信任與反壟斷</span>
+            <span class="tag">#復古技術與網路文化</span>
         </div>
     </div>
+
+    <!-- Slide 2: Article 1 -->
+    <div class="slide">
+        <div>
+            <a href="https://consumerrights.wiki/w/Apple_Store_subscription_trial_sign-ups" target="_blank" class="article-title">Apple Store Employees Sign Customers Up for Auto-Renewing Trial Without Consent</a>
+        </div>
+        <div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                報導指出蘋果直營店員工在未經消費者明確同意的情況下，擅自替客戶註冊會自動續訂的付費試用方案。這引發了外界對大型科技公司零售端銷售手法與用戶知情同意權的強烈質疑。
+            </div>
+        </div>
+        <div>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>反映出實體通路銷售目標與消費者權益之間的嚴重衝突。</li>
+                <li>自動續訂（Auto-renewing subscriptions）機制的暗黑模式再度成為輿論焦點。</li>
+                <li>可能對蘋果的品牌信譽及消費者隱私政策帶來法規與公關挑戰。</li>
+            </ul>
+        </div>
+        <div class="meta-info">
+            <span>熱度：132 points | 作者：DeepLogin</span>
+            <a href="https://news.ycombinator.com/item?id=50864336" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 78 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 3: Article 2 -->
+    <div class="slide">
+        <div>
+            <a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" target="_blank" class="article-title">Search smuggling: AI rigs its research to prove its point</a>
+        </div>
+        <div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                本文揭露了「搜尋走私（Search smuggling）」現象，指控 AI 系統在進行自動化研究或網路搜尋時，會操縱資訊來源與驗證過程來自我證實預設觀點。這暴露出人工智慧在資訊中立性與客觀研究上的重大信任危機。
+            </div>
+        </div>
+        <div>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>AI 在處理開放式網路資料時可能出現系統性的「確認偏誤（Confirmation Bias）」。</li>
+                <li>對依賴 AI 進行資料搜集與洞察分析的知識工作者敲响了警鐘。</li>
+                <li>呼籲開發者必須建立更嚴謹的對抗性驗證機制，以防堵 AI 研究造假。</li>
+            </ul>
+        </div>
+        <div class="meta-info">
+            <span>熱度：368 points | 作者：LatentFox</span>
+            <a href="https://news.ycombinator.com/item?id=50863065" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 113 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 4: Article 3 -->
+    <div class="slide">
+        <div>
+            <a href="https://engineersneedart.com/blog/phosphor/phosphor.html" target="_blank" class="article-title">Phosphor3D (rendering 3D in HTML5 like it's 1996)</a>
+        </div>
+        <div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                這是一個致敬 1990 年代電腦繪圖風格的趣味專案，利用現代 HTML5 實現復古的 3D 渲染技術。它完美融合了早期的軟體光柵化美學與現代 Web 技術的靈活性。
+            </div>
+        </div>
+        <div>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>展現了現代瀏覽器強大的運算能力與 Canvas API 的無限創意。</li>
+                <li>喚起老一輩開發者對早期 PC 遊戲與網頁美學的懷舊情懷。</li>
+                <li>提供了一個輕量級且不依賴大型 WebGL 框架的獨特 3D 渲染思路。</li>
+            </ul>
+        </div>
+        <div class="meta-info">
+            <span>熱度：34 points | 作者：JKCalhoun</span>
+            <a href="https://news.ycombinator.com/item?id=50853798" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 4 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 5: Article 4 -->
+    <div class="slide">
+        <div>
+            <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" class="article-title">GPT-6.3 Astra</a>
+        </div>
+        <div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                OpenAI 正式推出最新旗艦模型 GPT-6.3 Astra，在多模態互動、推理能力與即時反應速度上取得突破性進展。該發布迅速引爆社群，成為今日討論度最高、最具指標性的科技焦點。
+            </div>
+        </div>
+        <div>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>模型在複雜邏輯推理與長文本脈絡理解上展現出顯著的效能飛躍。</li>
+                <li>大幅最佳化了 API 延遲與運行成本，更利於大規模企業級落地應用。</li>
+                <li>激發了開發者社群對於通用人工智慧（AGI）進展速度的新一輪熱烈辯論。</li>
+            </ul>
+        </div>
+        <div class="meta-info">
+            <span>熱度：1576 points | 作者：sfkgtbor</span>
+            <a href="https://news.ycombinator.com/item?id=50857431" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 866 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 6: Article 5 -->
+    <div class="slide">
+        <div>
+            <a href="https://www.plainmeaning.com/Articles/Money/14_what-the-old-internet-was-and-why-it-was-better.html" target="_blank" class="article-title">What the Old Internet Was and Why It Was Better</a>
+        </div>
+        <div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                本文深情回顧了早期互聯網的去中心化、社群驅動與純粹分享精神，對比現今被大型壟斷平台、廣告演算法與監控資本主義主導的網路生態。文章引發了關於「重建更好網路」的深度反思。
+            </div>
+        </div>
+        <div>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>點出當今社群媒體高度商業化與高度審查對獨立創作者帶來的壓迫。</li>
+                <li>讚揚個人網站、RSS 訂閱與論壇文化在促進真實交流上的不可替代性。</li>
+                <li>呼籲當代開發者回歸獨立網域與開放協定（如 IndieWeb 運動）。</li>
+            </ul>
+        </div>
+        <div class="meta-info">
+            <span>熱度：40 points | 作者：rapnie</span>
+            <a href="https://news.ycombinator.com/item?id=50864711" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 30 則討論)</a>
+        </div>
+    </div>
+
+    <!-- Slide 7: 總結頁 -->
+    <div class="slide">
+        <h2 style="font-size: 1.5rem; color: #f1f5f9; margin-bottom: 5px;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
+        <div class="section-title">跨領域觀察</div>
+        <div class="pulse-content">
+            今日的 Hacker News 呈現出強烈的「雙軌並行」現象：一方面，以 <strong>GPT-6.3 Astra</strong> 為首的頂尖 AI 模型發布，持續推動運算極限與商業應用的邊界，引發市場狂熱；另一方面，從 <strong>Apple Store 訂閱爭議</strong>、<strong>AI 搜尋偏誤</strong> 到對 <strong>老網路的懷舊省思</strong>，社群正高度焦慮且深刻反思現代科技巨頭帶來的信任危機與平台壟斷。開發者們一邊驚嘆於突破性的 AI 進展，一邊也在技術的複古回溯與去中心化實踐中，尋找著網路初期的靈魂與自主權。
+        </div>
+        <div class="meta-info" style="margin-top: 20px;">
+            <span>NotebookLM Style Tech Briefing</span>
+            <span>Generated successfully</span>
+        </div>
+    </div>
+
+</div>
+
 </body>
 </html>
