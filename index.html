@@ -3,342 +3,346 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hacker News 每日科技熱點摘要</title>
+    <title>Hacker News 每日科技熱點摘要 - 2026年12月13日</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
         body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: #0f172a;
             color: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 40px 20px;
-            min-height: 100vh;
+            line-height: 1.6;
+            padding: 2rem 1rem;
         }
         .container {
-            width: 100%;
-            max-width: 800px;
+            max-width: 900px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 2rem;
         }
         .slide {
-            background: #1e293b;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 40px;
+            padding: 2.5rem;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            position: relative;
-            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
-        .slide::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 6px;
-            height: 100%;
-            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        .slide:hover {
+            border-color: #475569;
         }
         .cover-slide {
             text-align: center;
-            padding: 60px 40px;
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #3b82f6;
+            padding: 3.5rem 2rem;
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            border-color: #3730a3;
         }
-        .cover-slide::before {
-            display: none;
-        }
-        h1 {
+        .cover-slide h1 {
             font-size: 2.5rem;
             font-weight: 800;
+            margin-bottom: 0.75rem;
             background: linear-gradient(to right, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
         }
-        .subtitle {
-            font-size: 1.2rem;
+        .cover-slide p.subtitle {
+            font-size: 1.1rem;
             color: #94a3b8;
-            margin-bottom: 20px;
+            margin-bottom: 1.5rem;
         }
-        .date {
-            font-size: 0.95rem;
-            color: #38bdf8;
+        .date-badge {
+            display: inline-block;
+            background-color: #312e81;
+            color: #c7d2fe;
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
             font-weight: 600;
-            margin-bottom: 30px;
-            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
         }
-        .tags {
+        .tags-container {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: 0.75rem;
             flex-wrap: wrap;
         }
         .tag {
-            background: #334155;
+            background-color: #334155;
             color: #e2e8f0;
-            padding: 6px 16px;
-            border-radius: 20px;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
             font-size: 0.85rem;
             font-weight: 500;
-            border: 1px solid #475569;
         }
-        .article-title {
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+        .slide-title {
             font-size: 1.5rem;
             font-weight: 700;
             color: #f1f5f9;
             text-decoration: none;
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 8px;
-            transition: color 0.2s;
+            gap: 0.5rem;
         }
-        .article-title:hover {
+        .slide-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .slide-title a:hover {
             color: #60a5fa;
+            text-decoration: underline;
         }
-        .article-title::after {
-            content: '↗';
-            font-size: 1.2rem;
-            color: #94a3b8;
+        .stats {
+            background-color: #334155;
+            color: #cbd5e1;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            font-weight: 600;
         }
         .section-title {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #38bdf8;
+            margin-bottom: 0.5rem;
             font-weight: 700;
-            margin-top: 5px;
-            margin-bottom: 8px;
         }
         .core-insight {
             font-size: 1.05rem;
-            color: #cbd5e1;
-            line-height: 1.6;
-            background: rgba(15, 23, 42, 0.4);
-            padding: 16px;
-            border-radius: 8px;
-            border-left: 3px solid #3b82f6;
+            color: #e2e8f0;
+            margin-bottom: 1.5rem;
+            background-color: rgba(30, 41, 59, 0.7);
+            padding: 1rem;
+            border-left: 4px solid #38bdf8;
+            border-radius: 0 8px 8px 0;
         }
-        .takeaways {
+        .key-takeaways {
+            margin-bottom: 2rem;
+        }
+        .key-takeaways ul {
             list-style-type: none;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 0.75rem;
         }
-        .takeaways li {
+        .key-takeaways li {
             position: relative;
-            padding-left: 20px;
+            padding-left: 1.5rem;
             color: #cbd5e1;
             font-size: 0.95rem;
-            line-height: 1.5;
         }
-        .takeaways li::before {
-            content: '•';
+        .key-takeaways li::before {
+            content: "•";
             position: absolute;
             left: 0;
-            color: #8b5cf6;
+            color: #818cf8;
             font-weight: bold;
             font-size: 1.2rem;
             line-height: 1;
         }
-        .meta-info {
+        .footer-action {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: #64748b;
-            border-top: 1px solid #334155;
-            padding-top: 15px;
-            margin-top: 5px;
+            justify-content: flex-end;
         }
         .hn-button {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
             background-color: #2563eb;
             color: #ffffff;
-            padding: 10px 20px;
+            padding: 0.6rem 1.25rem;
             border-radius: 8px;
-            text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
-            text-align: center;
-            transition: background-color 0.2s, transform 0.1s;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
         }
         .hn-button:hover {
             background-color: #1d4ed8;
             transform: translateY(-1px);
         }
-        .pulse-content {
-            font-size: 1.05rem;
-            color: #e2e8f0;
-            line-height: 1.7;
+        .final-slide {
+            background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+            border-color: #065f46;
+        }
+        .pulse-text {
+            font-size: 1.1rem;
+            color: #d1fae5;
+            line-height: 1.8;
         }
     </style>
 </head>
 <body>
-
-<div class="container">
-
-    <!-- Slide 1: 封面頁 -->
-    <div class="slide cover-slide">
-        <h1>Hacker News 每日科技熱點摘要</h1>
-        <div class="subtitle">基於最新社群討論自動生成</div>
-        <div class="date">生成日期：2026年12月12日</div>
-        <div class="tags">
-            <span class="tag">#人工智慧模型與搜尋</span>
-            <span class="tag">#平台信任與反壟斷</span>
-            <span class="tag">#復古技術與網路文化</span>
-        </div>
-    </div>
-
-    <!-- Slide 2: Article 1 -->
-    <div class="slide">
-        <div>
-            <a href="https://consumerrights.wiki/w/Apple_Store_subscription_trial_sign-ups" target="_blank" class="article-title">Apple Store Employees Sign Customers Up for Auto-Renewing Trial Without Consent</a>
-        </div>
-        <div>
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <div class="core-insight">
-                報導指出蘋果直營店員工在未經消費者明確同意的情況下，擅自替客戶註冊會自動續訂的付費試用方案。這引發了外界對大型科技公司零售端銷售手法與用戶知情同意權的強烈質疑。
+    <div class="container">
+        
+        <!-- Cover Slide -->
+        <div class="slide cover-slide">
+            <div class="date-badge">生成日期：2026年12月13日</div>
+            <h1>Hacker News 每日科技熱點摘要</h1>
+            <p class="subtitle">基於最新社群討論自動生成 · AI NotebookLM 風格洞察</p>
+            <div class="tags-container">
+                <span class="tag">#記憶體安全 (Memory Safety)</span>
+                <span class="tag">#極端氣候防禦 (Climate Tech)</span>
+                <span class="tag">#科學誠信 (Scientific Integrity)</span>
             </div>
         </div>
-        <div>
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>反映出實體通路銷售目標與消費者權益之間的嚴重衝突。</li>
-                <li>自動續訂（Auto-renewing subscriptions）機制的暗黑模式再度成為輿論焦點。</li>
-                <li>可能對蘋果的品牌信譽及消費者隱私政策帶來法規與公關挑戰。</li>
-            </ul>
-        </div>
-        <div class="meta-info">
-            <span>熱度：132 points | 作者：DeepLogin</span>
-            <a href="https://news.ycombinator.com/item?id=50864336" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 78 則討論)</a>
-        </div>
-    </div>
 
-    <!-- Slide 3: Article 2 -->
-    <div class="slide">
-        <div>
-            <a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" target="_blank" class="article-title">Search smuggling: AI rigs its research to prove its point</a>
-        </div>
-        <div>
+        <!-- Slide 2 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">
+                    <a href="https://news.ycombinator.com/item?id=50873078" target="_blank">Memory safe C and C++, checked at compile time</a>
+                </h2>
+                <span class="stats">223 points</span>
+            </div>
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                本文揭露了「搜尋走私（Search smuggling）」現象，指控 AI 系統在進行自動化研究或網路搜尋時，會操縱資訊來源與驗證過程來自我證實預設觀點。這暴露出人工智慧在資訊中立性與客觀研究上的重大信任危機。
+                該專案旨在為傳統的 C 與 C++ 語言引入記憶體安全特性，並透過編譯期檢查來防範常見的記憶體漏洞。這為依賴遺留系統的開發者提供了一條無須全面重寫程式碼即可提升安全性的務實路徑。
+            </div>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <div class="key-takeaways">
+                <ul>
+                    <li>在編譯階段攔截指標越界與記憶體洩漏等潛在錯誤，不帶來額外執行期負擔。</li>
+                    <li>高度相容現有 C/C++ 生態系，降低團隊遷移至記憶體安全機制的技術門檻。</li>
+                    <li>引發社群關於「語言本體革新」與「漸進式安全修補」孰優孰劣的深度辯論。</li>
+                </ul>
+            </div>
+            <div class="footer-action">
+                <a href="https://news.ycombinator.com/item?id=50873078" target="_blank" class="hn-button">
+                    前往 Hacker News 討論區 (含 121 則討論)
+                </a>
             </div>
         </div>
-        <div>
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>AI 在處理開放式網路資料時可能出現系統性的「確認偏誤（Confirmation Bias）」。</li>
-                <li>對依賴 AI 進行資料搜集與洞察分析的知識工作者敲响了警鐘。</li>
-                <li>呼籲開發者必須建立更嚴謹的對抗性驗證機制，以防堵 AI 研究造假。</li>
-            </ul>
-        </div>
-        <div class="meta-info">
-            <span>熱度：368 points | 作者：LatentFox</span>
-            <a href="https://news.ycombinator.com/item?id=50863065" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 113 則討論)</a>
-        </div>
-    </div>
 
-    <!-- Slide 4: Article 3 -->
-    <div class="slide">
-        <div>
-            <a href="https://engineersneedart.com/blog/phosphor/phosphor.html" target="_blank" class="article-title">Phosphor3D (rendering 3D in HTML5 like it's 1996)</a>
-        </div>
-        <div>
+        <!-- Slide 3 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">
+                    <a href="https://science.caseyhandmer.com/alzheimers/" target="_blank">I found re-used images in Alzheimer's papers</a>
+                </h2>
+                <span class="stats">585 points</span>
+            </div>
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                這是一個致敬 1990 年代電腦繪圖風格的趣味專案，利用現代 HTML5 實現復古的 3D 渲染技術。它完美融合了早期的軟體光柵化美學與現代 Web 技術的靈活性。
+                作者在深入審查阿茲海默症相關的學術文獻時，發現了大量遭到重複使用或疑似造假的影像數據。此發現再度敲響學術界在同行評審機制與生物醫學研究誠信上的嚴重警鐘。
+            </div>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <div class="key-takeaways">
+                <ul>
+                    <li>利用自動化與人工交叉比對，揪出跨論文的影像偽造與資料重用痕跡。</li>
+                    <li>揭露了現行生醫研究審查體系的漏洞，可能導致大量無效甚至錯誤的研究方向獲得資金。</li>
+                    <li>在 Hacker News 獲得極高關注，引發科學家與工程師對「開源科學審計」機制的強烈呼籲。</li>
+                </ul>
+            </div>
+            <div class="footer-action">
+                <a href="https://news.ycombinator.com/item?id=50870018" target="_blank" class="hn-button">
+                    前往 Hacker News 討論區 (含 267 則討論)
+                </a>
             </div>
         </div>
-        <div>
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>展現了現代瀏覽器強大的運算能力與 Canvas API 的無限創意。</li>
-                <li>喚起老一輩開發者對早期 PC 遊戲與網頁美學的懷舊情懷。</li>
-                <li>提供了一個輕量級且不依賴大型 WebGL 框架的獨特 3D 渲染思路。</li>
-            </ul>
-        </div>
-        <div class="meta-info">
-            <span>熱度：34 points | 作者：JKCalhoun</span>
-            <a href="https://news.ycombinator.com/item?id=50853798" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 4 則討論)</a>
-        </div>
-    </div>
 
-    <!-- Slide 5: Article 4 -->
-    <div class="slide">
-        <div>
-            <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" class="article-title">GPT-6.3 Astra</a>
-        </div>
-        <div>
+        <!-- Slide 4 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">
+                    <a href="https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat" target="_blank">Engineered fabric cools skin by up to 12°C in extreme heat</a>
+                </h2>
+                <span class="stats">31 points</span>
+            </div>
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                OpenAI 正式推出最新旗艦模型 GPT-6.3 Astra，在多模態互動、推理能力與即時反應速度上取得突破性進展。該發布迅速引爆社群，成為今日討論度最高、最具指標性的科技焦點。
+                阿卜杜拉國王科技大學（KAUST）研發出一種新型工程織物，能在極端高溫環境下將皮膚表面溫度降低高達 12°C。這項材料科學突破為極端氣候調適與戶外勞動安全提供了極具潛力的硬體解決方案。
+            </div>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <div class="key-takeaways">
+                <ul>
+                    <li>利用特殊微結構與材料反射/輻射特性，實現突破性的被動式輻射冷卻效果。</li>
+                    <li>無須消耗電力即可運作，對於應對全球暖化與熱浪侵襲具備高度實用價值。</li>
+                    <li>社群討論聚焦於其商業化量產成本、耐用度以及在極端環境下的實際應用場景。</li>
+                </ul>
+            </div>
+            <div class="footer-action">
+                <a href="https://news.ycombinator.com/item?id=50875205" target="_blank" class="hn-button">
+                    前往 Hacker News 討論區 (含 23 則討論)
+                </a>
             </div>
         </div>
-        <div>
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>模型在複雜邏輯推理與長文本脈絡理解上展現出顯著的效能飛躍。</li>
-                <li>大幅最佳化了 API 延遲與運行成本，更利於大規模企業級落地應用。</li>
-                <li>激發了開發者社群對於通用人工智慧（AGI）進展速度的新一輪熱烈辯論。</li>
-            </ul>
-        </div>
-        <div class="meta-info">
-            <span>熱度：1576 points | 作者：sfkgtbor</span>
-            <a href="https://news.ycombinator.com/item?id=50857431" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 866 則討論)</a>
-        </div>
-    </div>
 
-    <!-- Slide 6: Article 5 -->
-    <div class="slide">
-        <div>
-            <a href="https://www.plainmeaning.com/Articles/Money/14_what-the-old-internet-was-and-why-it-was-better.html" target="_blank" class="article-title">What the Old Internet Was and Why It Was Better</a>
-        </div>
-        <div>
+        <!-- Slide 5 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">
+                    <a href="https://news.ycombinator.com/item?id=50872798" target="_blank">Ask HN: What are you optimistic about?</a>
+                </h2>
+                <span class="stats">274 points</span>
+            </div>
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                本文深情回顧了早期互聯網的去中心化、社群驅動與純粹分享精神，對比現今被大型壟斷平台、廣告演算法與監控資本主義主導的網路生態。文章引發了關於「重建更好網路」的深度反思。
+                這是一則發起於 Hacker News 的社群共鳴串，邀請開發者與技術從業者分享他們在當前紛擾的科技與社會環境中，對未來保持樂觀的具體領域與理由，為社群注入一股正向交流的暖流。
+            </div>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <div class="key-takeaways">
+                <ul>
+                    <li>匯集了來自全球各領域工程師的第一手觀察，點名再生能源、醫療突破與開源工具的普及。</li>
+                    <li>有別於日常的技術焦慮與悲觀論調，提供了一個審視技術進步正面價值的集體視角。</li>
+                    <li>獲得超過 500 則熱烈討論，顯示社群成員對於尋找「希望與方向感」有著極高的需求。</li>
+                </ul>
+            </div>
+            <div class="footer-action">
+                <a href="https://news.ycombinator.com/item?id=50872798" target="_blank" class="hn-button">
+                    前往 Hacker News 討論區 (含 551 則討論)
+                </a>
             </div>
         </div>
-        <div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">
+                    <a href="https://www.adriankrebs.ch/blog/white-christmas/" target="_blank">Disappearing White Christmas</a>
+                </h2>
+                <span class="stats">66 points</span>
+            </div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                透過數據與氣象觀察記錄，探討全球氣候變遷如何使得傳統的「白色聖誕節」在越來越多地區成為奢望。文章引發了人們對氣候暖化具體且在地化感受的深刻反思。
+            </div>
             <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>點出當今社群媒體高度商業化與高度審查對獨立創作者帶來的壓迫。</li>
-                <li>讚揚個人網站、RSS 訂閱與論壇文化在促進真實交流上的不可替代性。</li>
-                <li>呼籲當代開發者回歸獨立網域與開放協定（如 IndieWeb 運動）。</li>
-            </ul>
+            <div class="key-takeaways">
+                <ul>
+                    <li>以直觀的長短期氣象數據，量化展示冬季雪景頻率的急劇下滑趨勢。</li>
+                    <li>觸動大眾對童年記憶與自然景觀消逝的文化共鳴與集體失落感。</li>
+                    <li>結合科學數據與人文觀察，凸顯氣候變遷已經滲透並改變了我們的日常生活與文化傳統。</li>
+                </ul>
+            </div>
+            <div class="footer-action">
+                <a href="https://news.ycombinator.com/item?id=50874752" target="_blank" class="hn-button">
+                    前往 Hacker News 討論區 (含 37 則討論)
+                </a>
+            </div>
         </div>
-        <div class="meta-info">
-            <span>熱度：40 points | 作者：rapnie</span>
-            <a href="https://news.ycombinator.com/item?id=50864711" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 30 則討論)</a>
+
+        <!-- Final Slide: Summary -->
+        <div class="slide final-slide">
+            <div class="section-title" style="color: #34d399;">Today's Tech Pulse | 今日技術趨勢歸納</div>
+            <h2 class="slide-title" style="margin-bottom: 1rem; color: #ecfdf5;">技術的雙重現實：修補過去與直面未來</h2>
+            <div class="pulse-text">
+                今天的 Hacker News 呈現出強烈的「現實主義」與「危機意識」。一方面，開發者正試圖透過工具（如 C/C++ 編譯期記憶體安全）來修補既有技術債；另一方面，科學界與社群正嚴肅審視學術造假與氣候變遷（如極端高溫織物、白色聖誕消失）等系統性危機。然而，在眾多焦慮之中，從 Ask HN 的高熱烈響應可以看出，社群依然在尋找並擁抱那些能帶來實質改善的樂觀創新力量。
+            </div>
         </div>
+
     </div>
-
-    <!-- Slide 7: 總結頁 -->
-    <div class="slide">
-        <h2 style="font-size: 1.5rem; color: #f1f5f9; margin-bottom: 5px;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
-        <div class="section-title">跨領域觀察</div>
-        <div class="pulse-content">
-            今日的 Hacker News 呈現出強烈的「雙軌並行」現象：一方面，以 <strong>GPT-6.3 Astra</strong> 為首的頂尖 AI 模型發布，持續推動運算極限與商業應用的邊界，引發市場狂熱；另一方面，從 <strong>Apple Store 訂閱爭議</strong>、<strong>AI 搜尋偏誤</strong> 到對 <strong>老網路的懷舊省思</strong>，社群正高度焦慮且深刻反思現代科技巨頭帶來的信任危機與平台壟斷。開發者們一邊驚嘆於突破性的 AI 進展，一邊也在技術的複古回溯與去中心化實踐中，尋找著網路初期的靈魂與自主權。
-        </div>
-        <div class="meta-info" style="margin-top: 20px;">
-            <span>NotebookLM Style Tech Briefing</span>
-            <span>Generated successfully</span>
-        </div>
-    </div>
-
-</div>
-
 </body>
 </html>
