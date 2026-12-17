@@ -9,163 +9,177 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
+
         body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: #0f172a;
             color: #f8fafc;
-            padding: 40px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
+            line-height: 1.6;
+            padding: 2rem 1rem;
         }
+
         .container {
-            width: 100%;
             max-width: 900px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 32px;
+            gap: 2rem;
         }
-        .card {
+
+        .slide {
             background-color: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 32px;
+            padding: 2.5rem;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
-        .card:hover {
+
+        .slide:hover {
             border-color: #475569;
         }
-        .hero-card {
+
+        /* 封面樣式 */
+        .cover-slide {
+            text-align: center;
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid #3b82f6;
-            text-align: center;
-            padding: 48px 32px;
+            position: relative;
+            overflow: hidden;
         }
-        .hero-title {
+
+        .cover-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+        }
+
+        .cover-title {
             font-size: 2.5rem;
             font-weight: 800;
-            margin-bottom: 12px;
+            margin-bottom: 1rem;
             background: linear-gradient(90deg, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .hero-subtitle {
-            font-size: 1.1rem;
+
+        .cover-subtitle {
+            font-size: 1.25rem;
             color: #94a3b8;
-            margin-bottom: 24px;
+            margin-bottom: 1.5rem;
         }
-        .meta-info {
+
+        .cover-date {
+            font-size: 0.95rem;
+            color: #38bdf8;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .tags-container {
             display: flex;
             justify-content: center;
-            align-items: center;
-            gap: 16px;
+            gap: 0.75rem;
             flex-wrap: wrap;
         }
-        .date-badge {
+
+        .tag {
             background-color: #334155;
             color: #e2e8f0;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
             font-weight: 500;
+            border: 1px solid #475569;
         }
-        .tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: center;
+
+        /* 內容投影片樣式 */
+        .slide-header {
+            margin-bottom: 1.5rem;
         }
-        .tag {
-            background-color: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
-            border: 1px solid rgba(59, 130, 246, 0.3);
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-        }
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 16px;
-            gap: 16px;
-        }
+
         .article-title {
             font-size: 1.5rem;
             font-weight: 700;
             color: #f1f5f9;
             text-decoration: none;
-            line-height: 1.3;
+            display: inline-block;
+            margin-bottom: 0.5rreem;
+            transition: color 0.2s;
         }
+
         .article-title:hover {
             color: #60a5fa;
-            text-decoration: underline;
         }
-        .stats {
-            background-color: #0f172a;
-            padding: 6px 12px;
-            border-radius: 8px;
+
+        .meta-info {
             font-size: 0.85rem;
-            color: #94a3b8;
-            white-space: nowrap;
-            border: 1px solid #334155;
+            color: #64748b;
         }
+
         .section-title {
-            font-size: 0.95rem;
+            font-size: 1rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #38bdf8;
-            margin-bottom: 8px;
-            font-weight: 700;
+            margin-bottom: 0.5rem;
+            margin-top: 1.25rem;
         }
+
         .core-insight {
+            background-color: #0f172a;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
             color: #cbd5e1;
             font-size: 1.05rem;
-            line-height: 1.6;
-            margin-bottom: 24px;
         }
-        .takeaways-container {
-            margin-bottom: 24px;
-        }
-        .takeaways-list {
+
+        .key-takeaways {
             list-style-type: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            margin-bottom: 1.5rem;
         }
-        .takeaways-list li {
+
+        .key-takeaways li {
             position: relative;
-            padding-left: 20px;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
             color: #cbd5e1;
-            font-size: 0.95rem;
-            line-height: 1.5;
         }
-        .takeaways-list li::before {
+
+        .key-takeaways li::before {
             content: "•";
             position: absolute;
             left: 0;
-            color: #38bdf8;
+            color: #8b5cf6;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             line-height: 1;
         }
+
         .community-section {
-            background-color: #0f172a;
-            border-radius: 12px;
-            padding: 20px;
-            border: 1px solid #334155;
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px dashed #475569;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 1rem;
         }
+
         .community-text {
-            color: #94a3b8;
             font-size: 0.95rem;
-            line-height: 1.5;
+            color: #94a3b8;
         }
+
         .hn-button {
             display: inline-flex;
             align-items: center;
@@ -173,186 +187,187 @@
             background-color: #2563eb;
             color: #ffffff;
             font-weight: 600;
-            padding: 10px 20px;
+            padding: 0.75rem 1.5rem;
             border-radius: 8px;
             text-decoration: none;
             transition: background-color 0.2s, transform 0.1s;
-            font-size: 0.95rem;
             align-self: flex-start;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
         }
+
         .hn-button:hover {
             background-color: #1d4ed8;
+            transform: translateY(-1px);
         }
-        .hn-button:active {
-            transform: scale(0.98);
-        }
-        .summary-card {
+
+        /* 總結頁樣式 */
+        .summary-slide {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid #8b5cf6;
-            background: linear-gradient(135deg, #1e293b 0%, #17102e 100%);
         }
-        .summary-text {
+
+        .summary-content {
+            font-size: 1.15rem;
             color: #e2e8f0;
-            font-size: 1.1rem;
-            line-height: 1.7;
+            line-height: 1.8;
+            background-color: #0f172a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #8b5cf6;
         }
     </style>
 </head>
 <body>
-
     <div class="container">
-        <!-- 封面頁 (Slide 1) -->
-        <div class="card hero-card">
-            <h1 class="hero-title">Hacker News 每日科技熱點摘要</h1>
-            <p class="hero-subtitle">基於最新社群討論自動生成，深度剖析開發者與技術風向</p>
-            <div class="meta-info">
-                <span class="date-badge">生成日期：2026年12月16日</span>
-                <div class="tags">
-                    <span class="tag">#人工智慧安全</span>
-                    <span class="tag">#系統漏洞</span>
-                    <span class="tag">#前端與繪圖</span>
-                </div>
+
+        <!-- Slide 1: 封面頁 -->
+        <div class="slide cover-slide">
+            <h1 class="cover-title">Hacker News 每日科技熱點摘要</h1>
+            <p class="cover-subtitle">基於最新社群討論自動生成</p>
+            <div class="cover-date">生成日期：2026年12月17日</div>
+            <div class="tags-container">
+                <span class="tag">數位隱私與法規</span>
+                <span class="tag">開源與資訊安全</span>
+                <span class="tag">AI 倫理爭議</span>
             </div>
         </div>
 
-        <!-- 文章 1 -->
-        <div class="card">
-            <div class="card-header">
-                <a href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/" class="article-title" target="_blank">10 years after "stop training radiologists", AI fails 81-93% of full CT reports</a>
-                <span class="stats">88 pts / 42 討論</span>
+        <!-- Slide 2: Article 1 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://news.ycombinator.com/item?id=50927980" class="article-title" target="_blank">Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving</a>
+                <div class="meta-info">熱度: 957 points | 作者: slopinthebag</div>
             </div>
             
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <p class="core-insight">儘管十年前曾有「停止培訓放射科醫生」的激進預言，但最新的基準測試顯示，現今的 AI 模型在面對真實世界的完整電腦斷層掃描（CT）報告時，失敗率高達 81% 至 93%。這凸顯出實驗室理想數據與臨床複雜環境之間的巨大鴻溝。</p>
-            
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <div class="takeaways-container">
-                <ul class="takeaways-list">
-                    <li>基準測試顯示現有醫療 AI 在處理非結構化、高度複雜的真實完整 CT 報告時能力嚴重不足。</li>
-                    <li>實驗室的高準確率指標往往建立在簡化或閹割過的資料集上，無法反映前線醫療的真實挑戰。</li>
-                    <li>突顯出醫療領域中「人機協同」的必要性，AI 短期內無法取代具備全盤脈絡判斷能力的專業放射科醫生。</li>
-                </ul>
+            <div class="section-title">Core Insight (核心摘要)</div>
+            <div class="core-insight">
+                加拿大近期通過了被批評為「破壞隱私」的 C-22 法案，引發科技社群的高度恐慌與抗議。這項法案迫使企業重新評估在該國的營運風險，並導致部分科技公司選擇出走以保護用戶數據。
             </div>
-            
+
+            <div class="section-title">Key Takeaways (關鍵要點)</div>
+            <ul class="key-takeaways">
+                <li>法案擴大了政府監控與資料存取權限，引發開發者與人權團體對數位隱私權崩壞的強烈擔憂。</li>
+                <li>跨國科技企業因合規成本與法律風險攀升，開始將業務與伺服器轉移出加拿大境內。</li>
+                <li>Hacker News 討論區聚焦於政府立法與公民自由之間的衝突，並探討去中心化技術作為應對辦法的可行性。</li>
+            </ul>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與討論</div>
-                <p class="community-text">社群高度關注 AI 在高風險領域（如醫療）的實際落地瓶頸，討論集中在「基準測試過度樂觀」以及「資料真實性」對模型泛化能力的致命影響。</p>
-                <a href="https://news.ycombinator.com/item?id=50917761" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 42 則討論)</a>
+                <div class="community-text"><strong>社群觀點：</strong>此議題觸及開發者對網路監控的敏感神經，且涉及實質企業外移，因此在短時間內累積了大量關於法案細節與地緣政治避險的討論。</div>
+                <a href="https://news.ycombinator.com/item?id=50927980" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 391 則討論)</a>
             </div>
         </div>
 
-        <!-- 文章 2 -->
-        <div class="card">
-            <div class="card-header">
-                <a href="https://cloud-lab-lovis.vercel.app" class="article-title" target="_blank">Volumetric clouds in WebGL 2, rendered in real time in the browser</a>
-                <span class="stats">56 pts / 10 討論</span>
+        <!-- Slide 3: Article 2 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://annas-archive.gl/" class="article-title" target="_blank">The end of Anna's Archive</a>
+                <div class="meta-info">熱度: 2742 points | 作者: jarboot</div>
             </div>
             
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <p class="core-insight">這是一個展示在網頁瀏覽器中透過 WebGL 2 即時渲染「體積雲（Volumetric clouds）」的高效能技術專案。它證明瞭現代瀏覽器透過硬體加速，已經能夠流暢運行過去僅限於原生 3D 遊戲引擎的複雜大氣與光影模擬技術。</p>
-            
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <div class="takeaways-container">
-                <ul class="takeaways-list">
-                    <li>完全基於 WebGL 2 進行即時光線採樣與體積雲渲染，無需依賴外部大型遊戲引擎。</li>
-                    <li>在瀏覽器端展現出色的效能與幀率優化，克服了網頁端處理複雜 3D 體積視覺效果的效能瓶頸。</li>
-                    <li>為網頁應用程式、線上 3D 遊戲以及沈浸式 Web 視覺化體驗開闢了新的可能性。</li>
-                </ul>
+            <div class="section-title">Core Insight (核心摘要)</div>
+            <div class="core-insight">
+                知名影子圖書館與開源資料備份專案 Anna's Archive 迎來重大變故或關閉節點，引起網路社群的震撼。該平台長期致力於整合全球人類知識與書籍備份，其動向牽動著全球數位版權與資訊獲取權的敏感神經。
             </div>
-            
+
+            <div class="section-title">Key Takeaways (關鍵要點)</div>
+            <ul class="key-takeaways">
+                <li>象徵大型開源知識備份與版權限制對抗的重要據點面臨存亡危機。</li>
+                <li>引發社群對於人類知識長期保存、版權壟斷及資料去中心化備份機制的深刻反思。</li>
+                <li>技術人員正密切關注鏡像站點的存活率以及未來是否會衍生出更具隱蔽性的分散式替代方案。</li>
+            </ul>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與討論</div>
-                <p class="community-text">前端與圖形開發者對其流暢度與視覺呈現感到驚艷，並在討論區深入探討了著色器（Shader）優化策略及光線步進（Ray Marching）技術在 Web 端的實現細節。</p>
-                <a href="https://news.ycombinator.com/item?id=50917360" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 10 則討論)</a>
+                <div class="community-text"><strong>社群觀點：</strong>由於 Anna's Archive 在技術人員和研究者中具有極高的使用黏著度與象徵意義，其相關變動自然引發了極高的關注度與熱烈辯論。</div>
+                <a href="https://news.ycombinator.com/item?id=50924202" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 675 則討論)</a>
             </div>
         </div>
 
-        <!-- 文章 3 -->
-        <div class="card">
-            <div class="card-header">
-                <a href="https://www.youtube.com/watch?v=1Lka-hNXP74" class="article-title" target="_blank">Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]</a>
-                <span class="stats">746 pts / 199 討論</span>
+        <!-- Slide 4: Article 3 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://www.ownyourphone.org/" class="article-title" target="_blank">Own Your Phone</a>
+                <div class="meta-info">熱度: 920 points | 作者: todsacerdoti</div>
             </div>
             
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <p class="core-insight">知名知名權威評測機構 Rtings 在電視韌體程式碼中意外發現了直接提及自身名稱的暗號，揭露了製造商刻意設計「作弊機制」以在測試時取得虛高跑分的醜聞。這引發了業界對硬體評測公正性與廠商誠信的強烈質疑。</p>
-            
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <div class="takeaways-container">
-                <ul class="takeaways-list">
-                    <li>電視製造商被抓包在韌體中針對特定評測機構（Rtings）進行效能與畫質的動態優化作弊。</li>
-                    <li>凸顯出當前消費性電子產品跑分機制漏洞百出，廠商傾向透過軟體手段操縱客觀測試結果。</li>
-                    <li>對獨立評測機構的信譽、檢測方法論的獨立性以及消費者權益保護帶來嚴重的信任危機。</li>
-                </ul>
+            <div class="section-title">Core Insight (核心摘要)</div>
+            <div class="core-insight">
+                「Own Your Phone」倡議與專案旨在對抗目前由主流科技巨頭壟斷的手機作業系統與硬體控制權。該專案強調用戶對個人行動設備的完整自主權、開源韌體以及擺脫大型生態系資料收集的必要性。
             </div>
-            
+
+            <div class="section-title">Key Takeaways (關鍵要點)</div>
+            <ul class="key-takeaways">
+                <li>推動行動裝置的開源硬體及軟體替代方案，減少對 iOS 與 Android 封閉生態的依賴。</li>
+                <li>關注行動安全、硬體 Root 權限保留以及用戶對設備資料的絕對掌控權。</li>
+                <li>呼籲開發者社群投入隱私導向的行動應用與作業系統層級的除錯與優化工作。</li>
+            </ul>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與討論</div>
-                <p class="community-text">此文在 HN 獲得極高關注（700+ 分、近 200 則討論），鄉民們強烈譴責這種軟體欺詐行為，並討論未來第三方評測機構該如何透過黑盒測試或更嚴格的驗證來防範此類作弊。</p>
-                <a href="https://news.ycombinator.com/item?id=50912948" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 199 則討論)</a>
+                <div class="community-text"><strong>社群觀點：</strong>呼應了 HN 用戶一貫對「科技自主權 (Self-Sovereignty)」的強烈渴望，許多開發者分享了他們在實踐去 Google/Apple 設備上的使用經驗。</div>
+                <a href="https://news.ycombinator.com/item?id=50925154" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 264 則討論)</a>
             </div>
         </div>
 
-        <!-- 文章 4 -->
-        <div class="card">
-            <div class="card-header">
-                <a href="https://github.com/lostfnm/hotd0g" class="article-title" target="_blank">Researcher releases iOS zero-day after no response from Apple</a>
-                <span class="stats">2255 pts / 1116 討論</span>
+        <!-- Slide 5: Article 4 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/" class="article-title" target="_blank">Condemn Alpöge and Anthropic's anti-scientific behavior</a>
+                <div class="meta-info">熱度: 56 points | 作者: sega_sai</div>
             </div>
             
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <p class="core-insight">一名安全研究員在向蘋果（Apple）回報 iOS 零日漏洞（Zero-day）後，因長期未獲得有效回應或修復，選擇公開釋出名為「hotd0g」的相關漏洞細節與利用工具。此舉再次點燃了資安界關於漏洞揭露政策與供應商責任的激烈辯論。</p>
-            
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <div class="takeaways-container">
-                <ul class="takeaways-list">
-                    <li>研究員採取激進的「完全揭露」（Full Disclosure）策略，打破傳統負責任揭露（Coordinated Disclosure）的默契。</li>
-                    <li>直接對蘋果的漏洞賞金計畫與資安事件響應速度（Response Time）施加強大的公關與技術壓力。</li>
-                    <li>迫使科技巨頭必須更積極地處理獨立研究員提交的高危漏洞，否則將直面公開安全風險。</li>
-                </ul>
+            <div class="section-title">Core Insight (核心摘要)</div>
+            <div class="core-insight">
+                本文公開譴責研究人員 Alpöge 與 AI 巨頭 Anthropic 在特定研究或營運中展現出的「反科學行為」。這反映出學術界與產業界在人工智慧研究開放性、資料透明度及商業利益衝突之間的日益緊張關係。
             </div>
-            
+
+            <div class="section-title">Key Takeaways (關鍵要點)</div>
+            <div class="key-takeaways">
+                <li>指責商業 AI 實驗室為了自身利益而限制研究結果公開或阻礙同行評審的客觀性。</li>
+                <li>凸顯了人工智慧迅速商業化過程中，科學方法論與開放研究精神遭受侵蝕的隱憂。</li>
+                <li>引發技術社群對於 AI 封閉研發體系與學術倫理規範的批判性思考。</li>
+            </div>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與討論</div>
-                <p class="community-text">作為今日討論度最高的主題（超過 2200 分、千餘則討論），社群內部對於「是否應該公開未修復漏洞」意見分歧，一派支持此舉能逼迫大廠重視安全，另一派則擔憂這會直接危害一般消費者的設備安全。</p>
-                <a href="https://news.ycombinator.com/item?id=50906571" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 1116 則討論)</a>
+                <div class="community-text"><strong>社群觀點：</strong>觸及了當前 AI 發展中最敏感的「科學開放性與商業保密」矛盾，吸引了許多對 AI 產業倫理抱持高度關注的工程師參與討論。</div>
+                <a href="https://news.ycombinator.com/item?id=50930674" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 37 則討論)</a>
             </div>
         </div>
 
-        <!-- 文章 5 -->
-        <div class="card">
-            <div class="card-header">
-                <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt" class="article-title" target="_blank">AI attack tools are making margin calls on tech debt</a>
-                <span class="stats">253 pts / 174 討論</span>
+        <!-- Slide 6: Article 5 -->
+        <div class="slide">
+            <div class="slide-header">
+                <a href="https://seclists.org/oss-sec/2026/q4/1214" class="article-title" target="_blank">Linux privilege escalation on every kernel from v4.20</a>
+                <div class="meta-info">熱度: 259 points | 作者: MarcScott</div>
             </div>
             
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <p class="core-insight">資安專家 Brian Krebs 指出，攻擊者正大舉利用 AI 自動化攻擊工具，這對企業過去累積的「技術債（Tech Debt）」發起了致命的追繳令（Margin Call）。過去可以被忽視的老舊代碼與安全漏洞，在 AI 的強大自動化掃描與利用下，正在轉化為即時且不可承受的資安災難。</p>
-            
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <div class="takeaways-container">
-                <ul class="takeaways-list">
-                    <li>AI 攻擊工具大幅降低了漏洞挖掘與利用的門檻，能以過去人工無法比擬的速度和規模發起攻擊。</li>
-                    <li>企業長期累積、抱持僥倖心理的技術債與未修補漏洞，如今面臨被 AI 瞬間清算的風險。</li>
-                    <li>資安防禦的思維必須從「修補已知漏洞」轉變為「全面清查與根除系統性架構風險」。</li>
-                </ul>
+            <div class="section-title">Core Insight (核心摘要)</div>
+            <div class="core-insight">
+                這是一則震撼資安與系統管理社群的重大漏洞通告，揭露了一個影響自 v4.20 版本以來所有 Linux 核心的通用權限提升（Privilege Escalation）漏洞。該漏洞允許低權限用戶在特定條件下取得系統最高權限，對伺服器與嵌入式設備構成廣泛威脅。
             </div>
-            
+
+            <div class="section-title">Key Takeaways (關鍵要點)</div>
+            <ul class="key-takeaways">
+                <li>漏洞影響範圍極廣，涵蓋數年來發布的多數主流 Linux 核心版本。</li>
+                <li>系統管理員與 DevOps 工程師面臨緊急修補、核心升級與緩解措施部署的巨大壓力。</li>
+                <li>突顯了底層基礎設施核心代碼長期維護與深度安全性審查的複雜性與重要性。</li>
+            </ul>
+
             <div class="community-section">
-                <div class="section-title" style="margin-bottom: 0;">社群觀點與討論</div>
-                <p class="community-text">「技術債追繳令」這個生動的比喻引發了工程師與資安從業人員的強烈共鳴，討論主要圍繞在管理層如何終於願意因為 AI 威脅的逼近，而撥出預算來重構老舊系統。</p>
-                <a href="https://news.ycombinator.com/item?id=50914441" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 174 則討論)</a>
+                <div class="community-text"><strong>社群觀點：</strong>由於 Linux 核心漏洞直接關係到全球絕大多數伺服器與雲端基礎設施的安全，技術人員在討論區中熱烈交流影響評估與應急修補方案。</div>
+                <a href="https://news.ycombinator.com/item?id=50928210" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 89 則討論)</a>
             </div>
         </div>
 
-        <!-- 總結頁 (Final Slide) -->
-        <div class="card summary-card">
-            <div class="section-title" style="color: #a78bfa;">今日技術趨勢歸納 (Today's Tech Pulse)</div>
-            <p class="summary-text">
-                從今日的 Hacker News 熱點可以清晰看出，整個科技界正被<strong>「現實考驗與自動化加速」</strong>的主題貫穿。無論是醫療 AI 面對真實數據時的破功、電視廠商被抓包作弊、資安研究員不滿大廠回應而公開零日漏洞，還是 AI 攻擊工具對技術債發起的冷酷追繳，都在在顯示：無論是軟體、AI 模型還是硬體防禦，業界已經無法再依賴理想化的假設或拖延戰術。真實世界的複雜度與自動化威脅，正逼迫所有開發者與企業進行一場全面且急迫的體質清查。
-            </p>
+        <!-- Slide 7: 總結頁 -->
+        <div class="slide summary-slide">
+            <div class="slide-header">
+                <h2 class="article-title" style="color: #c084fc;">Today's Tech Pulse (今日技術趨勢歸納)</h2>
+            </div>
+            <div class="summary-content">
+                今天的 Hacker News 熱點強烈反映出開發者與社群對於<strong>「數位自主權」</strong>與<strong>「開放精神」</strong>的集體焦慮。從加拿大的隱私消滅法案、Anna's Archive 的存亡、自主行動設備的倡議，到 Linux 核心的深層漏洞與 AI 產業的科學倫理爭議，今天的討論核心都在於：當大型機構、政府與商業巨頭不斷收緊對技術、數據與知識的控制時，工程師與開源社群該如何透過法律防衛、開源替代方案與技術抵抗，來捍衛數位自由與系統安全。
+            </div>
         </div>
 
     </div>
-
 </body>
 </html>
