@@ -9,362 +9,327 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-        }
-
-        body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
             background-color: #0f172a;
             color: #f8fafc;
             line-height: 1.6;
-            padding: 2rem 1rem;
+            padding: 40px 20px;
         }
-
         .container {
             max-width: 900px;
             margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
         }
-
         .slide {
-            background-color: #1e293b;
+            background: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 2.5rem;
+            padding: 40px;
+            margin-bottom: 30px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease;
         }
-
         .slide:hover {
             border-color: #475569;
         }
-
-        /* 封面樣式 */
+        /* Cover Slide */
         .cover-slide {
             text-align: center;
+            padding: 60px 40px;
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid #3b82f6;
-            position: relative;
-            overflow: hidden;
         }
-
-        .cover-slide::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
-        }
-
-        .cover-title {
+        .cover-slide h1 {
             font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
+            margin-bottom: 15px;
             background: linear-gradient(90deg, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
-        .cover-subtitle {
-            font-size: 1.25rem;
+        .cover-slide p {
+            font-size: 1.1rem;
             color: #94a3b8;
-            margin-bottom: 1.5rem;
+            margin-bottom: 10px;
         }
-
-        .cover-date {
+        .date {
             font-size: 0.95rem;
             color: #38bdf8;
-            margin-bottom: 2rem;
+            margin-bottom: 25px;
             font-weight: 600;
         }
-
-        .tags-container {
+        .tags {
             display: flex;
             justify-content: center;
-            gap: 0.75rem;
+            gap: 10px;
             flex-wrap: wrap;
+            margin-top: 20px;
         }
-
         .tag {
-            background-color: #334155;
-            color: #e2e8f0;
-            padding: 0.4rem 1rem;
-            border-radius: 9999px;
-            font-size: 0.875rem;
+            background: #334155;
+            color: #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
             font-weight: 500;
-            border: 1px solid #475569;
         }
-
-        /* 內容投影片樣式 */
+        /* Content Slides */
         .slide-header {
-            margin-bottom: 1.5rem;
+            margin-bottom: 20px;
         }
-
-        .article-title {
+        .slide-title {
             font-size: 1.5rem;
-            font-weight: 700;
-            color: #f1f5f9;
-            text-decoration: none;
-            display: inline-block;
-            margin-bottom: 0.5rreem;
-            transition: color 0.2s;
+            margin-bottom: 8px;
         }
-
-        .article-title:hover {
+        .slide-title a {
             color: #60a5fa;
+            text-decoration: none;
         }
-
+        .slide-title a:hover {
+            text-decoration: underline;
+        }
         .meta-info {
             font-size: 0.85rem;
-            color: #64748b;
+            color: #94a3b8;
+            margin-bottom: 15px;
         }
-
         .section-title {
             font-size: 1rem;
-            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #38bdf8;
-            margin-bottom: 0.5rem;
-            margin-top: 1.25rem;
+            margin-bottom: 8px;
+            margin-top: 20px;
         }
-
         .core-insight {
-            background-color: #0f172a;
+            background: #0f172a;
             border-left: 4px solid #3b82f6;
-            padding: 1rem;
+            padding: 15px;
             border-radius: 0 8px 8px 0;
-            margin-bottom: 1.5rem;
-            color: #cbd5e1;
-            font-size: 1.05rem;
+            font-size: 1rem;
+            color: #e2e8f0;
+            margin-bottom: 20px;
         }
-
-        .key-takeaways {
-            list-style-type: none;
-            margin-bottom: 1.5rem;
-        }
-
-        .key-takeaways li {
-            position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 0.75rem;
+        .takeaways {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin-bottom: 25px;
             color: #cbd5e1;
         }
-
-        .key-takeaways li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: #8b5cf6;
-            font-weight: bold;
-            font-size: 1.25rem;
-            line-height: 1;
+        .takeaways li {
+            margin-bottom: 8px;
         }
-
         .community-section {
-            background-color: rgba(30, 41, 59, 0.5);
-            border: 1px dashed #475569;
-            padding: 1rem;
+            background: #172033;
+            padding: 15px;
             border-radius: 8px;
-            margin-top: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            border: 1px solid #2a3eb1;
         }
-
-        .community-text {
+        .community-analysis {
             font-size: 0.95rem;
             color: #94a3b8;
+            margin-bottom: 15px;
         }
-
         .hn-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            display: inline-block;
             background-color: #2563eb;
             color: #ffffff;
-            font-weight: 600;
-            padding: 0.75rem 1.5rem;
+            padding: 10px 20px;
             border-radius: 8px;
             text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
             transition: background-color 0.2s, transform 0.1s;
-            align-self: flex-start;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
         }
-
         .hn-button:hover {
             background-color: #1d4ed8;
             transform: translateY(-1px);
         }
-
-        /* 總結頁樣式 */
-        .summary-slide {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #8b5cf6;
+        /* Final Slide */
+        .final-slide {
+            background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
+            border: 1px solid #2563eb;
         }
-
-        .summary-content {
-            font-size: 1.15rem;
+        .pulse-text {
+            font-size: 1.1rem;
             color: #e2e8f0;
             line-height: 1.8;
-            background-color: #0f172a;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border-left: 4px solid #8b5cf6;
         }
     </style>
 </head>
 <body>
     <div class="container">
 
-        <!-- Slide 1: 封面頁 -->
+        <!-- Slide 1: Cover -->
         <div class="slide cover-slide">
-            <h1 class="cover-title">Hacker News 每日科技熱點摘要</h1>
-            <p class="cover-subtitle">基於最新社群討論自動生成</p>
-            <div class="cover-date">生成日期：2026年12月17日</div>
-            <div class="tags-container">
-                <span class="tag">數位隱私與法規</span>
-                <span class="tag">開源與資訊安全</span>
-                <span class="tag">AI 倫理爭議</span>
+            <h1>Hacker News 每日科技熱點摘要</h1>
+            <p>基於最新社群討論自動生成</p>
+            <div class="date">生成日期：2026年12月18日</div>
+            <div class="tags">
+                <span class="tag">人工智慧 (AI)</span>
+                <span class="tag">資安與隱私 (Security & Privacy)</span>
+                <span class="tag">開發者生態 (Developer Ecosystem)</span>
             </div>
         </div>
 
-        <!-- Slide 2: Article 1 -->
+        <!-- Slide 2: Mistral 5 Nano and Flash -->
         <div class="slide">
             <div class="slide-header">
-                <a href="https://news.ycombinator.com/item?id=50927980" class="article-title" target="_blank">Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving</a>
-                <div class="meta-info">熱度: 957 points | 作者: slopinthebag</div>
+                <div class="meta-info">熱度: 1141 points | 作者: terramex</div>
+                <h2 class="slide-title">
+                    <a href="https://mistral.ai/news/mistral-5/" target="_blank">Mistral 5 Nano and Flash</a>
+                </h2>
             </div>
             
-            <div class="section-title">Core Insight (核心摘要)</div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                加拿大近期通過了被批評為「破壞隱私」的 C-22 法案，引發科技社群的高度恐慌與抗議。這項法案迫使企業重新評估在該國的營運風險，並導致部分科技公司選擇出走以保護用戶數據。
+                Mistral AI 推出了全新的輕量化模型系列 Mistral 5 Nano 與 Flash，旨在提供極高效能與極低延遲的邊緣與雲端運算能力。這些模型讓開發者能在資源受限的環境下部署強大的 AI 功能，顯著降低運營成本。
             </div>
 
-            <div class="section-title">Key Takeaways (關鍵要點)</div>
-            <ul class="key-takeaways">
-                <li>法案擴大了政府監控與資料存取權限，引發開發者與人權團體對數位隱私權崩壞的強烈擔憂。</li>
-                <li>跨國科技企業因合規成本與法律風險攀升，開始將業務與伺服器轉移出加拿大境內。</li>
-                <li>Hacker News 討論區聚焦於政府立法與公民自由之間的衝突，並探討去中心化技術作為應對辦法的可行性。</li>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>主打極致的推理速度與精簡的模型體積，特別適合行動裝置與嵌入式系統。</li>
+                <li>在多項基準測試中表現優異，性價比超越同級別的競品模型。</li>
+                <li>提供更靈活的開發者授權與 API 整合機制，加速各行業的 AI 落地應用。</li>
             </ul>
 
             <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>此議題觸及開發者對網路監控的敏感神經，且涉及實質企業外移，因此在短時間內累積了大量關於法案細節與地緣政治避險的討論。</div>
-                <a href="https://news.ycombinator.com/item?id=50927980" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 391 則討論)</a>
+                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
+                <div class="community-analysis">
+                    此話題在 Hacker News 獲得熱烈討論，開發者們高度關注開源及輕量化模型在實際生產環境中的表現，並對於 Mistral 持續挑戰大型封閉模型的策略表示讚賞。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50940325" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 312 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 3: Article 2 -->
+        <!-- Slide 3: Bill C-22's passage is a generational mistake -->
         <div class="slide">
             <div class="slide-header">
-                <a href="https://annas-archive.gl/" class="article-title" target="_blank">The end of Anna's Archive</a>
-                <div class="meta-info">熱度: 2742 points | 作者: jarboot</div>
+                <div class="meta-info">熱度: 1383 points | 作者: laurex</div>
+                <h2 class="slide-title">
+                    <a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake" target="_blank">Bill C-22's passage is a generational mistake</a>
+                </h2>
             </div>
             
-            <div class="section-title">Core Insight (核心摘要)</div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                知名影子圖書館與開源資料備份專案 Anna's Archive 迎來重大變故或關閉節點，引起網路社群的震撼。該平台長期致力於整合全球人類知識與書籍備份，其動向牽動著全球數位版權與資訊獲取權的敏感神經。
+                本文強烈抨擊加拿大爭議性法案 Bill C-22 的通過，認為這項立法對網路自由與數位隱私構成了世代級的重大傷害。公民團體與技術專家擔憂該法案將擴大政府監控並侵害民眾基本權利。
             </div>
 
-            <div class="section-title">Key Takeaways (關鍵要點)</div>
-            <ul class="key-takeaways">
-                <li>象徵大型開源知識備份與版權限制對抗的重要據點面臨存亡危機。</li>
-                <li>引發社群對於人類知識長期保存、版權壟斷及資料去中心化備份機制的深刻反思。</li>
-                <li>技術人員正密切關注鏡像站點的存活率以及未來是否會衍生出更具隱蔽性的分散式替代方案。</li>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>法案內容缺乏足夠的透明度與公眾審查，被批評為急草通過的惡法。</li>
+                <li>對數位通訊加密與言論自由帶來潛在威脅，引發科技社群的強烈反彈。</li>
+                <li>凸顯了當前數位人權與國家安全法規之間的長期張力與衝突。</li>
             </ul>
 
             <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>由於 Anna's Archive 在技術人員和研究者中具有極高的使用黏著度與象徵意義，其相關變動自然引發了極高的關注度與熱烈辯論。</div>
-                <a href="https://news.ycombinator.com/item?id=50924202" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 675 則討論)</a>
+                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
+                <div class="community-analysis">
+                    HN 用戶對此法案表達了高度憂慮，討論集中在政府擴權對開源軟體、加密通訊及全球網際網路自由的骨牌效應，引發了對於數位極權的深度省思。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50936183" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 384 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 4: Article 3 -->
+        <!-- Slide 4: The Hacker News community in your city -->
         <div class="slide">
             <div class="slide-header">
-                <a href="https://www.ownyourphone.org/" class="article-title" target="_blank">Own Your Phone</a>
-                <div class="meta-info">熱度: 920 points | 作者: todsacerdoti</div>
+                <div class="meta-info">熱度: 12 points | 作者: so-cal-schemer</div>
+                <h2 class="slide-title">
+                    <a href="https://meet.hn" target="_blank">The Hacker News community in your city</a>
+                </h2>
             </div>
             
-            <div class="section-title">Core Insight (核心摘要)</div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                「Own Your Phone」倡議與專案旨在對抗目前由主流科技巨頭壟斷的手機作業系統與硬體控制權。該專案強調用戶對個人行動設備的完整自主權、開源韌體以及擺脫大型生態系資料收集的必要性。
+                這是一個旨在串聯全球各地 Hacker News 開發者與技術愛好者的實體聚會平台。透過該專案，在地工程師與創業者可以更輕鬆地組織或參與當地的技術交流與社群活動。
             </div>
 
-            <div class="section-title">Key Takeaways (關鍵要點)</div>
-            <ul class="key-takeaways">
-                <li>推動行動裝置的開源硬體及軟體替代方案，減少對 iOS 與 Android 封閉生態的依賴。</li>
-                <li>關注行動安全、硬體 Root 權限保留以及用戶對設備資料的絕對掌控權。</li>
-                <li>呼籲開發者社群投入隱私導向的行動應用與作業系統層級的除錯與優化工作。</li>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>推動線上技術社群走向線下面對面的真實交流與人脈建立。</li>
+                <li>提供簡便的地圖與聚會清單介面，讓用戶快速找到所在城市的 HN 讀者。</li>
+                <li>鼓勵去中心化的在地聚會，活化全球各城市的技術創新氛圍。</li>
             </ul>
 
             <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>呼應了 HN 用戶一貫對「科技自主權 (Self-Sovereignty)」的強烈渴望，許多開發者分享了他們在實踐去 Google/Apple 設備上的使用經驗。</div>
-                <a href="https://news.ycombinator.com/item?id=50925154" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 264 則討論)</a>
+                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
+                <div class="community-analysis">
+                    雖然目前分數與討論數尚在累積階段，但這種強調線下連結與社群凝聚力的專案一向能引起 HN 用戶對「重回早期網際網路極客文化」的共鳴。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50947153" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 0 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 5: Article 4 -->
+        <!-- Slide 5: Gmail "Send as" for third-party accounts is staying -->
         <div class="slide">
             <div class="slide-header">
-                <a href="https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/" class="article-title" target="_blank">Condemn Alpöge and Anthropic's anti-scientific behavior</a>
-                <div class="meta-info">熱度: 56 points | 作者: sega_sai</div>
+                <div class="meta-info">熱度: 170 points | 作者: nreece</div>
+                <h2 class="slide-title">
+                    <a href="https://support.google.com/mail/answer/17101213?hl=en" target="_blank">Gmail "Send as" for third-party accounts is staying</a>
+                </h2>
             </div>
             
-            <div class="section-title">Core Insight (核心摘要)</div>
+            <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                本文公開譴責研究人員 Alpöge 與 AI 巨頭 Anthropic 在特定研究或營運中展現出的「反科學行為」。這反映出學術界與產業界在人工智慧研究開放性、資料透明度及商業利益衝突之間的日益緊張關係。
+                Google 官方近期更新確認，Gmail 的「使用第三方帳戶寄信 (Send as)」功能將會保留。這讓長期依賴自定義網域或外部信箱整合的開發者與專業用戶鬆了一口氣，不必被迫更改既有的郵件工作流程。
             </div>
 
-            <div class="section-title">Key Takeaways (關鍵要點)</div>
-            <div class="key-takeaways">
-                <li>指責商業 AI 實驗室為了自身利益而限制研究結果公開或阻礙同行評審的客觀性。</li>
-                <li>凸顯了人工智慧迅速商業化過程中，科學方法論與開放研究精神遭受侵蝕的隱憂。</li>
-                <li>引發技術社群對於 AI 封閉研發體系與學術倫理規範的批判性思考。</li>
-            </div>
-
-            <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>觸及了當前 AI 發展中最敏感的「科學開放性與商業保密」矛盾，吸引了許多對 AI 產業倫理抱持高度關注的工程師參與討論。</div>
-                <a href="https://news.ycombinator.com/item?id=50930674" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 37 則討論)</a>
-            </div>
-        </div>
-
-        <!-- Slide 6: Article 5 -->
-        <div class="slide">
-            <div class="slide-header">
-                <a href="https://seclists.org/oss-sec/2026/q4/1214" class="article-title" target="_blank">Linux privilege escalation on every kernel from v4.20</a>
-                <div class="meta-info">熱度: 259 points | 作者: MarcScott</div>
-            </div>
-            
-            <div class="section-title">Core Insight (核心摘要)</div>
-            <div class="core-insight">
-                這是一則震撼資安與系統管理社群的重大漏洞通告，揭露了一個影響自 v4.20 版本以來所有 Linux 核心的通用權限提升（Privilege Escalation）漏洞。該漏洞允許低權限用戶在特定條件下取得系統最高權限，對伺服器與嵌入式設備構成廣泛威脅。
-            </div>
-
-            <div class="section-title">Key Takeaways (關鍵要點)</div>
-            <ul class="key-takeaways">
-                <li>漏洞影響範圍極廣，涵蓋數年來發布的多數主流 Linux 核心版本。</li>
-                <li>系統管理員與 DevOps 工程師面臨緊急修補、核心升級與緩解措施部署的巨大壓力。</li>
-                <li>突顯了底層基礎設施核心代碼長期維護與深度安全性審查的複雜性與重要性。</li>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>化解了先前關於 Google 可能逐步淘汰舊有 API 或外部 SMTP 整合的傳聞。</li>
+                <li>確保個人與小型企業用戶能繼續透過 Gmail 統一管理多個不同來源的信箱。</li>
+                <li>維護了電子郵件標準的開放性與多樣化客戶端應用的相容性。</li>
             </ul>
 
             <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>由於 Linux 核心漏洞直接關係到全球絕大多數伺服器與雲端基礎設施的安全，技術人員在討論區中熱烈交流影響評估與應急修補方案。</div>
-                <a href="https://news.ycombinator.com/item?id=50928210" class="hn-button" target="_blank">前往 Hacker News 討論區 (含 89 則討論)</a>
+                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
+                <div class="community-analysis">
+                    此消息獲得了實用主義開發者的正面迴響，HN 討論區聚焦於大型科技公司保留相容性及傾聽開發者反饋的重要價值，避免了工作流程的中斷。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50931799" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 80 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 7: 總結頁 -->
-        <div class="slide summary-slide">
+        <!-- Slide 6: Keycloak authentication bypass/account takeover vulnerability -->
+        <div class="slide">
             <div class="slide-header">
-                <h2 class="article-title" style="color: #c084fc;">Today's Tech Pulse (今日技術趨勢歸納)</h2>
+                <div class="meta-info">熱度: 320 points | 作者: mahmoudimus</div>
+                <h2 class="slide-title">
+                    <a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227" target="_blank">Keycloak authentication bypass/account takeover vulnerability</a>
+                </h2>
             </div>
-            <div class="summary-content">
-                今天的 Hacker News 熱點強烈反映出開發者與社群對於<strong>「數位自主權」</strong>與<strong>「開放精神」</strong>的集體焦慮。從加拿大的隱私消滅法案、Anna's Archive 的存亡、自主行動設備的倡議，到 Linux 核心的深層漏洞與 AI 產業的科學倫理爭議，今天的討論核心都在於：當大型機構、政府與商業巨頭不斷收緊對技術、數據與知識的控制時，工程師與開源社群該如何透過法律防衛、開源替代方案與技術抵抗，來捍衛數位自由與系統安全。
+            
+            <div class="section-title">核心摘要 (Core Insight)</div>
+            <div class="core-insight">
+                知名的開源身份與存取管理系統 Keycloak 被揭露存在重大漏洞（CVE-2026-127227），可能導致身份驗證繞過與帳戶接管。資安人員與系統管理者正急需採取修補措施以防範未授權的系統存取。
+            </div>
+
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul class="takeaways">
+                <li>漏洞涉及核心的身份驗證流程，嚴重威脅依賴 Keycloak 作為 SSO 閘道的企業系統。</li>
+                <li>安全公告發布後，促使各大組織緊急盤點內部資安防線並套用修補程式。</li>
+                <li>再次凸顯現代企業架構中，集中式身份驗證系統一旦出包所帶來的巨大骨牌效應。</li>
+            </ul>
+
+            <div class="community-section">
+                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
+                <div class="community-analysis">
+                    這項資安漏洞引發了 DevOps 與資安工程師的高度關注，討論主要環繞在如何快速檢測、修復以及檢討現代複雜身份驗證系統中的架構安全風險。
+                </div>
+                <a href="https://news.ycombinator.com/item?id=50942394" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 96 則討論)</a>
+            </div>
+        </div>
+
+        <!-- Slide 7: Final Slide (Today's Tech Pulse) -->
+        <div class="slide final-slide">
+            <div class="slide-header">
+                <h2 class="slide-title" style="color: #60a5fa;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
+                <div class="date" style="margin-bottom: 15px;">2026年12月18日 洞察報告</div>
+            </div>
+            <div class="pulse-text">
+                今天的 Hacker News 話題反映出技術社群在<strong>「效能優化」</strong>、<strong>「數位自由」</strong>與<strong>「基礎架構安全」</strong>三大主軸上的強烈關注。從 Mistral 輕量化模型的推出到 Keycloak 資安漏洞的修補，顯示開發者在追求極致效率的同時，也正嚴格把關系統的安全防線；而有關數位法案（Bill C-22）的爭議，更再次提醒我們技術創新與公民數位人權之間密不可分的命運交織。
             </div>
         </div>
 
