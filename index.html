@@ -9,126 +9,151 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
         body {
             background-color: #0f172a;
             color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
             padding: 40px 20px;
         }
         .container {
             max-width: 900px;
             margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
         }
         .slide {
             background: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
             padding: 40px;
-            margin-bottom: 30px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
         .slide:hover {
             border-color: #475569;
         }
         /* Cover Slide */
         .cover-slide {
-            text-align: center;
-            padding: 60px 40px;
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid #3b82f6;
+            text-align: center;
+            padding: 60px 40px;
         }
-        .cover-slide h1 {
+        .cover-title {
             font-size: 2.5rem;
-            margin-bottom: 15px;
+            font-weight: 800;
+            margin-bottom: 16px;
             background: linear-gradient(90deg, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .cover-slide p {
-            font-size: 1.1rem;
+        .cover-subtitle {
+            font-size: 1.2rem;
             color: #94a3b8;
-            margin-bottom: 10px;
+            margin-bottom: 24px;
         }
-        .date {
+        .cover-date {
             font-size: 0.95rem;
-            color: #38bdf8;
-            margin-bottom: 25px;
-            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            font-weight: 500;
         }
-        .tags {
+        .tags-container {
             display: flex;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
-            margin-top: 20px;
         }
         .tag {
-            background: #334155;
-            color: #cbd5e1;
-            padding: 6px 14px;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 6px 16px;
             border-radius: 20px;
             font-size: 0.85rem;
-            font-weight: 500;
+            font-weight: 600;
         }
         /* Content Slides */
         .slide-header {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
         .slide-title {
             font-size: 1.5rem;
+            font-weight: 700;
             margin-bottom: 8px;
         }
         .slide-title a {
-            color: #60a5fa;
+            color: #f8fafc;
             text-decoration: none;
+            transition: color 0.2s ease;
         }
         .slide-title a:hover {
+            color: #60a5fa;
             text-decoration: underline;
         }
-        .meta-info {
-            font-size: 0.85rem;
+        .stats-badge {
+            display: inline-block;
+            background: #334155;
             color: #94a3b8;
-            margin-bottom: 15px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
         }
         .section-title {
             font-size: 1rem;
+            font-weight: 600;
+            color: #94a3b8;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #38bdf8;
             margin-bottom: 8px;
             margin-top: 20px;
         }
         .core-insight {
-            background: #0f172a;
+            background: rgba(15, 23, 42, 0.5);
             border-left: 4px solid #3b82f6;
-            padding: 15px;
+            padding: 16px;
             border-radius: 0 8px 8px 0;
             font-size: 1rem;
             color: #e2e8f0;
             margin-bottom: 20px;
         }
-        .takeaways {
-            list-style-type: disc;
-            padding-left: 20px;
-            margin-bottom: 25px;
+        .takeaways-list {
+            list-style-type: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .takeaways-list li {
+            position: relative;
+            padding-left: 24px;
+            font-size: 0.95rem;
             color: #cbd5e1;
         }
-        .takeaways li {
-            margin-bottom: 8px;
+        .takeaways-list li::before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 1.2rem;
+            line-height: 1;
         }
         .community-section {
-            background: #172033;
-            padding: 15px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px dashed #475569;
+            padding: 16px;
             border-radius: 8px;
-            border: 1px solid #2a3eb1;
+            margin-top: 20px;
         }
-        .community-analysis {
-            font-size: 0.95rem;
+        .community-text {
+            font-size: 0.9rem;
             color: #94a3b8;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
         .hn-button {
             display: inline-block;
@@ -139,19 +164,19 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
-            transition: background-color 0.2s, transform 0.1s;
+            transition: background-color 0.2s ease, transform 0.1s ease;
         }
         .hn-button:hover {
             background-color: #1d4ed8;
             transform: translateY(-1px);
         }
-        /* Final Slide */
-        .final-slide {
-            background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
-            border: 1px solid #2563eb;
+        /* Summary Slide */
+        .summary-slide {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #8b5cf6;
         }
-        .pulse-text {
-            font-size: 1.1rem;
+        .summary-content {
+            font-size: 1.05rem;
             color: #e2e8f0;
             line-height: 1.8;
         }
@@ -159,177 +184,161 @@
 </head>
 <body>
     <div class="container">
-
+        
         <!-- Slide 1: Cover -->
         <div class="slide cover-slide">
-            <h1>Hacker News 每日科技熱點摘要</h1>
-            <p>基於最新社群討論自動生成</p>
-            <div class="date">生成日期：2026年12月18日</div>
-            <div class="tags">
-                <span class="tag">人工智慧 (AI)</span>
-                <span class="tag">資安與隱私 (Security & Privacy)</span>
-                <span class="tag">開發者生態 (Developer Ecosystem)</span>
+            <h1 class="cover-title">Hacker News 每日科技熱點摘要</h1>
+            <p class="cover-subtitle">基於最新社群討論自動生成</p>
+            <div class="cover-date">生成日期：2026年12月19日</div>
+            <div class="tags-container">
+                <span class="tag">#人工智慧安全</span>
+                <span class="tag">#開源生態與基礎設施</span>
+                <span class="tag">#跨平台效能突破</span>
             </div>
         </div>
 
-        <!-- Slide 2: Mistral 5 Nano and Flash -->
+        <!-- Slide 2: Anthropic AI Research Safeguards -->
         <div class="slide">
             <div class="slide-header">
-                <div class="meta-info">熱度: 1141 points | 作者: terramex</div>
-                <h2 class="slide-title">
-                    <a href="https://mistral.ai/news/mistral-5/" target="_blank">Mistral 5 Nano and Flash</a>
+                <span class="stats-badge">226 points | 168 則討論</span>
+                <h2 class="slide-title" style="margin-top: 8px;">
+                    <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank">Expanding our safeguards on AI research</a>
                 </h2>
             </div>
             
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                Mistral AI 推出了全新的輕量化模型系列 Mistral 5 Nano 與 Flash，旨在提供極高效能與極低延遲的邊緣與雲端運算能力。這些模型讓開發者能在資源受限的環境下部署強大的 AI 功能，顯著降低運營成本。
+                Anthropic 宣佈擴大其在人工智慧研究領域的安全防護措施，旨在應對日益複雜的 AI 模型潛在風險。此舉確立了前沿實驗室在推動技術邊界時，對安全性與透明度規範的最新標準。
             </div>
 
             <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>主打極致的推理速度與精簡的模型體積，特別適合行動裝置與嵌入式系統。</li>
-                <li>在多項基準測試中表現優異，性價比超越同級別的競品模型。</li>
-                <li>提供更靈活的開發者授權與 API 整合機制，加速各行業的 AI 落地應用。</li>
+            <ul class="takeaways-list">
+                <li>強化對高風險 AI 模型訓練與前沿研究過程中的安全審查機制。</li>
+                <li>平衡學術研究的開放性與國家安全、防範濫用的必要防線。</li>
+                <li>為業界建立負責任的人工智慧發展框架，引領同業對話。</li>
             </ul>
 
             <div class="community-section">
-                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
-                <div class="community-analysis">
-                    此話題在 Hacker News 獲得熱烈討論，開發者們高度關注開源及輕量化模型在實際生產環境中的表現，並對於 Mistral 持續挑戰大型封閉模型的策略表示讚賞。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50940325" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 312 則討論)</a>
+                <div class="community-text">社群高度關注大型 AI 實驗室在安全與開源/透明度之間的權衡，引發關於防範技術被濫用與避免過度審查的激烈辯論。</div>
+                <a href="https://news.ycombinator.com/item?id=50960304" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 168 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 3: Bill C-22's passage is a generational mistake -->
+        <!-- Slide 3: Anna's Archive Torrent Swarm Triage -->
         <div class="slide">
             <div class="slide-header">
-                <div class="meta-info">熱度: 1383 points | 作者: laurex</div>
-                <h2 class="slide-title">
-                    <a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake" target="_blank">Bill C-22's passage is a generational mistake</a>
+                <span class="stats-badge">982 points | 291 則討論</span>
+                <h2 class="slide-title" style="margin-top: 8px;">
+                    <a href="https://project-elyx.github.io/ATor/" target="_blank">Anna's Archive Torrent Swarm Triage</a>
                 </h2>
             </div>
             
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                本文強烈抨擊加拿大爭議性法案 Bill C-22 的通過，認為這項立法對網路自由與數位隱私構成了世代級的重大傷害。公民團體與技術專家擔憂該法案將擴大政府監控並侵害民眾基本權利。
+                針對大型數位圖書館與檔案庫的 Torrent 種子網絡進行健康狀態分流與優化分析。該專案透過技術手段改善分散式資料備份與傳輸效率，確保海量知識資產的長期存取可行性。
             </div>
 
             <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>法案內容缺乏足夠的透明度與公眾審查，被批評為急草通過的惡法。</li>
-                <li>對數位通訊加密與言論自由帶來潛在威脅，引發科技社群的強烈反彈。</li>
-                <li>凸顯了當前數位人權與國家安全法規之間的長期張力與衝突。</li>
+            <ul class="takeaways-list">
+                <li>分析並診斷大規模 Torrent 種子群（Swarm）的連線與下載瓶頸。</li>
+                <li>探討 P2P 網路在應對超大檔案備份時的效能調校與實務挑戰。</li>
+                <li>引發開發者對分散式存儲架構及網路抗審查機制的強烈興趣。</li>
             </ul>
 
             <div class="community-section">
-                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
-                <div class="community-analysis">
-                    HN 用戶對此法案表達了高度憂慮，討論集中在政府擴權對開源軟體、加密通訊及全球網際網路自由的骨牌效應，引發了對於數位極權的深度省思。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50936183" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 384 則討論)</a>
+                <div class="community-text">由於涉及大型數位檔案保存與 P2P 技術架構，吸引了大量技術人員與資料保存主義者的熱烈討論與實作經驗分享。</div>
+                <a href="https://news.ycombinator.com/item?id=50955002" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 291 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 4: The Hacker News community in your city -->
+        <!-- Slide 4: Cyberpunk 2077 on M5 Max MacBook -->
         <div class="slide">
             <div class="slide-header">
-                <div class="meta-info">熱度: 12 points | 作者: so-cal-schemer</div>
-                <h2 class="slide-title">
-                    <a href="https://meet.hn" target="_blank">The Hacker News community in your city</a>
+                <span class="stats-badge">117 points | 72 則討論</span>
+                <h2 class="slide-title" style="margin-top: 8px;">
+                    <a href="https://weirdware.io/aurora/cyberpunk-performance.html" target="_blank">Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook</a>
                 </h2>
             </div>
             
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                這是一個旨在串聯全球各地 Hacker News 開發者與技術愛好者的實體聚會平台。透過該專案，在地工程師與創業者可以更輕鬆地組織或參與當地的技術交流與社群活動。
+                極客開發者成功在 M5 Max MacBook 的 Linux 虛擬化或原生環境中，流暢執行大型 3D 遊戲《電馭叛客 2077》並達到 70fps 的高幀率。這項成果展示了 ARM 架構晶片與高階繪圖效能在非原生系統上的驚人潛力。
             </div>
 
             <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>推動線上技術社群走向線下面對面的真實交流與人脈建立。</li>
-                <li>提供簡便的地圖與聚會清單介面，讓用戶快速找到所在城市的 HN 讀者。</li>
-                <li>鼓勵去中心化的在地聚會，活化全球各城市的技術創新氛圍。</li>
+            <ul class="takeaways-list">
+                <li>突破硬體與系統限制，在 Apple Silicon 運行 Linux 實現高階遊戲流暢運作。</li>
+                <li>突顯 M5 Max 強悍的 GPU 運算能力與先進的轉譯/相容層技術進展。</li>
+                <li>為跨平台硬體利用率與非主流系統遊戲開發開啟了全新的想像空間。</li>
             </ul>
 
             <div class="community-section">
-                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
-                <div class="community-analysis">
-                    雖然目前分數與討論數尚在累積階段，但這種強調線下連結與社群凝聚力的專案一向能引起 HN 用戶對「重回早期網際網路極客文化」的共鳴。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50947153" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 0 則討論)</a>
+                <div class="community-text">硬體極客們對 Apple Silicon 的極限壓榨與跨平台相容層的效能表現感到驚艷，並深入探討底層驅動程式的實作細節。</div>
+                <a href="https://news.ycombinator.com/item?id=50960211" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 72 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 5: Gmail "Send as" for third-party accounts is staying -->
+        <!-- Slide 5: Muse Glimmer 1.5 -->
         <div class="slide">
             <div class="slide-header">
-                <div class="meta-info">熱度: 170 points | 作者: nreece</div>
-                <h2 class="slide-title">
-                    <a href="https://support.google.com/mail/answer/17101213?hl=en" target="_blank">Gmail "Send as" for third-party accounts is staying</a>
+                <span class="stats-badge">419 points | 131 則討論</span>
+                <h2 class="slide-title" style="margin-top: 8px;">
+                    <a href="https://dev.meta.ai/models/muse-glimmer" target="_blank">Muse Glimmer 1.5</a>
                 </h2>
             </div>
             
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                Google 官方近期更新確認，Gmail 的「使用第三方帳戶寄信 (Send as)」功能將會保留。這讓長期依賴自定義網域或外部信箱整合的開發者與專業用戶鬆了一口氣，不必被迫更改既有的郵件工作流程。
+                Meta AI 正式發表 Muse Glimmer 1.5 模型，持續推動多模態與生成式 AI 技術的創新。該模型在視覺與生成任務上展現出色的效能與效率平衡，為開發者社群提供強大的全新工具。
             </div>
 
             <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>化解了先前關於 Google 可能逐步淘汰舊有 API 或外部 SMTP 整合的傳聞。</li>
-                <li>確保個人與小型企業用戶能繼續透過 Gmail 統一管理多個不同來源的信箱。</li>
-                <li>維護了電子郵件標準的開放性與多樣化客戶端應用的相容性。</li>
+            <ul class="takeaways-list">
+                <li>提升多模態理解與內容生成的精確度及運算效率。</li>
+                <li>Meta 持續擴充其開源與開發者友善的 AI 模型生態系。</li>
+                <li>引發業界對新型態 AI 架構在實際產品應用中表現的評測與討論。</li>
             </ul>
 
             <div class="community-section">
-                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
-                <div class="community-analysis">
-                    此消息獲得了實用主義開發者的正面迴響，HN 討論區聚焦於大型科技公司保留相容性及傾聽開發者反饋的重要價值，避免了工作流程的中斷。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50931799" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 80 則討論)</a>
+                <div class="community-text">Meta 持續在開源與前沿 AI 領域發力，吸引了許多機器學習工程師評估該模型在實際專案中的落地應用價值。</div>
+                <a href="https://news.ycombinator.com/item?id=50957517" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 131 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 6: Keycloak authentication bypass/account takeover vulnerability -->
+        <!-- Slide 6: Ask HN: How can one help improve open models? -->
         <div class="slide">
             <div class="slide-header">
-                <div class="meta-info">熱度: 320 points | 作者: mahmoudimus</div>
-                <h2 class="slide-title">
-                    <a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227" target="_blank">Keycloak authentication bypass/account takeover vulnerability</a>
+                <span class="stats-badge">99 points | 31 則討論</span>
+                <h2 class="slide-title" style="margin-top: 8px;">
+                    <a href="https://news.ycombinator.com/item?id=50960937" target="_blank">Ask HN: How can one help improve open models?</a>
                 </h2>
             </div>
             
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                知名的開源身份與存取管理系統 Keycloak 被揭露存在重大漏洞（CVE-2026-127227），可能導致身份驗證繞過與帳戶接管。資安人員與系統管理者正急需採取修補措施以防範未授權的系統存取。
+                這是一則引發社群共鳴的提問帖，探討個人開發者與非頂尖實驗室的研究人員，究竟能透過哪些具體方式參與並改善開源人工智慧模型。討論聚焦於資料清理、模型微調、基準測試與分散式協作。
             </div>
 
             <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways">
-                <li>漏洞涉及核心的身份驗證流程，嚴重威脅依賴 Keycloak 作為 SSO 閘道的企業系統。</li>
-                <li>安全公告發布後，促使各大組織緊急盤點內部資安防線並套用修補程式。</li>
-                <li>再次凸顯現代企業架構中，集中式身份驗證系統一旦出包所帶來的巨大骨牌效應。</li>
+            <ul class="takeaways-list">
+                <li>點出開源社群在算力與資源相對有限下，群策群力的運作痛點與機會。</li>
+                <li>提供諸如高品質資料集建構（Data Curation）、模型評測與對齊等具體參與途徑。</li>
+                <li>促進社群成員分享參與開源 AI 專案的實戰經驗與協作模式。</li>
             </ul>
 
             <div class="community-section">
-                <div class="section-title" style="margin-top: 0;">社群觀點與連結 (Community Reaction)</div>
-                <div class="community-analysis">
-                    這項資安漏洞引發了 DevOps 與資安工程師的高度關注，討論主要環繞在如何快速檢測、修復以及檢討現代複雜身份驗證系統中的架構安全風險。
-                </div>
-                <a href="https://news.ycombinator.com/item?id=50942394" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 96 則討論)</a>
+                <div class="community-text">這類「Ask HN」發起了解決開發者實際痛點的討論，吸引許多志同道合的工程師分享如何為開源社群貢獻一己之力。</div>
+                <a href="https://news.ycombinator.com/item?id=50960937" target="_blank" class="hn-button">前往 Hacker News 討論區 (含 31 則討論)</a>
             </div>
         </div>
 
-        <!-- Slide 7: Final Slide (Today's Tech Pulse) -->
-        <div class="slide final-slide">
+        <!-- Slide 7: Summary -->
+        <div class="slide summary-slide">
             <div class="slide-header">
-                <h2 class="slide-title" style="color: #60a5fa;">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
-                <div class="date" style="margin-bottom: 15px;">2026年12月18日 洞察報告</div>
+                <h2 class="slide-title">今日技術趨勢歸納 (Today's Tech Pulse)</h2>
             </div>
-            <div class="pulse-text">
-                今天的 Hacker News 話題反映出技術社群在<strong>「效能優化」</strong>、<strong>「數位自由」</strong>與<strong>「基礎架構安全」</strong>三大主軸上的強烈關注。從 Mistral 輕量化模型的推出到 Keycloak 資安漏洞的修補，顯示開發者在追求極致效率的同時，也正嚴格把關系統的安全防線；而有關數位法案（Bill C-22）的爭議，更再次提醒我們技術創新與公民數位人權之間密不可分的命運交織。
+            <div class="summary-content">
+                今天的 Hacker News 呈現出「安全治理」、「極限硬體探索」與「開源協作」三大主軸的交織。從 Anthropic 對 AI 研究安全防護的擴展，到 Meta 發布 Muse Glimmer 1.5，顯示出業界在推動 AI 效能與規範上的雙軌並行；同時，開發者們也展現了強烈的動手實踐精神——不論是在非原生系統上解鎖高階遊戲效能（如 M5 Max 運行《電馭叛客 2077》）、參與大規模分散式檔案備份優化，或是積極尋找貢獻開源模型的具體途徑。這反映出當前技術社群既關注宏觀的技術倫理與架構突破，也高度重視底層實作與協作的參與感。
             </div>
         </div>
 
