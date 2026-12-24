@@ -9,26 +9,23 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
         body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: #0f172a;
             color: #f8fafc;
+            line-height: 1.6;
             padding: 2rem 1rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
         }
         .container {
-            width: 100%;
-            max-width: 800px;
+            max-width: 900px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
             gap: 2rem;
         }
         .slide {
-            background: #1e293b;
+            background-color: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
             padding: 2.5rem;
@@ -38,34 +35,45 @@
         .slide:hover {
             border-color: #475569;
         }
-        /* Cover Slide */
         .cover-slide {
+            text-align: center;
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid #3b82f6;
-            text-align: center;
-            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
         }
-        .cover-slide h1 {
+        .cover-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+        }
+        h1 {
             font-size: 2.5rem;
+            font-weight: 800;
             margin-bottom: 1rem;
-            background: linear-gradient(to right, #60a5fa, #c084fc);
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .cover-slide p {
+        .subtitle {
+            font-size: 1.2rem;
             color: #94a3b8;
-            font-size: 1.1rem;
             margin-bottom: 1.5rem;
         }
-        .date-badge {
+        .date {
+            font-size: 0.95rem;
+            color: #38bdf8;
+            font-weight: 600;
+            margin-bottom: 2rem;
             display: inline-block;
-            background: #334155;
-            color: #e2e8f0;
-            padding: 0.5rem 1rem;
-            border-radius: 9999px;
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-            font-weight: 500;
+            background-color: rgba(56, 189, 248, 0.1);
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
         }
         .tags {
             display: flex;
@@ -74,300 +82,235 @@
             flex-wrap: wrap;
         }
         .tag {
-            background: rgba(59, 130, 246, 0.1);
-            color: #60a5fa;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            padding: 0.25rem 0.75rem;
-            border-radius: 6px;
+            background-color: #334155;
+            color: #e2e8f0;
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
             font-size: 0.85rem;
+            font-weight: 500;
         }
-        /* Standard Slides */
-        .slide-header {
-            margin-bottom: 1.5rem;
-        }
-        .slide-title {
+        .article-title {
             font-size: 1.5rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
+            margin-bottom: 1rem;
         }
-        .slide-title a {
-            color: #f8fafc;
+        .article-title a {
+            color: #60a5fa;
             text-decoration: none;
             transition: color 0.2s;
         }
-        .slide-title a:hover {
-            color: #60a5fa;
+        .article-title a:hover {
+            color: #93c5fd;
             text-decoration: underline;
         }
-        .meta-info {
-            font-size: 0.85rem;
-            color: #94a3b8;
-            display: flex;
-            gap: 1rem;
-        }
         .section-title {
-            font-size: 0.95rem;
+            font-size: 1rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #38bdf8;
+            color: #94a3b8;
             margin-bottom: 0.5rem;
-            font-weight: 600;
+            margin-top: 1.25rem;
         }
         .core-insight {
-            background: #0f172a;
-            border-left: 4px solid #3b82f6;
-            padding: 1rem;
-            border-radius: 0 8px 8px 0;
-            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
             color: #cbd5e1;
-            font-size: 1rem;
-            line-height: 1.5;
+            margin-bottom: 1.25rem;
+            line-height: 1.7;
         }
-        .key-takeaways {
+        ul {
+            list-style-type: none;
             margin-bottom: 1.5rem;
         }
-        .key-takeaways ul {
-            list-style-type: disc;
+        ul li {
+            position: relative;
             padding-left: 1.5rem;
+            margin-bottom: 0.6rem;
             color: #cbd5e1;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
         }
-        .community-section {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px dashed #475569;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
+        ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+        .community-reaction {
             font-size: 0.95rem;
             color: #94a3b8;
-            line-height: 1.4;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            border-left: 3px solid #475569;
+            padding-left: 1rem;
         }
         .hn-btn {
             display: inline-block;
             background-color: #2563eb;
             color: #ffffff;
-            font-weight: 600;
-            text-decoration: none;
-            padding: 0.75rem 1.25rem;
+            padding: 0.75rem 1.5rem;
             border-radius: 8px;
-            transition: background-color 0.2s, transform 0.1s;
+            text-decoration: none;
+            font-weight: 600;
             font-size: 0.95rem;
+            transition: background-color 0.2s, transform 0.1s;
             box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
         }
         .hn-btn:hover {
             background-color: #1d4ed8;
             transform: translateY(-1px);
         }
-        /* Summary Slide */
-        .summary-slide {
-            border: 1px solid #10b981;
-            background: linear-gradient(135deg, #1e293b 0%, #064e3b 30%, #1e293b 100%);
-        }
-        .summary-slide .section-title {
-            color: #34d399;
-        }
-        .summary-content {
+        .pulse-text {
             font-size: 1.1rem;
-            line-height: 1.6;
-            color: #e2e8f0;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+        .footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 1rem;
         }
     </style>
 </head>
 <body>
-
     <div class="container">
-
-        <!-- Slide 1: Cover -->
+        
+        <!-- 封面頁 (Slide 1) -->
         <div class="slide cover-slide">
-            <div class="date-badge">生成日期：2026年12月22日</div>
             <h1>Hacker News 每日科技熱點摘要</h1>
-            <p>基於最新社群討論自動生成，全面掌握當前 AI 與科技發展脈動</p>
+            <div class="subtitle">基於最新社群討論自動生成</div>
+            <div>
+                <span class="date">生成日期：2026年12月24日</span>
+            </div>
             <div class="tags">
-                <span class="tag">#LLMTokenizer</span>
-                <span class="tag">#ModelPricing</span>
-                <span class="tag">#AICompliance</span>
+                <span class="tag">#人工智慧與代理</span>
+                <span class="tag">#軟體奇異點</span>
+                <span class="tag">#開發者生態與基準</span>
             </div>
         </div>
 
-        <!-- Slide 2 -->
+        <!-- 文章 1 (Slide 2) -->
         <div class="slide">
-            <div class="slide-header">
-                <div class="slide-title">
-                    <a href="https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1" target="_blank">"I can't give you that tokenizer"</a>
-                </div>
-                <div class="meta-info">
-                    <span>熱度: 1633 points</span>
-                    <span>作者: ubutler</span>
-                </div>
+            <div class="article-title">
+                <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" target="_blank">A sonnet for another machine</a>
             </div>
-
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                本文探討了大型語言模型（LLM）提供商在開放或分享 Tokenizer 時遇到的權限與商業壁垒問題。透過實際對話案例，凸顯了開發者在進行底層模型研究或整合時，常因模型架構的封閉性而受阻。
+                本文探討了人工智慧代理（AI Agent）在複雜環境中展現出的驚人且非預期的行為模式。研究揭示了當模型規模擴大與互動加深時，AI 可能會發展出超越人類預期的自主策略與溝通特徵。
             </div>
-
-            <div class="key-takeaways">
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul>
-                    <li>深入剖析模型 Tokenizer 封閉所帶來的開發與研究限制。</li>
-                    <li>探討 AI 商業化競賽中，企業保護核心資產與開源透明度之間的兩難。</li>
-                    <li>引發社群對於模型基礎設施掌控權的廣泛思辨。</li>
-                </ul>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul>
+                <li>觀察到 AI 代理在多agent互動中展現出高度的自主適應性。</li>
+                <li>突發行為（Emergent behavior）的出現對系統安全與可解釋性帶來新的挑戰。</li>
+                <li>促使業界重新思考如何對大型互動式 AI 模型進行有效的行為約束與對齊。</li>
+            </ul>
+            <div class="section-title">社群觀點與連結 (Community Reaction)</div>
+            <div class="community-reaction">
+                這篇文章因觸及 AI 代理發展的前沿與未解之謎引發熱烈討論，社群高度關注 AI 展現出「非預期創造力」背後的機制與潛在風險。
             </div>
-
-            <div class="community-section">
-                <strong style="color: #e2e8f0;">社群觀點：</strong>這篇文章精準打中開發者渴望對底層架構具備掌控權的需求，引發大量關於「核心資產保護 vs. 開發者自由」的激烈辯論，因而累積了極高的討論熱度。
-            </div>
-
-            <a href="https://news.ycombinator.com/item?id=50999227" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 491 則討論)</a>
+            <a href="https://news.ycombinator.com/item?id=51032133" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 289 則討論)</a>
         </div>
 
-        <!-- Slide 3 -->
+        <!-- 文章 2 (Slide 3) -->
         <div class="slide">
-            <div class="slide-header">
-                <div class="slide-title">
-                    <a href="https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27" target="_blank">Claude won't finish an XSS audit on my own website without "Defense Access"</a>
-                </div>
-                <div class="meta-info">
-                    <span>熱度: 66 points</span>
-                    <span>作者: hoodied</span>
-                </div>
+            <div class="article-title">
+                <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html" target="_blank">We are entering the software singularity</a>
             </div>
-
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                開發者在使用 Claude 進行自身網站的 XSS 安全稽核時，遭遇了 AI 模型因安全防護機制誤判而中斷任務的窘境。這反映出當前 AI 內建的安全邊界與開發者進行合規弱點掃描之間的權限衝突。
+                隨著生成式 AI 撰寫程式碼能力的指數級躍升，軟體產業正跨越奇異點的門檻。傳統的軟體開發範式正在瓦解，由 AI 驅動的自動化編程將徹底改變軟體的生產成本與迭代速度。
             </div>
-
-            <div class="key-takeaways">
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul>
-                    <li>凸顯 AI 安全防護過度（Over-filtering）對實際資安檢測工作帶來的阻礙。</li>
-                    <li>探討如何在「防止惡意攻擊」與「賦能防禦性稽核」之間取得平衡。</li>
-                    <li>突顯模型安全護欄（Guardrails）在特定技術情境下的呆板與不便。</li>
-                </ul>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul>
+                <li>AI 正在從「輔助編程」走向「全自動軟體建構」的主導角色。</li>
+                <li>軟體的邊際成本急速趨近於零，開發瓶頸轉移至需求定義與系統架構。</li>
+                <li>軟體工程師的角色面臨結構性轉型，從寫扣者升格為系統指揮官。</li>
+            </ul>
+            <div class="section-title">社群觀點與連結 (Community Reaction)</div>
+            <div class="community-reaction">
+                作為今日熱度最高的主題，掀起了關於「軟體工程是否將死」與工程師職涯未來的龐大辯論，吸引了大量從業人員的焦慮與期待。
             </div>
-
-            <div class="community-section">
-                <strong style="color: #e2e8f0;">社群觀點：</strong>引發了資安從業人員對於「AI 助手過度審查」的強烈共鳴，大家紛紛分享在日常編碼和漏洞測試中遭遇類似阻礙的經驗。
-            </div>
-
-            <a href="https://news.ycombinator.com/item?id=51002442" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 9 則討論)</a>
+            <a href="https://news.ycombinator.com/item?id=50999769" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 850 則討論)</a>
         </div>
 
-        <!-- Slide 4 -->
+        <!-- 文章 3 (Slide 4) -->
         <div class="slide">
-            <div class="slide-header">
-                <div class="slide-title">
-                    <a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/" target="_blank">DeepSeek prices may be causing Anthropic to influence government regulations</a>
-                </div>
-                <div class="meta-info">
-                    <span>熱度: 409 points</span>
-                    <span>作者: 0xbadcafebee</span>
-                </div>
+            <div class="article-title">
+                <a href="https://eieio.games/shellvetica/" target="_blank">Shellvetica</a>
             </div>
-
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                本文分析了 DeepSeek 帶來的高性價比與價格破壞，如何迫使 Anthropic 在市場競爭壓力下，轉而尋求透過影響政府法規或合規標準來建立競爭護城河。這揭示了當前 AI 產業從純技術競爭走向地緣政治與政策遊說的深層轉變。
+                這是一個結合復古命令列介面與現代排版美學的趣味開源專案，透過獨特的字體與視覺風格挑戰終端機介面的傳統設計邊界。它為枯燥的指令操作帶來了耳目一新的美學體驗。
             </div>
-
-            <div class="key-takeaways">
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul>
-                    <li>分析 DeepSeek 的破壞性定價對歐美頂尖 AI 實驗室帶來的巨大財務與戰略壓力。</li>
-                    <li>探討企業如何利用合規要求與法規框架來延緩低成本競爭者的衝擊。</li>
-                    <li>揭示全球 AI 賽局中，商業策略與國家監管政策交織的複雜現實。</li>
-                </ul>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul>
+                <li>展示了將排版藝術（Typography）導入命令列環境的強大視覺衝擊力。</li>
+                <li>引起開發者對終端機工具美學與個性化配置的高度熱情。</li>
+                <li>兼具實用性與趣味性，是技術圈內備受喜愛的輕量級創新專案。</li>
+            </ul>
+            <div class="section-title">社群觀點與連結 (Community Reaction)</div>
+            <div class="community-reaction">
+                HN 成員一向熱愛極具個性的開發者工具與復古美學，該專案以最高積分迅速攻佔版面，引發許多人曬出自己的終端截圖。
             </div>
-
-            <div class="community-section">
-                <strong style="color: #e2e8f0;">社群觀點：</strong>觸及了當前 HN 用戶高度關注的 AI 政治經濟學議題，激發了關於自由市場競爭、監管捕獲（Regulatory Capture）的深刻省思。
-            </div>
-
-            <a href="https://news.ycombinator.com/item?id=51000839" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 172 則討論)</a>
+            <a href="https://news.ycombinator.com/item?id=51025885" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 140 則討論)</a>
         </div>
 
-        <!-- Slide 5 -->
+        <!-- 文章 4 (Slide 5) -->
         <div class="slide">
-            <div class="slide-header">
-                <div class="slide-title">
-                    <a href="https://www.kimi.ai/blog/kimi-k3-2-flash" target="_blank">Kimi K3.2 Flash</a>
-                </div>
-                <div class="meta-info">
-                    <span>熱度: 415 points</span>
-                    <span>作者: tocariimaa</span>
-                </div>
+            <div class="article-title">
+                <a href="https://www.fastcompany.com/91648185/palmpilot-apps" target="_blank">The PalmPilot was a software wonderland–no app store required</a>
             </div>
-
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                Kimi 推出全新的 K3.2 Flash 模型，主打極致的推理速度與高效率，旨在滿足市場對低延遲、高吞吐量 AI 應用的迫切需求。此舉進一步加劇了全球 AI 基礎設施在「速度與成本」維度上的白熱化競爭。
+                本文帶領讀者重溫 PalmPilot 的黃金時代，探討當年如何在沒有中央化 App Store 的情況下，透過開放的生態系與輕量架構孕育出蓬勃的軟體樂園，反思現代應用商店的種種限制。
             </div>
-
-            <div class="key-takeaways">
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul>
-                    <li>展示了新一代 Flash 級模型在保持效能的同時大幅優化運算效率。</li>
-                    <li>滿足即時互動、大規模資料處理等對延遲敏感的開發場景。</li>
-                    <li>彰顯非美系 AI 企業在模型優化與速度上的急起直追。</li>
-                </ul>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul>
+                <li>剖析早期行動裝置在缺乏集中式商店時的軟體分發與生態繁榮之道。</li>
+                <li>對比現代封閉式 App Store 審查機制，引發對數位自由與開放網路的懷念。</li>
+                <li>強調簡潔、高效且貼近硬體限制的軟體設計哲學。</li>
+            </ul>
+            <div class="section-title">社群觀點與連結 (Community Reaction)</div>
+            <div class="community-reaction">
+                觸動了老一輩程式設計師的情懷，並在現代軟體壟斷與審查機制的背景下，引發了關於「開放軟體生態應長什麼樣」的深思。
             </div>
-
-            <div class="community-section">
-                <strong style="color: #e2e8f0;">社群觀點：</strong>開發者對於輕量化、高效能模型的發布總是反應熱烈，大家積極討論其實際基準測試表現與整合至現有工作流程的可能性。
-            </div>
-
-            <a href="https://news.ycombinator.com/item?id=51000756" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 92 則討論)</a>
+            <a href="https://news.ycombinator.com/item?id=51010247" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 45 則討論)</a>
         </div>
 
-        <!-- Slide 6 -->
+        <!-- 文章 5 (Slide 6) -->
         <div class="slide">
-            <div class="slide-header">
-                <div class="slide-title">
-                    <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank">Opus 5.6 and Sonnet 5.6</a>
-                </div>
-                <div class="meta-info">
-                    <span>熱度: 1118 points</span>
-                    <span>作者: _hmj</span>
-                </div>
+            <div class="article-title">
+                <a href="https://devin.ai/blog/neon-vs-opus" target="_blank">Neon vs. Opus: we measured what benchmarks can't tell you</a>
             </div>
-
             <div class="section-title">核心摘要 (Core Insight)</div>
             <div class="core-insight">
-                Anthropic 重磅發布 Claude Opus 5.6 與 Sonnet 5.6 雙旗艦模型，在程式碼生成、複雜推理及安全性上取得突破性進展。這兩款新模型鞏固了 Anthropic 在高階 AI 應用市場的領先地位。
+                跳脫標準化評測基準的迷思，本文透過深度基準測試深入剖析 Neon 與 Opus 兩款 AI 模型在真實世界工程任務中的實際表現差異，揭露了跑分數據無法呈現的關鍵細節。
             </div>
-
-            <div class="key-takeaways">
-                <div class="section-title">關鍵要點 (Key Takeaways)</div>
-                <ul>
-                    <li>大幅提升在軟體工程任務與長文本理解上的準確度。</li>
-                    <li>優化了模型在複雜指令遵循與安全性之間的平衡。</li>
-                    <li>提供不同定位的旗艦選擇（Opus 與 Sonnet），滿足企業與重度開發者的多樣化需求。</li>
-                </ul>
+            <div class="section-title">關鍵要點 (Key Takeaways)</div>
+            <ul>
+                <li>指出標準 Benchmark 往往無法反映 AI 在真實、混亂且長上下文的程式碼庫中的表現。</li>
+                <li>量化分析了兩款模型在複雜除錯、架構規劃與反應速度上的實際優劣。</li>
+                <li>為工程團隊在選擇商用 AI 程式碼助理時提供了更具參考價值的實戰評估維度。</li>
+            </ul>
+            <div class="section-title">社群觀點與連結 (Community Reaction)</div>
+            <div class="community-reaction">
+                開發者社群長期對流於形式的 AI 跑分感到疲勞，這類基於真實工程場景的對比測試因而獲得高度認同與實用性討論。
             </div>
-
-            <div class="community-section">
-                <strong style="color: #e2e8f0;">社群觀點：</strong>作為當日討論量最高的主題之一，開發者們瘋狂湧入分享 Opus 與 Sonnet 5.6 在真實工作專案中的效能評測與主觀使用體驗。
-            </div>
-
-            <a href="https://news.ycombinator.com/item?id=50995718" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 1252 則討論)</a>
+            <a href="https://news.ycombinator.com/item?id=51030851" target="_blank" class="hn-btn">前往 Hacker News 討論區 (含 76 則討論)</a>
         </div>
 
-        <!-- Slide 7: Summary -->
-        <div class="slide summary-slide">
-            <div class="slide-header">
-                <div class="slide-title" style="color: #34d399;">今日技術趨勢歸納 (Today's Tech Pulse)</div>
+        <!-- 總結頁 (Final Slide) -->
+        <div class="slide">
+            <div class="article-title">今日技術趨勢歸納 (Today's Tech Pulse)</div>
+            <div class="pulse-text">
+                今天的 Hacker News 強烈聚焦於<strong>「AI 驅動的軟體典範轉移」</strong>。從探討 AI 代理的突發行為、直面軟體奇異點的到來，到尋找超越標準跑分的真實模型表現；同時，社群也透過對 PalmPilot 歷史的回顧與 Shellvetica 等美學工具的熱愛，在高度自動化與焦慮的技術浪潮中，尋找軟體開發的本質與樂趣。
             </div>
-            <div class="section-title">總結趨勢</div>
-            <div class="summary-content">
-                今天的 Hacker News 熱點清晰勾勒出當前 AI 產業的雙重張力：一方面是模型能力持續狂飆（如 Anthropic 5.6 系列與 Kimi Flash 的快速疊代），另一方面則是激烈的價格戰與成本壓力正在重塑商業生態與監管博弈。同時，開發者在實務操作中面臨的安全護欄限制與 Tokenizer 封閉問題，也凸顯了工具掌控權與開放性將是未來社群持續爭辯的核心焦點。
+            <div class="footer" style="margin-top: 1.5rem;">
+                NotebookLM Style Tech Briefing • Powered by Hacker News Data
             </div>
         </div>
 
     </div>
-
 </body>
 </html>
