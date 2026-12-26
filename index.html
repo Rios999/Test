@@ -3,341 +3,435 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hacker News 每日科技熱點摘要 - 2026年12月25日</title>
+    <title>Hacker News 每日科技熱點摘要</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
+
         body {
             background-color: #0f172a;
             color: #f8fafc;
-            padding: 40px 20px;
             line-height: 1.6;
+            padding: 2rem 1rem;
         }
+
         .container {
             max-width: 900px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 2rem;
         }
-        .card {
-            background: #1e293b;
+
+        .slide {
+            background-color: #1e293b;
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 32px;
+            padding: 2.5rem;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
-        .card:hover {
+
+        .slide:hover {
             border-color: #475569;
         }
-        .cover-card {
+
+        /* 封面樣式 */
+        .cover-slide {
+            text-align: center;
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid #3b82f6;
-            text-align: center;
-            padding: 50px 32px;
+            padding: 4rem 2rem;
         }
-        .cover-title {
+
+        .cover-slide h1 {
             font-size: 2.5rem;
             font-weight: 800;
-            margin-bottom: 12px;
-            background: linear-gradient(to right, #60a5fa, #c084fc);
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .cover-subtitle {
+
+        .cover-slide .subtitle {
             font-size: 1.2rem;
             color: #94a3b8;
-            margin-bottom: 24px;
+            margin-bottom: 1.5rem;
         }
-        .cover-date {
-            font-size: 0.95rem;
+
+        .cover-slide .date {
+            font-size: 1rem;
             color: #38bdf8;
             font-weight: 600;
-            margin-bottom: 24px;
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.1);
-            padding: 6px 16px;
-            border-radius: 20px;
+            margin-bottom: 2rem;
         }
-        .tags-container {
+
+        .tags {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: 0.75rem;
             flex-wrap: wrap;
         }
+
         .tag {
-            background: #334155;
-            color: #cbd5e1;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+            background-color: #334155;
+            color: #e2e8f0;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
             font-weight: 500;
+            border: 1px solid #475569;
         }
+
+        /* 內容頁樣式 */
         .slide-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 20px;
-            gap: 16px;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 1rem;
         }
-        .article-title {
+
+        .slide-title {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #f1f5f9;
+            color: #f8fafc;
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 0.5rəm;
         }
-        .article-title:hover {
+
+        .slide-title:hover {
             color: #60a5fa;
             text-decoration: underline;
         }
+
         .meta-badge {
-            background: #334155;
+            background-color: #0f172a;
             color: #94a3b8;
             font-size: 0.75rem;
-            padding: 4px 10px;
+            padding: 0.25rem 0.75rem;
             border-radius: 6px;
+            border: 1px solid #334155;
             white-space: nowrap;
-            font-weight: 600;
         }
+
         .section-title {
-            font-size: 0.95rem;
+            font-size: 1rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #38bdf8;
-            margin-bottom: 8px;
+            margin-bottom: 0.5rem;
             font-weight: 700;
         }
+
         .core-insight {
-            font-size: 1rem;
+            font-size: 1.05rem;
             color: #cbd5e1;
-            margin-bottom: 20px;
-            background: rgba(30, 41, 59, 0.5);
-            padding: 12px 16px;
+            margin-bottom: 1.5rem;
+            background-color: rgba(15, 23, 42, 0.5);
+            padding: 1rem;
             border-left: 4px solid #3b82f6;
             border-radius: 0 8px 8px 0;
         }
-        .takeaways-list {
-            list-style-type: none;
-            margin-bottom: 24px;
+
+        .takeaways {
+            margin-bottom: 1.5rem;
         }
-        .takeaways-list li {
+
+        .takeaways ul {
+            list-style-type: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .takeaways li {
             position: relative;
-            padding-left: 20px;
-            margin-bottom: 8px;
+            padding-left: 1.5rem;
             color: #e2e8f0;
             font-size: 0.95rem;
         }
-        .takeaways-list li::before {
-            content: "•";
+
+        .takeaways li::before {
+            content: "▪";
             position: absolute;
             left: 0;
             color: #3b82f6;
             font-weight: bold;
-            font-size: 1.2rem;
-            line-height: 1;
         }
+
         .community-section {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #334155;
+            background-color: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 1rem;
         }
-        .community-text {
+
+        .community-reaction {
             font-size: 0.9rem;
             color: #94a3b8;
         }
-        .hn-button {
+
+        .hn-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             background-color: #2563eb;
             color: #ffffff;
-            padding: 10px 20px;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
             border-radius: 8px;
             text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: background-color 0.2s ease, transform 0.1s ease;
+            transition: background-color 0.2s, transform 0.1s;
+            font-size: 0.95rem;
             align-self: flex-start;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
         }
-        .hn-button:hover {
+
+        .hn-btn:hover {
             background-color: #1d4ed8;
             transform: translateY(-1px);
         }
-        .summary-card {
-            background: linear-gradient(135deg, #1e293b 0%, #111827 100%);
-            border: 1px solid #475569;
+
+        .hn-btn:active {
+            transform: translateY(0);
         }
+
+        /* 總結頁樣式 */
+        .summary-slide {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #6366f1;
+        }
+
         .summary-content {
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             color: #e2e8f0;
-            line-height: 1.7;
+            line-height: 1.8;
+            padding: 0.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .slide {
+                padding: 1.5rem;
+            }
+            .cover-slide h1 {
+                font-size: 2rem;
+            }
+            .slide-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        
-        <!-- Slide 1: 封面頁 -->
-        <div class="card cover-card">
-            <h1 class="cover-title">Hacker News 每日科技熱點摘要</h1>
-            <p class="cover-subtitle">基於最新社群討論自動生成</p>
-            <div class="cover-date">生成日期：2026年12月25日</div>
-            <div class="tags-container">
-                <span class="tag">#OpenSourceAI</span>
-                <span class="tag">#DevSecOps</span>
-                <span class="tag">#DeveloperEcosystem</span>
-            </div>
-        </div>
 
-        <!-- Slide 2: 文章 1 -->
-        <div class="card">
-            <div class="slide-header">
-                <a href="https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight" target="_blank" class="article-title">
-                    Open-source AI backers are organizing for a Washington fight ↗
-                </a>
-                <span class="meta-badge">1319 pts</span>
-            </div>
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <div class="core-insight">
-                開源人工智慧的支持者正積極在華盛頓特區組織政治與政策防線，以應對可能限制開源模型發展的監管法規。此舉反映出科技界對於 AI 監管權力的爭奪已從純技術討論延燒至政策遊說層面。
-            </div>
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways-list">
-                <li>開源 AI 倡議者開始集結資源，在華盛頓建立有組織的政策遊說與對話管道。</li>
-                <li>核心訴求在於防止政府法規過度傾向封閉源代碼巨頭，保障開源生態系的創新與生存空間。</li>
-                <li>凸顯開源 AI 在面對全球監管浪潮時，正逐漸從防守轉為積極的主動參與。</li>
-            </ul>
-            <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>這項議題直接牽動全球開發者與小型企業的技術自主權，因此在 Hacker News 引發高度共鳴與對科技地緣政治的深層辯論。</div>
-                <a href="https://news.ycombinator.com/item?id=51027595" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 453 則討論)
-                </a>
-            </div>
-        </div>
+<div class="container">
 
-        <!-- Slide 3: 文章 2 -->
-        <div class="card">
-            <div class="slide-header">
-                <a href="https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0" target="_blank" class="article-title">
-                    Getting Started with Open Models ↗
-                </a>
-                <span class="meta-badge">896 pts</span>
-            </div>
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <div class="core-insight">
-                這是一份針對工程師與開發者的開源 AI 模型入門實戰指南，系統性地梳理了如何在本地或自有基礎設施上部署與運行開放模型。文章降低了開發者踏入私有化、開源 AI 領域的技術門檻。
-            </div>
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways-list">
-                <li>提供清晰且無痛的步驟，引導開發者從零開始接觸與運行開源模型。</li>
-                <li>強調擺脫對單一雲端 API 的依賴，凸顯本地端模型執行的隱私與成本優勢。</li>
-                <li>整理了當前生態系中實用且高效能的開源模型清單與工具鏈。</li>
-            </ul>
-            <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>實用性極高的技術筆記精準擊中了開發者渴望掌握 AI 自主權的需求，因而獲得大量積分與技術實踐經驗的交流。</div>
-                <a href="https://news.ycombinator.com/item?id=50991550" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 128 則討論)
-                </a>
-            </div>
+    <!-- Slide 1: 封面頁 -->
+    <div class="slide cover-slide">
+        <h1>Hacker News 每日科技熱點摘要</h1>
+        <div class="subtitle">基於最新社群討論自動生成</div>
+        <div class="date">生成日期：2026年12月26日</div>
+        <div class="tags">
+            <span class="tag">分散式技術</span>
+            <span class="tag">硬體突破</span>
+            <span class="tag">AI 運算協作</span>
         </div>
-
-        <!-- Slide 4: 文章 3 -->
-        <div class="card">
-            <div class="slide-header">
-                <a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" class="article-title">
-                    Backdoor in upstream anacron since Dec 2025 ↗
-                </a>
-                <span class="meta-badge">444 pts</span>
-            </div>
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <div class="core-insight">
-                知名的 Linux 定期執行工具 anacron 上游原始碼被揭露自 2025 年 12 月起遭到植入後門。這起供應鏈安全事件再次敲響了基礎開源軟體維護與代碼審查機制的警鐘。
-            </div>
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways-list">
-                <li>經典且被廣泛使用的系統守護行程（Daemon）遭植入惡意後門。</li>
-                <li>事件凸顯了基礎建設軟體（Upstream）長期缺乏足夠人力與自動化審查的結構性風險。</li>
-                <li>資安社群正積極追蹤受影響版本並推動緊急修補與稽核。</li>
-            </ul>
-            <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>由於 anacron 廣泛存在於無數伺服器與系統中，潛在危害性極大，引發了開發者對開源軟體供應鏈信任危機的強烈討論。</div>
-                <a href="https://news.ycombinator.com/item?id=51041924" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 118 則討論)
-                </a>
-            </div>
-        </div>
-
-        <!-- Slide 5: 文章 4 -->
-        <div class="card">
-            <div class="slide-header">
-                <a href="https://nithinbekal.com/posts/ruby-4-1/" target="_blank" class="article-title">
-                    What's New in Ruby 4.1 ↗
-                </a>
-                <span class="meta-badge">80 pts</span>
-            </div>
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <div class="core-insight">
-                本文詳細盤點了 Ruby 4.1 版本的全新特性、效能優化與語法改進。為 Ruby 開發者社群提供了一份全面且易讀的升級指南，展示了該語言持續現代化的努力。
-            </div>
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways-list">
-                <li>帶來多項效能提升與底層優化，進一步縮短執行時間與降低資源消耗。</li>
-                <li>引入了增進開發者體驗（DX）的新語法特性與標準庫更新。</li>
-                <li>維持了 Ruby 一貫兼顧表達力與執行效率的演進路線。</li>
-            </ul>
-            <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>雖然討論量不如資安或 AI 話題龐大，但核心語言的穩定迭代依然吸引了忠實的 Ruby 開發者社群關注與實務應用的探討。</div>
-                <a href="https://news.ycombinator.com/item?id=51045612" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 13 則討論)
-                </a>
-            </div>
-        </div>
-
-        <!-- Slide 6: 文章 5 -->
-        <div class="card">
-            <div class="slide-header">
-                <a href="https://status.zerotier.com/posts/details/PEAUZTB" target="_blank" class="article-title">
-                    Zerotier Data Security Incident ↗
-                </a>
-                <span class="meta-badge">61 pts</span>
-            </div>
-            <div class="section-title">核心摘要 (Core Insight)</div>
-            <div class="core-insight">
-                知名虛擬區域網路服務 ZeroTier 發布了官方的資料安全事件公告。內容揭露了安全狀況的細節與應對處置，提醒用戶注意網路基礎設施服務的安全防護。
-            </div>
-            <div class="section-title">關鍵要點 (Key Takeaways)</div>
-            <ul class="takeaways-list">
-                <li>官方透明公開資安事件細節，並說明受影響的範圍與後續修復進度。</li>
-                <li>針對依賴軟體定義網路（SDN）的企業與個人用戶提出具體防範建議。</li>
-                <li>突顯了遠端存取與網路疊加層服務在面對資安挑戰時的應變要求。</li>
-            </ul>
-            <div class="community-section">
-                <div class="community-text"><strong>社群觀點：</strong>開發者與網管人員高度關注事件的root cause與後續安全性補強，展現了社群對基礎網路工具安全性的緊密監督。</div>
-                <a href="https://news.ycombinator.com/item?id=51045551" target="_blank" class="hn-button">
-                    前往 Hacker News 討論區 (含 28 則討論)
-                </a>
-            </div>
-        </div>
-
-        <!-- Slide 7: 總結頁 -->
-        <div class="card summary-card">
-            <div class="section-title" style="color: #60a5fa; font-size: 1.1rem; margin-bottom: 12px;">今日技術趨勢歸納 (Today's Tech Pulse)</div>
-            <div class="summary-content">
-                今天的 Hacker News 呈現出一個強烈的雙軌焦點：一方面，開源社群正全面迎向自主化與政治化——從推動本地開源 AI 模型的部署，到在華盛頓為開源生存權發聲；另一方面，上游 anacron 後門事件與 ZeroTier 安全事件則再次狠狠敲響了「供應鏈安全」的警鐘。這反映出當前開發者生態系正同時在「追求技術自主與創新」以及「面對日益複雜的基礎設施防禦」之間尋求關鍵平衡。
-            </div>
-        </div>
-
     </div>
+
+    <!-- Slide 2: Freenet 1.0 -->
+    <div class="slide">
+        <div class="slide-header">
+            <a href="https://freenet.org/about/news/freenet-1-0/" target="_blank" class="slide-title">
+                Freenet 1.0 ↗
+            </a>
+            <span class="meta-badge">907 points | 310 則討論</span>
+        </div>
+        
+        <div class="section-title">Core Insight (核心摘要)</div>
+        <div class="core-insight">
+            Freenet 迎來 1.0 重大里程碑，這是一個旨在實現抗審查、去中心化通訊與資料儲存的經典專案的全新演進。它透過點對點（P2P）架構重塑網路隱私與內容分發方式，解決現代網際網路過度中心化帶來的安全與監管隱患。
+        </div>
+
+        <div class="section-title">Key Takeaways (關鍵要點)</div>
+        <div class="takeaways">
+            <ul>
+                <li>架構升級：正式推出 1.0 版本，標誌著協定成熟度與穩定性達到生產級標準。</li>
+                <li>隱私保護：透過完全去中心化的節網路由，隱藏發布者與接收者的身份，實現真正的抗審查。</li>
+                <li>永續儲存：資料在全網節點中動態快取與分散備份，確保單一節點失效時資訊不遺失。</li>
+            </ul>
+        </div>
+
+        <div class="community-section">
+            <div class="section-title" style="margin-bottom: 0;">Community Reaction (社群觀點)</div>
+            <div class="community-reaction">
+                HN 社群對老牌去中心化專案的重磅回歸感到振奮，大量討論集中在實際可用性、與現代網頁技術的兼容性，以及在當前高度監管的網路環境下其實際抗審查能力。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=51052051" target="_blank" class="hn-btn">
+                前往 Hacker News 討論區 (含 310 則討論)
+            </a>
+        </div>
+    </div>
+
+    <!-- Slide 3: Ask HN: What fiction books have you been reading in 2026? -->
+    <div class="slide">
+        <div class="slide-header">
+            <a href="https://news.ycombinator.com/item?id=51053147" target="_blank" class="slide-title">
+                Ask HN: What fiction books have you been reading in 2026? ↗
+            </a>
+            <span class="meta-badge">289 points | 492 則討論</span>
+        </div>
+        
+        <div class="section-title">Core Insight (核心摘要)</div>
+        <div class="core-insight">
+            這是一篇發起於 Hacker News 的熱門人文社群討論，邀請全球開發者與技術工作者分享他們在 2026 年閱讀的虛構小說。它反映了高度理性的技術社群對於文學、科幻與精神寄託的集體熱情。
+        </div>
+
+        <div class="section-title">Key Takeaways (關鍵要點)</div>
+        <div class="takeaways">
+            <ul>
+                <li>社群凝聚：提供了一個跳脫冷冰冰程式碼與演算法的溫馨交流空間，展現技術人的多元人文素養。</li>
+                <li>書單寶庫：留言區湧現大量高質量的科幻、奇幻與當代文學推薦，成為開發者的年度書單指南。</li>
+                <li>趨勢反思：許多討論延伸至小說中的未來情境（如 AI 倫理、賽博龐克）與現實科技發展的對照。</li>
+            </ul>
+        </div>
+
+        <div class="community-section">
+            <div class="section-title" style="margin-bottom: 0;">Community Reaction (社群觀點)</div>
+            <div class="community-reaction">
+                這類 Ask HN 的人文串文在 HN 一向能引發熱烈迴響，因為它滿足了程式設計師對宏大敘事與想像力的渴望，留言數極高且充滿深度的讀書心得。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=51053147" target="_blank" class="hn-btn">
+                前往 Hacker News 討論區 (含 492 則討論)
+            </a>
+        </div>
+    </div>
+
+    <!-- Slide 4: Thin NbP wires outperform copper in computer chips -->
+    <div class="slide">
+        <div class="slide-header">
+            <a href="https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/" target="_blank" class="slide-title">
+                Thin NbP wires outperform copper in computer chips ↗
+            </a>
+            <span class="meta-badge">48 points | 31 則討論</span>
+        </div>
+        
+        <div class="section-title">Core Insight (核心摘要)</div>
+        <div class="core-insight">
+            材料科學迎來重大突破，研究顯示極薄的磷化鈮（NbP）導線在電腦晶片中的表現超越傳統銅導線。這項發現有望解決隨著晶片製程微縮帶來的互連瓶頸與電阻過高問題。
+        </div>
+
+        <div class="section-title">Key Takeaways (關鍵要點)</div>
+        <div class="takeaways">
+            <ul>
+                <li>效能突破：NbP（磷化鈮）在微觀尺度下展現出比銅更優異的導電性能與信號傳輸效率。</li>
+                <li>克服物理極限：有助於緩解半導體先進製程中，因銅導線變窄導致的電阻急遽上升與發熱問題。</li>
+                <li>產業影響：為下一代超高效能運算晶片（HPC）與 AI 硬體架構提供了全新的材料選擇方向。</li>
+            </ul>
+        </div>
+
+        <div class="community-section">
+            <div class="section-title" style="margin-bottom: 0;">CommunityReaction (社群觀點)</div>
+            <div class="community-reaction">
+                硬體與半導體工程師在討論區深入探討了這種新材料在實際晶片製造中的整合難度、量產成本，以及取代傳統銅金屬的商業化時間表。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=51055742" target="_blank" class="hn-btn">
+                前往 Hacker News 討論區 (含 31 則討論)
+            </a>
+        </div>
+    </div>
+
+    <!-- Slide 5: End of an Era -->
+    <div class="slide">
+        <div class="slide-header">
+            <a href="https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era" target="_blank" class="slide-title">
+                End of an Era ↗
+            </a>
+            <span class="meta-badge">191 points | 188 則討論</span>
+        </div>
+        
+        <div class="section-title">Core Insight (核心摘要)</div>
+        <div class="core-insight">
+            這是一篇引人深思的個人部落格文章，記錄了作者或某個技術社群在時代交替之際的告別與感悟。它觸動了許多老牌軟體工程師對於網路環境變遷、工具更迭以及早期極客精神消逝的共鳴。
+        </div>
+
+        <div class="section-title">Key Takeaways (關鍵要點)</div>
+        <div class="takeaways">
+            <ul>
+                <li>時代變遷：回顧了過去十幾年軟體開發與網路文化的重大轉折與消長。</li>
+                <li>情感共鳴：捕捉到了技術從業者面對老舊系統退役、團隊解散或典範轉移時的失落與敬意。</li>
+                <li>產業省思：引發社群反思在高度商業化與 AI 浪潮下，獨立開發與純粹技術探索空間的壓縮。</li>
+            </ul>
+        </div>
+
+        <div class="community-section">
+            <div class="section-title" style="margin-bottom: 0;">Community Reaction (社群觀點)</div>
+            <div class="community-reaction">
+                這篇文章在 HN 引發了資深開發者們的集體感懷，留言區充滿了對過去網路黃金年代的回憶，以及對軟體產業未來走向的哲學性思考。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=51054158" target="_blank" class="hn-btn">
+                前往 Hacker News 討論區 (含 188 則討論)
+            </a>
+        </div>
+    </div>
+
+    <!-- Slide 6: Inference Cooperative -->
+    <div class="slide">
+        <div class="slide-header">
+            <a href="https://docs.inference.coop/" target="_blank" class="slide-title">
+                Inference Cooperative ↗
+            </a>
+            <span class="meta-badge">333 points | 117 則討論</span>
+        </div>
+        
+        <div class="section-title">Core Insight (核心摘要)</div>
+        <div class="core-insight">
+            Inference Cooperative 是一個推動 AI 推論去中心化與協作的開源專案/組織。它旨在打破大型科技公司對 AI 模型推論算力的壟斷，讓分散式的算力資源能夠集體為開源大模型提供高效、低成本的服務。
+        </div>
+
+        <div class="section-title">Key Takeaways (關鍵要點)</div>
+        <div class="takeaways">
+            <ul>
+                <li>去中心化算力：整合閒置或分散的硬體資源，建立合作式的 AI 模型推論網路。</li>
+                <li>開源賦能：專注於支援開源 AI 模型，降低開發者調用大模型API的成本與中心化依賴。</li>
+                <li>架構透明：透過開放的文件與協議，確保推論過程的協同性與資料隱私。</li>
+            </ul>
+        </div>
+
+        <div class="community-section">
+            <div class="section-title" style="margin-bottom: 0;">Community Reaction (社群觀點)</div>
+            <div class="community-reaction">
+                AI 從業者與基礎設施工程師高度關注此專案，探討其在實際網路延遲、經濟激勵機制（Tokenomics or Co-op model）以及對抗算力壟斷方面的可行性。
+            </div>
+            <a href="https://news.ycombinator.com/item?id=51050669" target="_blank" class="hn-btn">
+                前往 Hacker News 討論區 (含 117 則討論)
+            </a>
+        </div>
+    </div>
+
+    <!-- Slide 7: 總結頁 -->
+    <div class="slide summary-slide">
+        <div class="slide-title" style="margin-bottom: 1rem; color: #a78bfa;">Today's Tech Pulse (今日技術趨勢歸納)</div>
+        <div class="summary-content">
+            今天的 Hacker News 呈現出強烈的「權力下放」與「底層突破」雙軌並行趨勢。從 Freenet 1.0 的去中心化通訊到 Inference Cooperative 的 AI 推論協作，開發者正積極尋求擺脫科技巨頭壟斷的替代方案；同時，材料科學（如 NbP 導線）的物理突破也提醒我們，硬體極限的推進依然是支撐未來運算的核心動力。在技術狂奔之餘，社群對於文學的熱愛與時代更迭的感懷，則展現了技術人理性外殼下對人文價值的深刻凝視。
+        </div>
+    </div>
+
+</div>
+
 </body>
 </html>
